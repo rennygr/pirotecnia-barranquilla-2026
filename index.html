@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v12.0 | 2026-11-26 | 15 mejoras completas: localStorage, lazy loading, WhatsApp flotante, SEO, favicon, footer, animación agregar, lightbox fotos, ordenar productos, banner temporada, scroll-top, badge carrito, contador resultados, estado vacío, click-fuera-modal -->
+<!-- Pirotecnia Barranquilla 2026 | v13.1 | 2026-12-04 | v13.0 + Video hero cambiado a Mixkit CDN (funcional), fallback CSS animado agregado -->
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -376,17 +376,7 @@
       gap: 10px;
     }
     /* ═══ BANNER TEMPORADA ═══ */
-    .season-banner {
-      background: linear-gradient(90deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
-      text-align: center;
-      padding: 10px 20px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent-2);
-      border-bottom: 2px solid var(--accent);
-      letter-spacing: 0.5px;
-    }
-    .season-banner span { color: #ffffff; }
+    /* season-banner styles moved to bottom section */
     /* ═══ SORT BAR ═══ */
     .sort-bar {
       max-width: 1240px;
@@ -546,10 +536,172 @@
     .site-footer strong { color: var(--accent-2); }
     .site-footer a { color: var(--accent-2); text-decoration: none; }
     .site-footer a:hover { text-decoration: underline; }
+    /* ═══════════════ HERO BANNER ═══════════════ */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 25%, #0d1b2a 50%, #1a0a2e 75%, #0a0a0a 100%);
+      background-size: 400% 400%;
+      animation: heroPulse 8s ease infinite;
+    }
+    @keyframes heroPulse {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .hero-video {
+      position: absolute;
+      top: 50%; left: 50%;
+      min-width: 100%; min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      opacity: 0.6;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(26,26,26,0.85) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(212,175,55,0.5);
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #e0d9c8;
+      margin-bottom: 18px;
+    }
+    .hero-cta {
+      display: inline-block;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #1a1a1a;
+      font-weight: 700;
+      font-size: 1rem;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(212,175,55,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212,175,55,0.6);
+    }
+    @media (max-width: 600px) {
+      .hero-banner { height: 200px; }
+      .hero-title { font-size: 1.4rem; }
+      .hero-sub { font-size: 0.9rem; }
+      .hero-cta { padding: 10px 24px; font-size: 0.9rem; }
+    }
+
+    /* ═══════════════ COMBO CARDS ═══════════════ */
+    .card-combo {
+      border: 2px solid var(--accent-2) !important;
+      background: linear-gradient(135deg, #fffdf5 0%, #fff9e6 100%);
+      box-shadow: 0 4px 16px rgba(212,175,55,0.15);
+    }
+    .combo-ahorro-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin: 6px 0;
+      text-align: center;
+    }
+    .combo-contenido {
+      background: rgba(212,175,55,0.08);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      font-size: 0.82rem;
+    }
+    .combo-contenido-title {
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .combo-contenido ul {
+      list-style: none;
+      padding: 0;
+    }
+    .combo-contenido li {
+      padding: 2px 0;
+      padding-left: 16px;
+      position: relative;
+    }
+    .combo-contenido li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .combo-valor-ref {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+      font-size: 0.9rem;
+    }
+    .combo-valor-tachado {
+      text-decoration: line-through;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .combo-valor-real {
+      font-weight: 800;
+      color: var(--ok);
+      font-size: 1.15rem;
+    }
+    .stock-promo {
+      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+      color: #fff !important;
+    }
+
+    /* ═══════════════ IMPROVED SEASON BANNER ═══════════════ */
+    .season-banner {
+      background: linear-gradient(90deg, #c8a415 0%, #d4af37 50%, #c8a415 100%);
+      color: #1a1a1a;
+      text-align: center;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
+    }
   </style>
 </head>
 <body>
-  <div class="season-banner">🎆 <span>Temporada Fin de Año 2026</span> — Domicilios en Barranquilla y Soledad 🎇</div>
+  <!-- Hero Banner con video de pólvora -->
+  <div class="hero-banner">
+    <video class="hero-video" autoplay muted loop playsinline poster="img/hero-poster.jpg">
+      <source src="https://assets.mixkit.co/videos/4064/4064-360.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2 class="hero-title">🎆 Temporada Fin de Año 2026</h2>
+      <p class="hero-sub">Pólvora certificada · Domicilios en Barranquilla y Soledad</p>
+      <a href="#catalogGrid" class="hero-cta">Ver Catálogo</a>
+    </div>
+  </div>
+  <div class="season-banner">🔥 <span>¡Nuevos Combos 2026!</span> — Ahorra hasta un 10% en combos armados 🎇</div>
   <header>
     <div class="header-inner">
       <div>
@@ -567,7 +719,7 @@
 
   <div class="quick-chips" id="quickChips">
     <button class="chip-btn active" data-chip="Todos">Todos</button>
-    <button class="chip-btn" data-chip="Combos Promocionales 2026">Combos 2026</button>
+    <button class="chip-btn" data-chip="Combos 2026">🔥 Combos 2026</button>
     <button class="chip-btn" data-chip="Tortas & Espectáculos Aéreos">Tortas & Aéreo</button>
     <button class="chip-btn" data-chip="Volcanes & Fuentes">Volcanes & Fuentes</button>
     <button class="chip-btn" data-chip="Golpes & Estallidos">Golpes & Estallidos</button>
@@ -780,46 +932,40 @@
         "id": "PROD-001", "categoria": "Volcanes & Fuentes", "nombre": "Volcancito",
         "imagen_codigo": "POL-001", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-001", "presentacion": "Unidad", "costo_base": 800, "precio_venta": 1200 },
-          { "codigo": "POL-002", "presentacion": "Media Docena (x6)", "costo_base": 4800, "precio_venta": 6800 },
-          { "codigo": "POL-003", "presentacion": "Pack x10", "costo_base": 8000, "precio_venta": 11200 }
+          { "codigo": "POL-001", "presentacion": "Unidad", "costo_base": 1200, "precio_venta": 2000 },
+          { "codigo": "POL-003", "presentacion": "Pack x10", "costo_base": 10000, "precio_venta": 15000 }
         ]
       },
       {
         "id": "PROD-003", "categoria": "Volcanes & Fuentes", "nombre": "Fuente Cuco Pequeña",
         "imagen_codigo": "POL-007", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-007", "presentacion": "Unidad", "costo_base": 2417, "precio_venta": 3400 }
+          { "codigo": "POL-007A", "presentacion": "Unidad", "costo_base": 3500, "precio_venta": 6000 },
+          { "codigo": "POL-007B", "presentacion": "Pack", "costo_base": 35000, "precio_venta": 55000 }
         ]
       },
       {
         "id": "PROD-004", "categoria": "Volcanes & Fuentes", "nombre": "Fuente Cuco Grande",
         "imagen_codigo": "POL-008", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-008", "presentacion": "Unidad", "costo_base": 4500, "precio_venta": 6300 }
+          { "codigo": "POL-008A", "presentacion": "Unidad", "costo_base": 6000, "precio_venta": 10000 },
+          { "codigo": "POL-008B", "presentacion": "Pack", "costo_base": 35000, "precio_venta": 55000 }
         ]
       },
+      // ═══════════════ LUCES & CHISPAS ═══════════════
       {
-        "id": "PROD-005", "categoria": "Volcanes & Fuentes", "nombre": "Fuente Festival / Triangular",
-        "imagen_codigo": "POL-009", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "POL-009", "presentacion": "Unidad", "costo_base": 45000, "precio_venta": 63000 }
-        ]
-      },
-      // ═══════════════ LUCES, BENGALAS & HUMOS ═══════════════
-      {
-        "id": "PROD-006", "categoria": "Luces, Bengalas & Humos", "nombre": "Chispitas Mariposas",
+        "id": "PROD-006", "categoria": "Luces & Chispas", "nombre": "Chispitas Mariposas",
         "imagen_codigo": "POL-010", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-010", "presentacion": "Pack x6 Cajitas", "costo_base": 6500, "precio_venta": 9100 },
-          { "codigo": "POL-011", "presentacion": "Caja x12 Cajitas", "costo_base": 13000, "precio_venta": 18200 }
+          { "codigo": "POL-010A", "presentacion": "Unidad (cajita)", "costo_base": 1200, "precio_venta": 2000 },
+          { "codigo": "POL-011", "presentacion": "Pack x12 Cajitas", "costo_base": 13000, "precio_venta": 19000 }
         ]
       },
       {
-        "id": "PROD-007", "categoria": "Luces, Bengalas & Humos", "nombre": "Bengala de Humo / Humo de Colores",
-        "imagen_codigo": "POL-012", "stock": "Disponible",
+        "id": "PROD-043", "categoria": "Luces & Chispas", "nombre": "Mariposa",
+        "imagen_codigo": "POL-060", "stock": "Nuevo 2026",
         "presentaciones": [
-          { "codigo": "POL-012", "presentacion": "Unidad", "costo_base": 15000, "precio_venta": 21000 }
+          { "codigo": "POL-060", "presentacion": "Unidad", "costo_base": 25000, "precio_venta": 40000 }
         ]
       },
       // ═══════════════ EFECTOS GIRATORIOS & PISO ═══════════════
@@ -827,66 +973,48 @@
         "id": "PROD-008", "categoria": "Efectos Giratorios & Piso", "nombre": "Rosa Cracker (Rosita)",
         "imagen_codigo": "POL-014", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-014", "presentacion": "Pack x6", "costo_base": 4000, "precio_venta": 5600 },
-          { "codigo": "POL-015", "presentacion": "Media Docena Packs (x36)", "costo_base": 17500, "precio_venta": 25000 },
-          { "codigo": "POL-016", "presentacion": "Caja x72", "costo_base": 35000, "precio_venta": 49000 }
+          { "codigo": "POL-014", "presentacion": "Paq x6", "costo_base": 6000, "precio_venta": 10000 },
+          { "codigo": "POL-016", "presentacion": "Caja x72", "costo_base": 40000, "precio_venta": 60000 }
         ]
       },
       {
         "id": "PROD-009", "categoria": "Efectos Giratorios & Piso", "nombre": "Crackel Barrel (Barrilito)",
         "imagen_codigo": "POL-017", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-017", "presentacion": "Unidad", "costo_base": 3500, "precio_venta": 4900 },
-          { "codigo": "POL-018", "presentacion": "Caja x6", "costo_base": 21000, "precio_venta": 29400 }
+          { "codigo": "POL-017", "presentacion": "Unidad", "costo_base": 6000, "precio_venta": 10000 },
+          { "codigo": "POL-018", "presentacion": "Caja x5", "costo_base": 25000, "precio_venta": 40000 }
         ]
       },
       {
         "id": "PROD-010", "categoria": "Efectos Giratorios & Piso", "nombre": "Helicóptero",
         "imagen_codigo": "POL-019", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-019", "presentacion": "Pack x6 Unidades", "costo_base": 15000, "precio_venta": 21000 }
+          { "codigo": "POL-019", "presentacion": "Pack x6", "costo_base": 18000, "precio_venta": 30000 }
         ]
       },
-      // ═══════════════ VARAS, COHETES & LANZADORES ═══════════════
+      // ═══════════════ VARAS & LANZADORES ═══════════════
       {
-        "id": "PROD-011", "categoria": "Varas, Cohetes & Lanzadores", "nombre": "Vara Soplona 30 Luces",
+        "id": "PROD-011", "categoria": "Varas & Lanzadores", "nombre": "Vara Soplona 30 Luces",
         "imagen_codigo": "POL-020", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-020", "presentacion": "Unidad", "costo_base": 6667, "precio_venta": 9400 },
-          { "codigo": "POL-021", "presentacion": "Pack x6", "costo_base": 40000, "precio_venta": 56000 },
-          { "codigo": "POL-022", "presentacion": "Docena (x12)", "costo_base": 80000, "precio_venta": 112000 }
+          { "codigo": "POL-020", "presentacion": "Unidad", "costo_base": 8000, "precio_venta": 13000 },
+          { "codigo": "POL-022", "presentacion": "Docena x12", "costo_base": 85000, "precio_venta": 130000 }
         ]
       },
       {
-        "id": "PROD-012", "categoria": "Varas, Cohetes & Lanzadores", "nombre": "Mini Cohete Silbador",
-        "imagen_codigo": "POL-023", "stock": "Disponible",
+        "id": "PROD-013", "categoria": "Varas & Lanzadores", "nombre": "Bazuka Mini",
+        "imagen_codigo": "POL-061", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-023", "presentacion": "Pack x12", "costo_base": 4000, "precio_venta": 5600 }
+          { "codigo": "POL-061", "presentacion": "Unidad", "costo_base": 55000, "precio_venta": 90000 }
         ]
       },
+      // ═══════════════ DETONANTES & MECHAS ═══════════════
       {
-        "id": "PROD-014", "categoria": "Varas, Cohetes & Lanzadores", "nombre": "Bazuka",
-        "imagen_codigo": "POL-025", "stock": "Pocas unidades",
-        "presentaciones": [
-          { "codigo": "POL-025", "presentacion": "Unidad", "costo_base": 140000, "precio_venta": 196000 }
-        ]
-      },
-      // ═══════════════ DETONANTES MENORES & DE MECHA ═══════════════
-      {
-        "id": "PROD-015", "categoria": "Detonantes Menores & de Mecha", "nombre": "Traqui Traqui",
+        "id": "PROD-015", "categoria": "Detonantes & Mechas", "nombre": "Traqui Traqui",
         "imagen_codigo": "POL-027", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-027", "presentacion": "Hoja x150", "costo_base": 4500, "precio_venta": 6300 },
-          { "codigo": "POL-028", "presentacion": "Cartilla x600 (4 hojas)", "costo_base": 18000, "precio_venta": 25200 }
-        ]
-      },
-      {
-        "id": "PROD-016", "categoria": "Detonantes Menores & de Mecha", "nombre": "Zeus Pintalabios",
-        "imagen_codigo": "POL-029", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "POL-029", "presentacion": "Unidad", "costo_base": 1500, "precio_venta": 2100 },
-          { "codigo": "POL-030", "presentacion": "Pack x5", "costo_base": 7500, "precio_venta": 10500 },
-          { "codigo": "POL-031", "presentacion": "Caja x20", "costo_base": 30000, "precio_venta": 42000 }
+          { "codigo": "POL-027", "presentacion": "Hoja x150", "costo_base": 5500, "precio_venta": 9000 },
+          { "codigo": "POL-028", "presentacion": "Pack x3 Hojas (450 uds)", "costo_base": 15000, "precio_venta": 27000 }
         ]
       },
       // ═══════════════ GOLPES & ESTALLIDOS ═══════════════
@@ -894,156 +1022,79 @@
         "id": "PROD-018", "categoria": "Golpes & Estallidos", "nombre": "1 Golpe (Fosforito)",
         "imagen_codigo": "POL-033", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-033", "presentacion": "Pack x20", "costo_base": 5000, "precio_venta": 7000 },
-          { "codigo": "POL-034", "presentacion": "Caja x100", "costo_base": 25000, "precio_venta": 35000 }
+          { "codigo": "POL-033B", "presentacion": "Pack x50", "costo_base": 18000, "precio_venta": 30000 },
+          { "codigo": "POL-034", "presentacion": "Caja x100", "costo_base": 28000, "precio_venta": 45000 }
         ]
       },
       {
         "id": "PROD-019", "categoria": "Golpes & Estallidos", "nombre": "4 Golpes",
         "imagen_codigo": "POL-035", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-035", "presentacion": "Pack x30 Uds (5 cajitas)", "costo_base": 6500, "precio_venta": 9100 },
-          { "codigo": "POL-036", "presentacion": "Paquete x120 (20 cajitas)", "costo_base": 26000, "precio_venta": 36400 }
-        ]
-      },
-      {
-        "id": "PROD-020", "categoria": "Golpes & Estallidos", "nombre": "Martillo",
-        "imagen_codigo": "POL-038", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "POL-037", "presentacion": "Unidad", "costo_base": 600, "precio_venta": 900 },
-          { "codigo": "POL-038", "presentacion": "Pack x10", "costo_base": 6000, "precio_venta": 8400 },
-          { "codigo": "POL-039", "presentacion": "Caja x50", "costo_base": 30000, "precio_venta": 42000 }
+          { "codigo": "POL-035B", "presentacion": "Cajita", "costo_base": 1500, "precio_venta": 2500 },
+          { "codigo": "POL-036", "presentacion": "Caja x20 Cajitas", "costo_base": 30000, "precio_venta": 50000 }
         ]
       },
       {
         "id": "PROD-021", "categoria": "Golpes & Estallidos", "nombre": "Metralleta",
         "imagen_codigo": "POL-040", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-040", "presentacion": "Pack x5", "costo_base": 3750, "precio_venta": 5300 },
-          { "codigo": "POL-041", "presentacion": "Pack x10", "costo_base": 7500, "precio_venta": 10500 },
-          { "codigo": "POL-042", "presentacion": "Paquete x40", "costo_base": 30000, "precio_venta": 42000 }
+          { "codigo": "POL-042", "presentacion": "Caja", "costo_base": 30000, "precio_venta": 50000 }
         ]
       },
       // ═══════════════ TORTAS & ESPECTÁCULOS AÉREOS ═══════════════
       {
-        "id": "PROD-024", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 16 Luces",
-        "imagen_codigo": "POL-044", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "POL-044", "presentacion": "Unidad", "costo_base": 30000, "precio_venta": 42000 }
-        ]
-      },
-      {
-        "id": "PROD-025", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 19 Luces (Pirulo)",
-        "imagen_codigo": "POL-045", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "POL-045", "presentacion": "Unidad", "costo_base": 37000, "precio_venta": 51800 }
-        ]
-      },
-      {
         "id": "PROD-026", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 25 Luces",
         "imagen_codigo": "POL-046", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-046", "presentacion": "Unidad", "costo_base": 50000, "precio_venta": 70000 }
+          { "codigo": "POL-046", "presentacion": "Unidad", "costo_base": 42000, "precio_venta": 65000 }
         ]
       },
       {
-        "id": "PROD-028", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 49 Luces",
-        "imagen_codigo": "POL-048", "stock": "Disponible",
+        "id": "PROD-027", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 36 Luces",
+        "imagen_codigo": "POL-062", "stock": "Nuevo 2026",
         "presentaciones": [
-          { "codigo": "POL-048", "presentacion": "Unidad", "costo_base": 80000, "precio_venta": 112000 }
+          { "codigo": "POL-062", "presentacion": "Unidad", "costo_base": 50000, "precio_venta": 80000 }
+        ]
+      },
+      // ═══════════════ COMBOS 2026 ═══════════════
+      {
+        "id": "COMBO-N01", "categoria": "Combos 2026", "nombre": "Combo Chispa Barranquillera",
+        "imagen_codigo": "COMBO-N01", "stock": "Promoción",
+        "es_combo": true, "valor_individual": 61000, "ahorro": 5000,
+        "ahorro_texto": "Ahorras $5,000 (8%)",
+        "contenido": ["Volcancito Pack x10", "Chispitas Mariposas Pack x12", "Traqui Traqui Pack x3 Hojas"],
+        "presentaciones": [
+          { "codigo": "COMBO-N01", "presentacion": "Combo completo", "costo_base": 38000, "precio_venta": 56000 }
         ]
       },
       {
-        "id": "PROD-029", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 100 Luces",
-        "imagen_codigo": "POL-049", "stock": "Pocas unidades",
+        "id": "COMBO-N02", "categoria": "Combos 2026", "nombre": "Combo Familiar",
+        "imagen_codigo": "COMBO-N02", "stock": "Promoción",
+        "es_combo": true, "valor_individual": 121000, "ahorro": 11000,
+        "ahorro_texto": "Ahorras $11,000 (9%)",
+        "contenido": ["Volcancito Pack x10", "Chispitas Mariposas Pack x12", "Rosa Cracker Caja x72", "Traqui Traqui Pack x3 Hojas"],
         "presentaciones": [
-          { "codigo": "POL-049", "presentacion": "Unidad", "costo_base": 240000, "precio_venta": 336000 }
+          { "codigo": "COMBO-N02", "presentacion": "Combo completo", "costo_base": 68000, "precio_venta": 110000 }
         ]
       },
       {
-        "id": "PROD-031", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 138 Luces",
-        "imagen_codigo": "POL-056", "stock": "Nuevo 2026",
+        "id": "COMBO-N03", "categoria": "Combos 2026", "nombre": "Combo Fiesta",
+        "imagen_codigo": "COMBO-N03", "stock": "Promoción",
+        "es_combo": true, "valor_individual": 221000, "ahorro": 21000,
+        "ahorro_texto": "Ahorras $21,000 (10%)",
+        "contenido": ["Chispitas Mariposas Pack x12", "Rosa Cracker Caja x72", "Metralleta Caja", "Torta 25 Luces", "Traqui Traqui Pack x3 Hojas"],
         "presentaciones": [
-          { "codigo": "POL-056", "presentacion": "Unidad", "costo_base": 250000, "precio_venta": 350000 }
-        ]
-      },
-      // ═══════════════ NUEVOS 2026 ═══════════════
-      {
-        "id": "PROD-032", "categoria": "Nuevos 2026", "nombre": "Estrobo",
-        "imagen_codigo": "POL-053", "stock": "Nuevo 2026",
-        "presentaciones": [
-          { "codigo": "POL-053", "presentacion": "Pack x5", "costo_base": 5000, "precio_venta": 7000 }
+          { "codigo": "COMBO-N03", "presentacion": "Combo completo", "costo_base": 125000, "precio_venta": 200000 }
         ]
       },
       {
-        "id": "PROD-033", "categoria": "Nuevos 2026", "nombre": "Bengala Harry",
-        "imagen_codigo": "POL-054", "stock": "Nuevo 2026",
+        "id": "COMBO-N04", "categoria": "Combos 2026", "nombre": "Combo Premium Barranquilla",
+        "imagen_codigo": "COMBO-N04", "stock": "Promoción",
+        "es_combo": true, "valor_individual": 520000, "ahorro": 50000,
+        "ahorro_texto": "Ahorras $50,000 (10%)",
+        "contenido": ["Fuente Cuco Grande Pack", "Fuente Cuco Pequeña Pack", "Rosa Cracker Caja x72", "Metralleta Caja", "Torta 36 Luces", "Bazuka Mini", "Vara Soplona Docena x12"],
         "presentaciones": [
-          { "codigo": "POL-054", "presentacion": "Pack x5", "costo_base": 10000, "precio_venta": 14000 }
-        ]
-      },
-      {
-        "id": "PROD-034", "categoria": "Nuevos 2026", "nombre": "Supermetralleta",
-        "imagen_codigo": "POL-055", "stock": "Nuevo 2026",
-        "presentaciones": [
-          { "codigo": "POL-055", "presentacion": "Unidad (200 tiros)", "costo_base": 15000, "precio_venta": 21000 }
-        ]
-      },
-      // ═══════════════ COMBOS PROMOCIONALES 2026 ═══════════════
-      {
-        "id": "PROD-035", "categoria": "Combos Promocionales 2026", "nombre": "Combo Familiar Inicial",
-        "imagen_codigo": "COMBO-01", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-01", "presentacion": "Volcancitos x10 + Chispitas x6 + Traqui Hoja", "costo_base": 19000, "precio_venta": 24000 }
-        ]
-      },
-      {
-        "id": "PROD-036", "categoria": "Combos Promocionales 2026", "nombre": "Combo Infantil Seguro",
-        "imagen_codigo": "COMBO-02", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-02", "presentacion": "Chispitas x6 + Rositas x6 + Bengala Harry x5 + Volcancitos x10", "costo_base": 27300, "precio_venta": 36000 }
-        ]
-      },
-      {
-        "id": "PROD-037", "categoria": "Combos Promocionales 2026", "nombre": "Combo Luces & Color",
-        "imagen_codigo": "COMBO-03", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-03", "presentacion": "Vara Soplona + Fuente Cuco Peq + Bengala Humo + Volcancitos x10 + Chispitas x6", "costo_base": 38584, "precio_venta": 50000 }
-        ]
-      },
-      {
-        "id": "PROD-038", "categoria": "Combos Promocionales 2026", "nombre": "Combo Estallido Barranquilla",
-        "imagen_codigo": "COMBO-04", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-04", "presentacion": "1 Golpe x20 + 4 Golpes x30 + Martillo x10 + Metralleta x5 + Zeus x5", "costo_base": 28750, "precio_venta": 38000 }
-        ]
-      },
-      {
-        "id": "PROD-039", "categoria": "Combos Promocionales 2026", "nombre": "Combo Fiesta Soledad",
-        "imagen_codigo": "COMBO-05", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-05", "presentacion": "Torta 16L + Volcancitos x10 + Vara Soplona + Chispitas x6 + Rositas x6", "costo_base": 53967, "precio_venta": 70000 }
-        ]
-      },
-      {
-        "id": "PROD-040", "categoria": "Combos Promocionales 2026", "nombre": "Combo Celebración Premium",
-        "imagen_codigo": "COMBO-06", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-06", "presentacion": "Torta 49L + Fuente Cuco Gde + Volcancitos x10 + Chispitas x12 + Bengala Humo", "costo_base": 110500, "precio_venta": 145000 }
-        ]
-      },
-      {
-        "id": "PROD-041", "categoria": "Combos Promocionales 2026", "nombre": "Combo Evento / Reunión",
-        "imagen_codigo": "COMBO-07", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-07", "presentacion": "Torta 100L + Vara Soplona + Volcancitos x10 + Chispitas x12 + Bengala Humo + Rositas x6", "costo_base": 285467, "precio_venta": 370000 }
-        ]
-      },
-      {
-        "id": "PROD-042", "categoria": "Combos Promocionales 2026", "nombre": "Combo Gran Show Fin de Año",
-        "imagen_codigo": "COMBO-08", "stock": "Disponible",
-        "presentaciones": [
-          { "codigo": "COMBO-08", "presentacion": "Torta 138L + Torta 49L + Vara Soplona + Volcancitos x10 + Chispitas x12 + Bengala Humo + Estrobo x5", "costo_base": 410167, "precio_venta": 530000 }
+          { "codigo": "COMBO-N04", "presentacion": "Combo completo", "costo_base": 310000, "precio_venta": 470000 }
         ]
       }
     ];
@@ -1287,6 +1338,7 @@
         const imgCode = prod.imagen_codigo || active.codigo;
         const stockLabel = prod.stock || "Disponible";
         const isOut = isProductUnavailable(stockLabel);
+        const isCombo = prod.es_combo === true;
 
         const variantsHtml = prod.presentaciones.map(pres => {
           const isSel = pres.codigo === active.codigo;
@@ -1301,18 +1353,36 @@
           `;
         }).join("");
 
+        // Combo-specific HTML
+        let comboHtml = "";
+        if (isCombo) {
+          const contenidoList = (prod.contenido || []).map(c => `<li>${c}</li>`).join("");
+          comboHtml = `
+            <div class="combo-ahorro-badge">🏷️ ${prod.ahorro_texto}</div>
+            <div class="combo-contenido">
+              <div class="combo-contenido-title">Incluye:</div>
+              <ul>${contenidoList}</ul>
+            </div>
+            <div class="combo-valor-ref">
+              <span class="combo-valor-tachado">${fmtCOP(prod.valor_individual)}</span>
+              <span class="combo-valor-real">${fmtCOP(active.precio_venta)}</span>
+            </div>
+          `;
+        }
+
         return `
-          <article class="card" id="card-${prod.id}">
+          <article class="card ${isCombo ? "card-combo" : ""}" id="card-${prod.id}">
             <div class="img-wrap" onclick="openLightbox('img/${imgCode}.jpg','${safeName}')">
               <span class="code-badge" id="badge-${prod.id}">${active.codigo}</span>
-              <span class="stock-badge ${getStockBadgeClass(stockLabel)}">${stockLabel}</span>
+              <span class="stock-badge ${isCombo ? "stock-promo" : getStockBadgeClass(stockLabel)}">${stockLabel}</span>
               <img src="img/${imgCode}.jpg" alt="${prod.nombre}" loading="lazy"
                    onerror="this.onerror=null; this.src=fallbackSvg('${imgCode}','${safeName}');" />
             </div>
             <div class="card-body">
               <div class="cat-label">${prod.categoria}</div>
               <div class="title">${prod.nombre}</div>
-              <div class="variants" id="vars-${prod.id}">${variantsHtml}</div>
+              ${comboHtml}
+              ${!isCombo ? `<div class="variants" id="vars-${prod.id}">${variantsHtml}</div>` : ""}
               <div class="selected-summary">
                 <span id="sel-label-${prod.id}">${active.presentacion}</span>
                 <span class="selected-price" id="sel-price-${prod.id}">${fmtCOP(active.precio_venta)}</span>
