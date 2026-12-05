@@ -1,5 +1,19 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v14.2 — 2026-12-05
+- **Orden del repositorio** (sin cambios en `index.html` ni en precios).
+- Movidos a `_archivo/` los archivos que la web ya no usa: `catalogo_2026.js` (catálogo viejo, index.html no lo carga) y 32 archivos de `img/` sin referencia (COMBO-01..08, combo_1..4.png, 18 fotos POL-xxx de referencias retiradas, LEEME.txt, desktop.ini).
+- `_archivo/` no se publica en GitHub Pages (Jekyll omite carpetas que empiezan con "_").
+- Agregado `.gitignore` para `desktop.ini` (archivo de sistema de Windows/Google Drive).
+- CHANGELOG reordenado: la entrada v14.1 estaba al final; ahora va en orden cronológico inverso.
+
+## v14.1 — 2026-12-05
+- Coordenadas de despacho actualizadas a Zona Franca de Barranquilla (nunca visible al cliente).
+- Tarifa de domicilio ajustada a $1.500/km (era $3.000/km).
+- Aviso: "Las entregas se realizan en el orden en que los pedidos son recibidos".
+- Soporte para precios de combos dinámicos desde la pestaña PVP (separador "COMBOS").
+- Función `aplicarCombos()` actualiza precios y ahorro de combos desde el Apps Script.
+
 ## v14.0 — 2026-12-05
 - **Precios = pestaña PVP** del sheet "Compras Pólvora 2026" (única fuente). 20 productos / 35 presentaciones + 4 combos.
 - Corregidos: 4 Golpes caja x20 $50.000→$45.000 · Barrilito caja x5→x6, unidad $10.000→$8.000 · Fosforito paq x50 $30.000→$25.000 · Helicóptero x6 $30.000→$25.000 · Mariposa: x12 $40.000 y unidad $5.000 (antes unidad $40.000).
@@ -71,10 +85,3 @@
 
 ## v2.0 — 2026-11-23
 - Versión inicial del catálogo web
-
-## v14.1 — 2026-12-05
-- Coordenadas de despacho actualizadas a Zona Franca de Barranquilla (nunca visible al cliente).
-- Tarifa de domicilio ajustada a $1.500/km (era $3.000/km).
-- Aviso: "Las entregas se realizan en el orden en que los pedidos son recibidos".
-- Soporte para precios de combos dinámicos desde la pestaña PVP (separador "COMBOS").
-- Función `aplicarCombos()` actualiza precios y ahorro de combos desde el Apps Script.
