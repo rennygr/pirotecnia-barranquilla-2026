@@ -1,5 +1,15 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v14.0 — 2026-12-05
+- **Precios = pestaña PVP** del sheet "Compras Pólvora 2026" (única fuente). 20 productos / 35 presentaciones + 4 combos.
+- Corregidos: 4 Golpes caja x20 $50.000→$45.000 · Barrilito caja x5→x6, unidad $10.000→$8.000 · Fosforito paq x50 $30.000→$25.000 · Helicóptero x6 $30.000→$25.000 · Mariposa: x12 $40.000 y unidad $5.000 (antes unidad $40.000).
+- Nuevos: Mata Burro (x20 $45.000 / uni $3.000), Martillo (x50 $50.000 / uni $1.500), Torta 49 Luces $110.000, Torta 100 Luces $330.000, Metralleta unidad $1.600, Helicóptero unidad $5.000.
+- Carga en vivo: solo acepta respuestas del Apps Script v4.0 (fuente "PVP"). Se ignora el catálogo viejo de 54 referencias, que estaba sobrescribiendo precios con valores desactualizados.
+- Con el script v4: si una fila sale de PVP se oculta en la web; si se agrega una fila nueva en PVP aparece en la categoría "Nuevos".
+- Carrito: se limpian del localStorage códigos que ya no existen (evita errores con carritos viejos).
+- Seguridad: se retiró `costo_base` del HTML público.
+- `catalogo_2026.js` no lo usa index.html; se deja sin cambios.
+
 ## v8.0 — 2026-11-24
 - **Popup de detalle de producto:** clic en la foto de cualquier producto abre un popup con:
   - Foto ampliada del producto
@@ -61,3 +71,10 @@
 
 ## v2.0 — 2026-11-23
 - Versión inicial del catálogo web
+
+## v14.1 — 2026-12-05
+- Coordenadas de despacho actualizadas a Zona Franca de Barranquilla (nunca visible al cliente).
+- Tarifa de domicilio ajustada a $1.500/km (era $3.000/km).
+- Aviso: "Las entregas se realizan en el orden en que los pedidos son recibidos".
+- Soporte para precios de combos dinámicos desde la pestaña PVP (separador "COMBOS").
+- Función `aplicarCombos()` actualiza precios y ahorro de combos desde el Apps Script.
