@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v13.1 | 2026-12-04 | v13.0 + Video hero cambiado a Mixkit CDN (funcional), fallback CSS animado agregado -->
+<!-- Pirotecnia Barranquilla 2026 | v14.0 | 2026-12-05 | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -926,134 +926,173 @@
       buenavista: 16.5
     };
 
+    // ════════════════════════════════════════════════════════════════════
+    // CATÁLOGO v14.0 (2026-12-05) — FUENTE ÚNICA: pestaña "PVP" del sheet
+    // "Compras Pólvora 2026". Estos precios son el respaldo local; si el
+    // Apps Script v4 está desplegado, los precios se leen en vivo de PVP.
+    // "pvp" = nombre exacto (sin tildes/mayúsculas) de la fila en la pestaña PVP.
+    // ════════════════════════════════════════════════════════════════════
     const CATALOGO_AGRUPADO = [
       // ═══════════════ VOLCANES & FUENTES ═══════════════
       {
-        "id": "PROD-001", "categoria": "Volcanes & Fuentes", "nombre": "Volcancito",
-        "imagen_codigo": "POL-001", "stock": "Disponible",
+        "id": "PROD-001", "categoria": "Volcanes & Fuentes", "nombre": "Volcán Pequeño",
+        "pvp": ["volcan pequeno"], "imagen_codigo": "POL-001", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-001", "presentacion": "Unidad", "costo_base": 1200, "precio_venta": 2000 },
-          { "codigo": "POL-003", "presentacion": "Pack x10", "costo_base": 10000, "precio_venta": 15000 }
+          { "codigo": "POL-003", "presentacion": "Pack x10", "pvp_cant": "x10", "precio_venta": 15000 },
+          { "codigo": "POL-001", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 2000 }
         ]
       },
       {
-        "id": "PROD-003", "categoria": "Volcanes & Fuentes", "nombre": "Fuente Cuco Pequeña",
-        "imagen_codigo": "POL-007", "stock": "Disponible",
+        "id": "PROD-004", "categoria": "Volcanes & Fuentes", "nombre": "Cuco Grande",
+        "pvp": ["cuco grande"], "imagen_codigo": "POL-008", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-007A", "presentacion": "Unidad", "costo_base": 3500, "precio_venta": 6000 },
-          { "codigo": "POL-007B", "presentacion": "Pack", "costo_base": 35000, "precio_venta": 55000 }
+          { "codigo": "POL-008C", "presentacion": "Pack x6", "pvp_cant": "x6", "precio_venta": 55000 },
+          { "codigo": "POL-008A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 10000 }
         ]
       },
       {
-        "id": "PROD-004", "categoria": "Volcanes & Fuentes", "nombre": "Fuente Cuco Grande",
-        "imagen_codigo": "POL-008", "stock": "Disponible",
+        "id": "PROD-003", "categoria": "Volcanes & Fuentes", "nombre": "Cuco Pequeño",
+        "pvp": ["cuco pequeno"], "imagen_codigo": "POL-007", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-008A", "presentacion": "Unidad", "costo_base": 6000, "precio_venta": 10000 },
-          { "codigo": "POL-008B", "presentacion": "Pack", "costo_base": 35000, "precio_venta": 55000 }
+          { "codigo": "POL-007C", "presentacion": "Caja x12", "pvp_cant": "cajax12", "precio_venta": 55000 },
+          { "codigo": "POL-007A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 6000 }
         ]
       },
       // ═══════════════ LUCES & CHISPAS ═══════════════
       {
-        "id": "PROD-006", "categoria": "Luces & Chispas", "nombre": "Chispitas Mariposas",
-        "imagen_codigo": "POL-010", "stock": "Disponible",
+        "id": "PROD-006", "categoria": "Luces & Chispas", "nombre": "Chispita Mariposa",
+        "pvp": ["chispita mapriposa", "chispita mariposa", "chispitas mariposas"], "imagen_codigo": "POL-010", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-010A", "presentacion": "Unidad (cajita)", "costo_base": 1200, "precio_venta": 2000 },
-          { "codigo": "POL-011", "presentacion": "Pack x12 Cajitas", "costo_base": 13000, "precio_venta": 19000 }
+          { "codigo": "POL-011", "presentacion": "Pack x12", "pvp_cant": "x12", "precio_venta": 19000 },
+          { "codigo": "POL-010A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 2000 }
         ]
       },
       {
         "id": "PROD-043", "categoria": "Luces & Chispas", "nombre": "Mariposa",
-        "imagen_codigo": "POL-060", "stock": "Nuevo 2026",
+        "pvp": ["mariposa"], "imagen_codigo": "POL-060", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-060", "presentacion": "Unidad", "costo_base": 25000, "precio_venta": 40000 }
+          { "codigo": "POL-060C", "presentacion": "Pack x12", "pvp_cant": "x12", "precio_venta": 40000 },
+          { "codigo": "POL-060A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 5000 }
         ]
       },
       // ═══════════════ EFECTOS GIRATORIOS & PISO ═══════════════
       {
-        "id": "PROD-008", "categoria": "Efectos Giratorios & Piso", "nombre": "Rosa Cracker (Rosita)",
-        "imagen_codigo": "POL-014", "stock": "Disponible",
+        "id": "PROD-008", "categoria": "Efectos Giratorios & Piso", "nombre": "Rosita",
+        "pvp": ["rosita"], "imagen_codigo": "POL-014", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-014", "presentacion": "Paq x6", "costo_base": 6000, "precio_venta": 10000 },
-          { "codigo": "POL-016", "presentacion": "Caja x72", "costo_base": 40000, "precio_venta": 60000 }
+          { "codigo": "POL-016", "presentacion": "Caja x72", "pvp_cant": "x72", "precio_venta": 60000 },
+          { "codigo": "POL-014", "presentacion": "Paquete x6", "pvp_cant": "x6", "precio_venta": 10000 }
         ]
       },
       {
-        "id": "PROD-009", "categoria": "Efectos Giratorios & Piso", "nombre": "Crackel Barrel (Barrilito)",
-        "imagen_codigo": "POL-017", "stock": "Disponible",
+        "id": "PROD-009", "categoria": "Efectos Giratorios & Piso", "nombre": "Barrilito",
+        "pvp": ["barrilito"], "imagen_codigo": "POL-017", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-017", "presentacion": "Unidad", "costo_base": 6000, "precio_venta": 10000 },
-          { "codigo": "POL-018", "presentacion": "Caja x5", "costo_base": 25000, "precio_venta": 40000 }
+          { "codigo": "POL-018C", "presentacion": "Caja x6", "pvp_cant": "cajax6", "precio_venta": 40000 },
+          { "codigo": "POL-017A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 8000 }
         ]
       },
       {
         "id": "PROD-010", "categoria": "Efectos Giratorios & Piso", "nombre": "Helicóptero",
-        "imagen_codigo": "POL-019", "stock": "Disponible",
+        "pvp": ["helicoptero"], "imagen_codigo": "POL-019", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-019", "presentacion": "Pack x6", "costo_base": 18000, "precio_venta": 30000 }
+          { "codigo": "POL-019C", "presentacion": "Pack x6", "pvp_cant": "x6", "precio_venta": 25000 },
+          { "codigo": "POL-019A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 5000 }
         ]
       },
       // ═══════════════ VARAS & LANZADORES ═══════════════
       {
-        "id": "PROD-011", "categoria": "Varas & Lanzadores", "nombre": "Vara Soplona 30 Luces",
-        "imagen_codigo": "POL-020", "stock": "Disponible",
+        "id": "PROD-011", "categoria": "Varas & Lanzadores", "nombre": "Soplona 30 Tiros",
+        "pvp": ["soplona 30 tiros"], "imagen_codigo": "POL-020", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-020", "presentacion": "Unidad", "costo_base": 8000, "precio_venta": 13000 },
-          { "codigo": "POL-022", "presentacion": "Docena x12", "costo_base": 85000, "precio_venta": 130000 }
+          { "codigo": "POL-022", "presentacion": "Docena x12", "pvp_cant": "x12", "precio_venta": 130000 },
+          { "codigo": "POL-020", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 13000 }
         ]
       },
       {
-        "id": "PROD-013", "categoria": "Varas & Lanzadores", "nombre": "Bazuka Mini",
-        "imagen_codigo": "POL-061", "stock": "Disponible",
+        "id": "PROD-013", "categoria": "Varas & Lanzadores", "nombre": "Mini Bazuka",
+        "pvp": ["mini bazuka"], "imagen_codigo": "POL-061", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-061", "presentacion": "Unidad", "costo_base": 55000, "precio_venta": 90000 }
+          { "codigo": "POL-061", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 90000 }
         ]
       },
       // ═══════════════ DETONANTES & MECHAS ═══════════════
       {
         "id": "PROD-015", "categoria": "Detonantes & Mechas", "nombre": "Traqui Traqui",
-        "imagen_codigo": "POL-027", "stock": "Disponible",
+        "pvp": ["traqui traqui"], "imagen_codigo": "POL-027", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-027", "presentacion": "Hoja x150", "costo_base": 5500, "precio_venta": 9000 },
-          { "codigo": "POL-028", "presentacion": "Pack x3 Hojas (450 uds)", "costo_base": 15000, "precio_venta": 27000 }
+          { "codigo": "POL-028", "presentacion": "Cartilla (3 hojas)", "pvp_cant": "cartilla", "precio_venta": 27000 },
+          { "codigo": "POL-027", "presentacion": "Hoja", "pvp_cant": "hoja", "precio_venta": 9000 }
         ]
       },
       // ═══════════════ GOLPES & ESTALLIDOS ═══════════════
       {
-        "id": "PROD-018", "categoria": "Golpes & Estallidos", "nombre": "1 Golpe (Fosforito)",
-        "imagen_codigo": "POL-033", "stock": "Disponible",
+        "id": "PROD-018", "categoria": "Golpes & Estallidos", "nombre": "Fosforito",
+        "pvp": ["fosforito caja x 100", "fosforito"], "imagen_codigo": "POL-033", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-033B", "presentacion": "Pack x50", "costo_base": 18000, "precio_venta": 30000 },
-          { "codigo": "POL-034", "presentacion": "Caja x100", "costo_base": 28000, "precio_venta": 45000 }
+          { "codigo": "POL-034", "presentacion": "Caja x100", "pvp_cant": "cajax100", "precio_venta": 45000 },
+          { "codigo": "POL-033C", "presentacion": "Paquete x50", "pvp_cant": "paquetex50", "precio_venta": 25000 }
         ]
       },
       {
         "id": "PROD-019", "categoria": "Golpes & Estallidos", "nombre": "4 Golpes",
-        "imagen_codigo": "POL-035", "stock": "Disponible",
+        "pvp": ["4 golpe", "4 golpes"], "imagen_codigo": "POL-035", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-035B", "presentacion": "Cajita", "costo_base": 1500, "precio_venta": 2500 },
-          { "codigo": "POL-036", "presentacion": "Caja x20 Cajitas", "costo_base": 30000, "precio_venta": 50000 }
+          { "codigo": "POL-036C", "presentacion": "Caja x20 cajitas", "pvp_cant": "x20", "precio_venta": 45000 },
+          { "codigo": "POL-035B", "presentacion": "Cajita", "pvp_cant": "xcajita", "precio_venta": 2500 }
         ]
       },
       {
         "id": "PROD-021", "categoria": "Golpes & Estallidos", "nombre": "Metralleta",
-        "imagen_codigo": "POL-040", "stock": "Disponible",
+        "pvp": ["metralleta"], "imagen_codigo": "POL-040", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-042", "presentacion": "Caja", "costo_base": 30000, "precio_venta": 50000 }
+          { "codigo": "POL-042", "presentacion": "Paquete x40", "pvp_cant": "x40", "precio_venta": 50000 },
+          { "codigo": "POL-042A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 1600 }
+        ]
+      },
+      {
+        "id": "PROD-044", "categoria": "Golpes & Estallidos", "nombre": "Mata Burro",
+        "pvp": ["mata burro (reemplazo zeus)", "mata burro"], "imagen_codigo": "POL-063", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-063C", "presentacion": "Paquete x20", "pvp_cant": "x20", "precio_venta": 45000 },
+          { "codigo": "POL-063A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 3000 }
+        ]
+      },
+      {
+        "id": "PROD-045", "categoria": "Golpes & Estallidos", "nombre": "Martillo",
+        "pvp": ["martillo"], "imagen_codigo": "POL-037", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-064C", "presentacion": "Caja x50", "pvp_cant": "x50", "precio_venta": 50000 },
+          { "codigo": "POL-064A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 1500 }
         ]
       },
       // ═══════════════ TORTAS & ESPECTÁCULOS AÉREOS ═══════════════
       {
         "id": "PROD-026", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 25 Luces",
-        "imagen_codigo": "POL-046", "stock": "Disponible",
+        "pvp": ["torta 25 luces"], "imagen_codigo": "POL-046", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-046", "presentacion": "Unidad", "costo_base": 42000, "precio_venta": 65000 }
+          { "codigo": "POL-046", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 65000 }
         ]
       },
       {
         "id": "PROD-027", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 36 Luces",
-        "imagen_codigo": "POL-062", "stock": "Nuevo 2026",
+        "pvp": ["torta 36 luces"], "imagen_codigo": "POL-062", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-062", "presentacion": "Unidad", "costo_base": 50000, "precio_venta": 80000 }
+          { "codigo": "POL-062", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 80000 }
+        ]
+      },
+      {
+        "id": "PROD-028", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 49 Luces",
+        "pvp": ["torta 49 luces"], "imagen_codigo": "POL-065", "stock": "Disponible",
+        "presentaciones": [
+          { "codigo": "POL-065", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 110000 }
+        ]
+      },
+      {
+        "id": "PROD-029", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 100 Luces",
+        "pvp": ["torta 100 luces"], "imagen_codigo": "POL-049", "stock": "Disponible",
+        "presentaciones": [
+          { "codigo": "POL-066", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 330000 }
         ]
       },
       // ═══════════════ COMBOS 2026 ═══════════════
@@ -1064,7 +1103,7 @@
         "ahorro_texto": "Ahorras $5,000 (8%)",
         "contenido": ["Volcancito Pack x10", "Chispitas Mariposas Pack x12", "Traqui Traqui Pack x3 Hojas"],
         "presentaciones": [
-          { "codigo": "COMBO-N01", "presentacion": "Combo completo", "costo_base": 38000, "precio_venta": 56000 }
+          { "codigo": "COMBO-N01", "presentacion": "Combo completo", "precio_venta": 56000 }
         ]
       },
       {
@@ -1074,7 +1113,7 @@
         "ahorro_texto": "Ahorras $11,000 (9%)",
         "contenido": ["Volcancito Pack x10", "Chispitas Mariposas Pack x12", "Rosa Cracker Caja x72", "Traqui Traqui Pack x3 Hojas"],
         "presentaciones": [
-          { "codigo": "COMBO-N02", "presentacion": "Combo completo", "costo_base": 68000, "precio_venta": 110000 }
+          { "codigo": "COMBO-N02", "presentacion": "Combo completo", "precio_venta": 110000 }
         ]
       },
       {
@@ -1084,7 +1123,7 @@
         "ahorro_texto": "Ahorras $21,000 (10%)",
         "contenido": ["Chispitas Mariposas Pack x12", "Rosa Cracker Caja x72", "Metralleta Caja", "Torta 25 Luces", "Traqui Traqui Pack x3 Hojas"],
         "presentaciones": [
-          { "codigo": "COMBO-N03", "presentacion": "Combo completo", "costo_base": 125000, "precio_venta": 200000 }
+          { "codigo": "COMBO-N03", "presentacion": "Combo completo", "precio_venta": 200000 }
         ]
       },
       {
@@ -1094,7 +1133,7 @@
         "ahorro_texto": "Ahorras $50,000 (10%)",
         "contenido": ["Fuente Cuco Grande Pack", "Fuente Cuco Pequeña Pack", "Rosa Cracker Caja x72", "Metralleta Caja", "Torta 36 Luces", "Bazuka Mini", "Vara Soplona Docena x12"],
         "presentaciones": [
-          { "codigo": "COMBO-N04", "presentacion": "Combo completo", "costo_base": 310000, "precio_venta": 470000 }
+          { "codigo": "COMBO-N04", "presentacion": "Combo completo", "precio_venta": 470000 }
         ]
       }
     ];
@@ -1777,58 +1816,128 @@
     });
     document.getElementById("modalSendBtn").addEventListener("click", submitOrder);
 
-    // ═══════════════ CARGA DE PRECIOS EN VIVO DESDE SHEET ═══════════════
+    // ═══════════════ CARGA DE PRECIOS EN VIVO (pestaña PVP) ═══════════════
+    // v14.0: solo se aceptan precios cuando el Apps Script responde con
+    // fuente "PVP" (Codigo.gs v4.0, lee "Compras Pólvora 2026" → PVP).
+    // Respuestas del script antiguo (catálogo de 54 referencias, desactualizado)
+    // se IGNORAN para no mostrar precios viejos. Sin respuesta válida, la web
+    // usa los precios PVP embebidos arriba.
+    function normPvp(t) {
+      return String(t == null ? "" : t)
+        .normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/\s+/g, " ").trim();
+    }
+    function normCant(t) {
+      return normPvp(t).replace(/\s+/g, "");
+    }
+    function esCombo(prod) { return !!prod.es_combo; }
+
+    function reconstruirPlano() {
+      CATALOGO_PLANO.length = 0;
+      CATALOGO_AGRUPADO.forEach(prod => {
+        prod.presentaciones.forEach(pres => {
+          CATALOGO_PLANO.push({
+            codigo: pres.codigo,
+            categoria: prod.categoria,
+            nombre: prod.nombre,
+            presentacion: pres.presentacion,
+            precio_venta: pres.precio_venta,
+            stock: prod.stock || "Disponible"
+          });
+        });
+      });
+    }
+
+    function limpiarCarrito() {
+      Object.keys(state.cart).forEach(code => {
+        if (!CATALOGO_PLANO.some(x => x.codigo === code)) delete state.cart[code];
+      });
+      try { localStorage.setItem("pb_cart", JSON.stringify(state.cart)); } catch (e) {}
+    }
+
+    function aplicarPVP(filas) {
+      // filas: [{ producto, cantidad, precio, estado? }]
+      const usados = new Set();
+      const buscar = (nombres, cant) => {
+        for (let i = 0; i < filas.length; i++) {
+          const f = filas[i];
+          if (nombres.includes(normPvp(f.producto)) && normCant(f.cantidad) === cant) return i;
+        }
+        return -1;
+      };
+      let actualizados = 0, ocultos = 0, nuevos = 0;
+
+      for (let k = CATALOGO_AGRUPADO.length - 1; k >= 0; k--) {
+        const prod = CATALOGO_AGRUPADO[k];
+        if (esCombo(prod) || !prod.pvp) continue;
+        const nombres = prod.pvp.map(normPvp);
+        let estadoProd = null;
+        prod.presentaciones = prod.presentaciones.filter(pres => {
+          const idx = buscar(nombres, normCant(pres.pvp_cant));
+          if (idx < 0) { ocultos++; return false; }
+          usados.add(idx);
+          const precio = Number(filas[idx].precio);
+          if (precio > 0) { pres.precio_venta = precio; actualizados++; }
+          if (filas[idx].estado) {
+            const s = String(filas[idx].estado);
+            if (!estadoProd || isProductUnavailable(s)) estadoProd = s;
+          }
+          return precio > 0;
+        });
+        if (estadoProd) prod.stock = estadoProd;
+        if (prod.presentaciones.length === 0) CATALOGO_AGRUPADO.splice(k, 1);
+      }
+
+      // Filas de PVP que la web aún no conoce → se publican como producto nuevo
+      const extra = {};
+      filas.forEach((f, i) => {
+        if (usados.has(i) || !(Number(f.precio) > 0) || !String(f.producto || "").trim()) return;
+        const key = normPvp(f.producto);
+        if (!extra[key]) {
+          const slug = key.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").toUpperCase().slice(0, 24);
+          extra[key] = {
+            id: "PVP-" + slug, categoria: "Nuevos", nombre: String(f.producto).trim(),
+            imagen_codigo: "PVP-" + slug, stock: f.estado || "Disponible", presentaciones: []
+          };
+        }
+        const cant = String(f.cantidad || "").trim() || "Unidad";
+        extra[key].presentaciones.push({
+          codigo: extra[key].id + "-" + normCant(cant).replace(/[^a-z0-9]+/g, "").toUpperCase(),
+          presentacion: cant, precio_venta: Number(f.precio)
+        });
+        nuevos++;
+      });
+      const primerCombo = CATALOGO_AGRUPADO.findIndex(esCombo);
+      const nuevosProd = Object.values(extra);
+      CATALOGO_AGRUPADO.splice(primerCombo < 0 ? CATALOGO_AGRUPADO.length : primerCombo, 0, ...nuevosProd);
+      nuevosProd.forEach(prod => { state.quantities[prod.id] = 1; });
+
+      CATALOGO_AGRUPADO.forEach(prod => {
+        const sel = state.selectedVariant[prod.id];
+        if (!prod.presentaciones.some(p => p.codigo === sel)) {
+          state.selectedVariant[prod.id] = prod.presentaciones[0].codigo;
+        }
+      });
+      return { actualizados, ocultos, nuevos };
+    }
+
     async function cargarPreciosVivos() {
       try {
         const resp = await fetch(APPS_SCRIPT_URL, { method: "GET" });
         const data = await resp.json();
-        if (!data.ok || !data.precios) {
-          console.warn("Precios en vivo: respuesta sin datos, usando precios locales de respaldo.");
+        if (!data || !data.ok || data.fuente !== "PVP" || !Array.isArray(data.pvp) || data.pvp.length === 0) {
+          console.warn("Precios en vivo: el Apps Script no entrega la pestaña PVP (requiere Codigo.gs v4). Se usan los precios PVP embebidos.");
           return;
         }
-        const p = data.precios;
-        const est = data.estados || {};
-        let updated = 0;
-        let statusUpdated = 0;
-        CATALOGO_AGRUPADO.forEach(prod => {
-          // Aplicar estado: si CUALQUIER presentación tiene estado en Sheet, se usa el más restrictivo
-          let worstStatus = null;
-          prod.presentaciones.forEach(pres => {
-            if (p[pres.codigo] !== undefined && p[pres.codigo] > 0) {
-              pres.precio_venta = p[pres.codigo];
-              updated++;
-            }
-            if (est[pres.codigo]) {
-              const s = est[pres.codigo];
-              if (!worstStatus || isProductUnavailable(s)) {
-                worstStatus = s;
-              }
-            }
-          });
-          if (worstStatus) {
-            prod.stock = worstStatus;
-            statusUpdated++;
-          }
-        });
-        // Reconstruir CATALOGO_PLANO con precios y estados actualizados
-        CATALOGO_PLANO.length = 0;
-        CATALOGO_AGRUPADO.forEach(prod => {
-          prod.presentaciones.forEach(pres => {
-            CATALOGO_PLANO.push({
-              codigo: pres.codigo,
-              categoria: prod.categoria,
-              nombre: prod.nombre,
-              presentacion: pres.presentacion,
-              precio_venta: pres.precio_venta,
-              stock: prod.stock || "Disponible"
-            });
-          });
-        });
+        const r = aplicarPVP(data.pvp);
+        reconstruirPlano();
+        limpiarCarrito();
+        initCategories();
         renderGrid();
         updateCartBar();
-        console.log(`Precios en vivo: ${updated} precios, ${statusUpdated} estados actualizados desde Sheet.`);
+        console.log(`Precios en vivo (PVP): ${r.actualizados} actualizados, ${r.ocultos} ocultos, ${r.nuevos} nuevos.`);
       } catch (err) {
-        console.warn("No se pudieron cargar precios en vivo, usando respaldo local:", err.message);
+        console.warn("No se pudieron cargar precios en vivo, usando precios PVP embebidos:", err.message);
       }
     }
 
@@ -1882,6 +1991,7 @@
         }
       }
     } catch(e) {}
+    limpiarCarrito();
 
     // ═══════════════ INIT ═══════════════
     initCategories();
