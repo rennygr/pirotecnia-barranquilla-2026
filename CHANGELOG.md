@@ -1,5 +1,17 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.0 — 2026-12-05
+- **Mejora visual (solo CSS).** Sin cambios en precios, catálogo, carrito, combos, Apps Script ni WhatsApp: todo lo que va después de `</style>` en `index.html` quedó idéntico a v14.2.
+- Tipografía: Montserrat (títulos) + Inter (texto) desde Google Fonts, con respaldo a la fuente del sistema si no cargan.
+- Tarjetas: fondo blanco, esquinas más redondeadas, sombra suave, zoom de la foto al pasar el mouse, botón "Agregar" dorado con texto oscuro (antes blanco sobre dorado, poco legible), selector de cantidad unificado.
+- Precios en verde más oscuro (#15803d) para mejor contraste sobre blanco.
+- Buscador con ícono de lupa, chips de categoría con estado activo negro/dorado, campos con foco dorado.
+- Hero con título más grande y entrada animada; franja dorada con brillo; header con efecto vidrio.
+- Móvil: header fijo compacto (antes ocupaba ~40% de la pantalla), chips en una sola fila deslizable, barra del carrito en una línea, fotos más bajas.
+- Modal del pedido: entrada animada, campos más claros, ítems del carrito legibles en móvil. Corregido desbordamiento horizontal del formulario en celulares (el selector de sector se salía del recuadro).
+- Accesibilidad: respeta "reducir movimiento" del sistema; contorno visible al navegar con teclado.
+- Reversible: borrar el bloque "CAPA VISUAL v15.0" al final del `<style>` y las 3 líneas de Google Fonts del `<head>`.
+
 ## v14.2 — 2026-12-05
 - **Orden del repositorio** (sin cambios en `index.html` ni en precios).
 - Movidos a `_archivo/` los archivos que la web ya no usa: `catalogo_2026.js` (catálogo viejo, index.html no lo carga) y 32 archivos de `img/` sin referencia (COMBO-01..08, combo_1..4.png, 18 fotos POL-xxx de referencias retiradas, LEEME.txt, desktop.ini).
