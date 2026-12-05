@@ -71,3 +71,10 @@
 
 ## v2.0 — 2026-11-23
 - Versión inicial del catálogo web
+
+## v14.1 — 2026-12-05
+- Coordenadas de despacho actualizadas a Zona Franca de Barranquilla (nunca visible al cliente).
+- Tarifa de domicilio ajustada a $1.500/km (era $3.000/km).
+- Aviso: "Las entregas se realizan en el orden en que los pedidos son recibidos".
+- Soporte para precios de combos dinámicos desde la pestaña PVP (separador "COMBOS").
+- Función `aplicarCombos()` actualiza precios y ahorro de combos desde el Apps Script.
