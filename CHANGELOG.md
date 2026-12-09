@@ -1,5 +1,18 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.2 — 2026-12-09
+- **Vista previa al compartir el enlace** (WhatsApp, Facebook): ahora sale la foto del Combo Familiar, título y descripción. Antes no había imagen (`og:image`).
+- **Datos del negocio para Google** (schema.org `Store`): nombre, teléfono y zona de cobertura (Barranquilla y Soledad). No incluye dirección ni coordenadas.
+- **SEO técnico:** `canonical`, `robots.txt` (excluye `_archivo/`) y `sitemap.xml`.
+- **Página 404** propia (`404.html`) con botón al catálogo y a WhatsApp, en vez del error genérico de GitHub.
+- **Búsqueda sin tildes:** "volcan" encuentra "Volcán", "pequeno" encuentra "Pequeño". También busca dentro del contenido de los combos ("traqui" muestra los combos que lo incluyen).
+- **Enlaces directos por categoría o búsqueda** para publicaciones y estados: `?categoria=combos`, `?categoria=tortas`, `?buscar=volcan`. Se combinan con el vendedor: `?categoria=combos&v=natasha`.
+- **Vendedor por primer nombre:** `?v=natasha` ahora selecciona "Natasha Gambin" (antes quedaba como "Otro").
+- **Video de portada liviano:** no se descarga si el cliente tiene "ahorro de datos" o pidió menos animación; queda la imagen de portada. Se agregó `img/hero-poster.jpg` (52 KB), que faltaba (daba error 404). Se puede reemplazar por otra foto con el mismo nombre.
+- **Accesibilidad:** la foto de cada producto se abre con teclado (Enter), el visor de fotos tiene botón "Cerrar" etiquetado y devuelve el foco; Escape cierra también la ventana del pedido; buscador y botones +/- con etiqueta para lectores de pantalla; el nombre del producto es un encabezado.
+- Seguridad: nombre, categoría y presentación del producto se escapan antes de mostrarse (llegan del sheet en vivo).
+- Sin cambios en precios, carrito, cálculo de domicilio, registro de pedidos ni Apps Script.
+
 ## v15.1 — 2026-12-09
 - **Aviso de solo mayores de edad.** Ventana al entrar ("¿Eres mayor de 18 años?"); se recuerda 30 días en el navegador. Con "No" no deja ver el catálogo. Franja fija "Solo mayores de 18 años" bajo el banner, texto en el pie de página y casilla obligatoria "Confirmo que soy mayor de 18 años" antes de enviar el pedido (va también en el mensaje de WhatsApp y en el registro `mayor_edad`). Referencia: Ley 2224 de 2022, art. 8 (prohibición de manipulación por menores y personas en estado de embriaguez).
 - **Imágenes de combos rehechas** (COMBO-N01..N04) con fotos reales de cada producto y el contenido exacto de la pestaña PVP. Antes listaban productos que el combo no trae (p. ej. Fosforito, Barrilito, Helicóptero) y precios viejos. Ya no llevan precio dentro de la imagen. Torta 25, Torta 36 y Mini bazuka salen con ilustración porque aún no tienen foto.
