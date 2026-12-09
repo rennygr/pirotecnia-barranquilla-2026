@@ -1,5 +1,12 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.1 — 2026-12-09
+- **Franja «Promociones de temporada»** entre el encabezado y el buscador: 4 tarjetas (Combo Familiar, Torta 100 tiros, Domicilio Barranquilla y Soledad, Celebra seguro). En computador van en una fila; en celular se deslizan de lado, una tarjeta a la vez.
+- Los precios de las promos **no están escritos a mano**: se leen del catálogo (respaldo o PVP en vivo) y se actualizan cuando llegan los precios en vivo. Si el producto no existe o está agotado, la tarjeta oculta el precio.
+- Combo y Torta filtran el catálogo y bajan hasta los filtros (sin quedar tapados por el encabezado fijo); Domicilio abre WhatsApp; Celebra seguro despliega 5 consejos.
+- **Aviso «Venta solo a mayores de 18 años»** en la franja y en el pie de página (Ley 2224 de 2022).
+- No cambia precios, carrito, cálculo de domicilio, Apps Script ni pedidos. Todo lo nuevo está marcado «v15.1» (bloque CSS, `<section class="promo-strip">` y un `<script>` aparte al final) para quitarlo fácil.
+
 ## v15.0 — 2026-12-05
 - **Mejora visual (solo CSS).** Sin cambios en precios, catálogo, carrito, combos, Apps Script ni WhatsApp: todo lo que va después de `</style>` en `index.html` quedó idéntico a v14.2.
 - Tipografía: Montserrat (títulos) + Inter (texto) desde Google Fonts, con respaldo a la fuente del sistema si no cargan.
