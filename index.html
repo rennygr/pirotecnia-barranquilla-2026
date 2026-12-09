@@ -2,6 +2,13 @@
 <!-- Pirotecnia Barranquilla 2026 | v15.1 | 2026-12-09 | Franja de promociones de temporada + aviso mayores de 18. | Antes: v14.2 2026-12-05 | URL Apps Script v4.1 (nueva implementación). | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
 <html lang="es">
 <head>
+  <script>
+    /* v15.1 aviso +18: si ya confirmó la edad (vigente 30 días) no se muestra el aviso. */
+    try {
+      var ed = JSON.parse(localStorage.getItem("pb_mayor_edad") || "null");
+      if (ed && ed.ok === true && (Date.now() - ed.t) < 30 * 864e5) document.documentElement.classList.add("edad-ok");
+    } catch (e) {}
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Catálogo oficial de pólvora y pirotecnia en Barranquilla y Soledad. Tortas, volcanes, bengalas, combos y más. Domicilios a tu puerta. Temporada 2026." />
@@ -1069,6 +1076,28 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
+    /* ── v15.1 · Aviso de solo mayores de edad (Ley 2224 de 2022) ── */
+    .age-gate { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px;
+      background: radial-gradient(circle at 80% 10%, rgba(212,175,55,.25), transparent 40%), rgba(10,6,20,.96); }
+    html.edad-ok .age-gate { display: none; }
+    html:not(.edad-ok) body { overflow: hidden; }
+    .age-card { width: 100%; max-width: 430px; background: #fff; border-radius: 20px; padding: 28px 24px 22px; text-align: center;
+      box-shadow: 0 25px 60px rgba(0,0,0,.5); border-top: 6px solid var(--accent-2); color: #1a1a1a; }
+    .age-badge { width: 76px; height: 76px; margin: 0 auto 12px; border-radius: 50%; border: 4px solid #dc2626; color: #dc2626;
+      display: flex; align-items: center; justify-content: center; font: 900 1.6rem/1 Montserrat, Inter, sans-serif; }
+    .age-card h2 { font: 800 1.35rem/1.2 Montserrat, Inter, sans-serif; margin: 0 0 10px; }
+    .age-card p { font-size: .95rem; line-height: 1.5; color: #444; margin: 0 0 8px; }
+    .age-card .age-ley { font-size: .78rem; color: #777; }
+    .age-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .age-actions button { width: 100%; padding: 13px 16px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; border: 0; }
+    .age-si { background: linear-gradient(90deg, #d4af37, #f2c94c); color: #1a1200; }
+    .age-no { background: #f1f1f1; color: #444; }
+    .age-actions button:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 2px; }
+    .aviso-edad { background: #1a1a1a; color: #fff; text-align: center; font-size: .82rem; padding: 7px 12px; line-height: 1.4; }
+    .aviso-edad strong { color: #f87171; }
+    .check-edad { display: flex; gap: 10px; align-items: flex-start; background: #fff7ed; border: 1px solid #fdba74; border-radius: 10px;
+      padding: 10px 12px; font-size: .9rem; line-height: 1.4; margin: 6px 0 10px; cursor: pointer; }
+    .check-edad input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: #c2410c; }
 
     /* ═══════════════════════════════════════════════════════════════
        PROMOCIONES DE TEMPORADA v15.1 — 2026-12-09
@@ -1116,6 +1145,19 @@
   </style>
 </head>
 <body>
+  <!-- v15.1 Aviso de solo mayores de edad -->
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+    <div class="age-card" id="ageCard">
+      <div class="age-badge" aria-hidden="true">+18</div>
+      <h2 id="ageTitle">Sitio solo para mayores de edad</h2>
+      <p>La venta de pólvora y artículos pirotécnicos es <strong>exclusiva para mayores de 18 años</strong>.</p>
+      <p class="age-ley">Su manipulación está prohibida para menores de edad y para personas en estado de embriaguez (Ley 2224 de 2022, art. 8).</p>
+      <div class="age-actions">
+        <button type="button" class="age-si" id="ageYes">Sí, soy mayor de 18 años</button>
+        <button type="button" class="age-no" id="ageNo">No, soy menor de edad</button>
+      </div>
+    </div>
+  </div>
   <!-- Hero Banner con video de pólvora -->
   <div class="hero-banner">
     <video class="hero-video" autoplay muted loop playsinline poster="img/hero-poster.jpg">
@@ -1128,7 +1170,8 @@
       <a href="#catalogGrid" class="hero-cta">Ver Catálogo</a>
     </div>
   </div>
-  <div class="season-banner">🔥 <span>¡Nuevos Combos 2026!</span> — Ahorra hasta un 10% en combos armados 🎇</div>
+  <div class="aviso-edad">🔞 <strong>Solo mayores de 18 años.</strong> Prohibida la venta y manipulación de pólvora por menores de edad.</div>
+  <div class="season-banner">🔥 <span>¡Nuevos Combos 2026!</span> — <span id="comboAhorroMax">Ahorra hasta un 13% en combos armados</span> 🎇</div>
   <header>
     <div class="header-inner">
       <div>
@@ -1143,7 +1186,6 @@
   <section class="promo-strip" aria-label="Promociones de temporada">
     <div class="promo-head">
       <h2>Promociones de temporada</h2>
-      <span class="promo-age">Venta solo a mayores de 18 años</span>
     </div>
     <div class="promo-track" id="promoTrack">
       <button type="button" class="promo-card promo-combo" data-go-chip="Combos 2026">
@@ -1245,7 +1287,8 @@
           <select id="sellerSelect">
             <option value="Renny Gambin">Renny Gambin</option>
             <option value="Natasha Gambin">Natasha Gambin</option>
-            <option value="Natalia Luran">Natalia Luran</option>
+            <option value="Katiuska">Katiuska</option>
+            <option value="IronHeart">IronHeart</option>
             <option value="Otro">Otro (especificar nombre)</option>
           </select>
         </div>
@@ -1345,6 +1388,11 @@
         <input id="clientNote" type="text" placeholder="Ej. Hora de entrega o referencia de portería" />
       </div>
 
+      <label class="check-edad" for="ageConfirm">
+        <input type="checkbox" id="ageConfirm" />
+        <span>Confirmo que soy <strong>mayor de 18 años</strong> y que la pólvora será manipulada solo por adultos. *</span>
+      </label>
+
       <div class="sync-status" id="syncStatus"></div>
       <div class="modal-footer-actions">
         <strong>Productos: <span id="modalTotal" style="color:var(--ok);">$0</span></strong>
@@ -1374,7 +1422,7 @@
     <strong>Pirotecnia Barranquilla 2026</strong><br/>
     📞 <a href="tel:+573046720294">304 672 0294</a> · 💬 <a href="https://wa.me/573046720294" target="_blank" rel="noopener">WhatsApp</a><br/>
     Entregas exclusivamente a domicilio en Barranquilla y Soledad<br/>
-    <span class="footer-age">Venta solo a mayores de 18 años (Ley 2224 de 2022)</span><br/>
+    🔞 Venta exclusiva a mayores de 18 años. Prohibida la manipulación de pólvora por menores de edad y personas en estado de embriaguez (Ley 2224 de 2022).<br/>
     <small style="color:#888;">© 2026 Pirotecnia Barranquilla. Todos los derechos reservados.</small>
   </footer>
 
@@ -1434,8 +1482,8 @@
         "id": "PROD-006", "categoria": "Luces & Chispas", "nombre": "Chispita Mariposa",
         "pvp": ["chispita mapriposa", "chispita mariposa", "chispitas mariposas"], "imagen_codigo": "POL-010", "stock": "Disponible",
         "presentaciones": [
-          { "codigo": "POL-011", "presentacion": "Pack x12", "pvp_cant": "x12", "precio_venta": 19000 },
-          { "codigo": "POL-010A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 2000 }
+          { "codigo": "POL-011", "presentacion": "Pack x12", "pvp_cant": "x12", "precio_venta": 22000 },
+          { "codigo": "POL-010A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 2500 }
         ]
       },
       {
@@ -1485,6 +1533,22 @@
         "pvp": ["mini bazuka"], "imagen_codigo": "POL-061", "stock": "Disponible",
         "presentaciones": [
           { "codigo": "POL-061", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 90000 }
+        ]
+      },
+      {
+        "id": "PROD-046", "categoria": "Varas & Lanzadores", "nombre": "Cohete Silbador",
+        "pvp": ["cohete silbador", "cohetes silbadores"], "imagen_codigo": "POL-067", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-067C", "presentacion": "Caja x12 paquetes", "pvp_cant": "cajax12paquetes", "precio_venta": 70000 },
+          { "codigo": "POL-067", "presentacion": "Paquete x12", "pvp_cant": "paquetex12", "precio_venta": 7000 }
+        ]
+      },
+      {
+        "id": "PROD-047", "categoria": "Varas & Lanzadores", "nombre": "Mini Soplona",
+        "pvp": ["mini soplona", "mini soplonas"], "imagen_codigo": "POL-068", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-068C", "presentacion": "Paquete x12", "pvp_cant": "x12", "precio_venta": 70000 },
+          { "codigo": "POL-068", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 7000 }
         ]
       },
       // ═══════════════ DETONANTES & MECHAS ═══════════════
@@ -1570,9 +1634,10 @@
       {
         "id": "COMBO-N01", "categoria": "Combos 2026", "nombre": "Combo Chispa Barranquillera",
         "imagen_codigo": "COMBO-N01", "stock": "Promoción",
-        "es_combo": true, "valor_individual": 61000, "ahorro": 5000,
-        "ahorro_texto": "Ahorras $5,000 (8%)",
-        "contenido": ["Volcancito Pack x10", "Chispitas Mariposas Pack x12", "Traqui Traqui Pack x4 Hojas"],
+        "es_combo": true, "valor_individual": 64000, "ahorro": 8000,
+        "ahorro_texto": "Ahorras $8.000 (13%)",
+        "contenido": ["1 Volcán pequeño x10", "1 Chispita Mariposa x12", "1 Traqui Traqui (cartilla x4 hojas)"],
+        "componentes": ["POL-003", "POL-011", "POL-028"],
         "presentaciones": [
           { "codigo": "COMBO-N01", "presentacion": "Combo completo", "precio_venta": 56000 }
         ]
@@ -1580,9 +1645,10 @@
       {
         "id": "COMBO-N02", "categoria": "Combos 2026", "nombre": "Combo Familiar",
         "imagen_codigo": "COMBO-N02", "stock": "Promoción",
-        "es_combo": true, "valor_individual": 121000, "ahorro": 11000,
-        "ahorro_texto": "Ahorras $11,000 (9%)",
-        "contenido": ["Volcancito Pack x10", "Chispitas Mariposas Pack x12", "Rosa Cracker Caja x72", "Traqui Traqui Pack x4 Hojas"],
+        "es_combo": true, "valor_individual": 124000, "ahorro": 14000,
+        "ahorro_texto": "Ahorras $14.000 (11%)",
+        "contenido": ["1 Volcán pequeño x10", "1 Chispita Mariposa x12", "1 Rosita x72", "1 Traqui Traqui (cartilla x4 hojas)"],
+        "componentes": ["POL-003", "POL-011", "POL-016", "POL-028"],
         "presentaciones": [
           { "codigo": "COMBO-N02", "presentacion": "Combo completo", "precio_venta": 110000 }
         ]
@@ -1590,9 +1656,10 @@
       {
         "id": "COMBO-N03", "categoria": "Combos 2026", "nombre": "Combo Fiesta",
         "imagen_codigo": "COMBO-N03", "stock": "Promoción",
-        "es_combo": true, "valor_individual": 221000, "ahorro": 21000,
-        "ahorro_texto": "Ahorras $21,000 (10%)",
-        "contenido": ["Chispitas Mariposas Pack x12", "Rosa Cracker Caja x72", "Metralleta Caja", "Torta 25 Luces", "Traqui Traqui Pack x4 Hojas"],
+        "es_combo": true, "valor_individual": 224000, "ahorro": 24000,
+        "ahorro_texto": "Ahorras $24.000 (11%)",
+        "contenido": ["1 Chispita Mariposa x12", "1 Rosita x72", "1 Metralleta x40", "1 Torta 25 luces", "1 Traqui Traqui (cartilla x4 hojas)"],
+        "componentes": ["POL-011", "POL-016", "POL-042", "POL-046", "POL-028"],
         "presentaciones": [
           { "codigo": "COMBO-N03", "presentacion": "Combo completo", "precio_venta": 200000 }
         ]
@@ -1601,8 +1668,9 @@
         "id": "COMBO-N04", "categoria": "Combos 2026", "nombre": "Combo Premium Barranquilla",
         "imagen_codigo": "COMBO-N04", "stock": "Promoción",
         "es_combo": true, "valor_individual": 520000, "ahorro": 50000,
-        "ahorro_texto": "Ahorras $50,000 (10%)",
-        "contenido": ["Fuente Cuco Grande Pack", "Fuente Cuco Pequeña Pack", "Rosa Cracker Caja x72", "Metralleta Caja", "Torta 36 Luces", "Bazuka Mini", "Vara Soplona Docena x12"],
+        "ahorro_texto": "Ahorras $50.000 (10%)",
+        "contenido": ["1 Cuco grande x6", "1 Cuco pequeño caja x12", "1 Rosita x72", "1 Metralleta x40", "1 Torta 36 luces", "1 Mini bazuka", "1 Soplona 30 tiros x12"],
+        "componentes": ["POL-008C", "POL-007C", "POL-016", "POL-042", "POL-062", "POL-061", "POL-022"],
         "presentaciones": [
           { "codigo": "COMBO-N04", "presentacion": "Combo completo", "precio_venta": 470000 }
         ]
@@ -1658,6 +1726,7 @@
     })();
 
     const fmtCOP = (n) => "$" + Number(n || 0).toLocaleString("es-CO");
+    const escHtml = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const roundToThousand = (n) => Math.round(n / 1000) * 1000;
 
     function haversineKm(lat1, lon1, lat2, lon2) {
@@ -1866,15 +1935,16 @@
         // Combo-specific HTML
         let comboHtml = "";
         if (isCombo) {
-          const contenidoList = (prod.contenido || []).map(c => `<li>${c}</li>`).join("");
+          const contenidoList = (prod.contenido || []).map(c => `<li>${escHtml(c)}</li>`).join("");
+          const conAhorro = prod.ahorro > 0 && prod.valor_individual > active.precio_venta;
           comboHtml = `
-            <div class="combo-ahorro-badge">🏷️ ${prod.ahorro_texto}</div>
+            ${conAhorro ? `<div class="combo-ahorro-badge">🏷️ ${escHtml(prod.ahorro_texto)}</div>` : ""}
             <div class="combo-contenido">
               <div class="combo-contenido-title">Incluye:</div>
               <ul>${contenidoList}</ul>
             </div>
             <div class="combo-valor-ref">
-              <span class="combo-valor-tachado">${fmtCOP(prod.valor_individual)}</span>
+              ${conAhorro ? `<span class="combo-valor-tachado">${fmtCOP(prod.valor_individual)}</span>` : ""}
               <span class="combo-valor-real">${fmtCOP(active.precio_venta)}</span>
             </div>
           `;
@@ -2133,6 +2203,7 @@
         total_orden: ship.grandTotal,
         items: items,
         notas: note,
+        mayor_edad: "Sí (confirmado en la web)",
         estado: "Pendiente"
       };
 
@@ -2148,6 +2219,7 @@
         `Dirección: ${address}`,
         `Entrega: Solo a domicilio | Pago: ${paymentMethod}`,
         note ? `Nota: ${note}` : null,
+        `🔞 Cliente confirma ser mayor de 18 años`,
         "--------------------------------"
       ].filter(Boolean);
 
@@ -2204,6 +2276,11 @@
         document.getElementById("clientAddress").focus();
         return false;
       }
+      if (!document.getElementById("ageConfirm").checked) {
+        alert("La venta de pólvora es solo para mayores de 18 años. Marca la casilla de confirmación para continuar.");
+        document.getElementById("ageConfirm").focus();
+        return false;
+      }
       return true;
     }
 
@@ -2222,36 +2299,40 @@
       }
     }
 
-    async function submitOrder() {
+    function submitOrder() {
       if (!validateFormFields()) return;
 
       const btn = document.getElementById("modalSendBtn");
       const statusEl = document.getElementById("syncStatus");
       btn.disabled = true;
-      statusEl.textContent = "Registrando pedido en el sistema...";
 
       const bogotaTime = getBogotaDateTime();
       const orderId = generarIdOrden(bogotaTime.stamp);
       const { payload, messageText } = buildOrderDetails(orderId, bogotaTime);
 
+      // v15.1: el registro va en segundo plano (keepalive) y WhatsApp se abre en el mismo clic.
+      // Antes se esperaba ~1 s antes de abrir WhatsApp y algunos navegadores (Safari/iPhone)
+      // bloqueaban la ventana por no venir directo del clic.
       try {
-        await fetch(APPS_SCRIPT_URL, {
+        fetch(APPS_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           keepalive: true,
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
-        });
-        await new Promise(r => setTimeout(r, 800));
-        statusEl.textContent = "Pedido registrado (" + orderId + "). Abriendo WhatsApp...";
-      } catch (err) {
-        await new Promise(r => setTimeout(r, 800));
-        statusEl.textContent = "Redirigiendo a WhatsApp...";
-      }
+        }).catch(() => {});
+      } catch (err) {}
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
-      btn.disabled = false;
-      window.open(waUrl, "_blank");
+      const win = window.open(waUrl, "_blank");
+      if (win) {
+        try { win.opener = null; } catch (e) {}
+        statusEl.textContent = "Pedido " + orderId + " enviado. Se abrió WhatsApp: envía el mensaje para confirmar.";
+      } else {
+        statusEl.textContent = "Pedido " + orderId + " enviado. Abriendo WhatsApp...";
+        window.location.href = waUrl;
+      }
+      setTimeout(() => { btn.disabled = false; }, 1500);
     }
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -2392,6 +2473,14 @@
       return { actualizados, ocultos, nuevos };
     }
 
+    // v15.1: el contenido del combo también viene de PVP (columna B, un producto por renglón).
+    function contenidoDesdePvp(texto) {
+      return String(texto == null ? "" : texto)
+        .split(/\n|\s\+\s/)
+        .map(t => t.replace(/^[\s•·\-*]+/, "").trim())
+        .filter(Boolean)
+        .slice(0, 15);
+    }
     function aplicarCombos(combos) {
       if (!Array.isArray(combos) || combos.length === 0) return 0;
       let act = 0;
@@ -2402,15 +2491,45 @@
         const precio = Number(c.precio);
         if (!(precio > 0)) return;
         prod.presentaciones.forEach(pres => { pres.precio_venta = precio; });
-        if (prod.valor_individual && precio < prod.valor_individual) {
-          const ahorro = prod.valor_individual - precio;
-          const pct = Math.round(ahorro / prod.valor_individual * 100);
-          prod.ahorro = ahorro;
-          prod.ahorro_texto = "Ahorras $" + ahorro.toLocaleString("es-CO") + " (" + pct + "%)";
-        }
+        const contenido = contenidoDesdePvp(c.contenido);
+        if (contenido.length) prod.contenido = contenido;
         act++;
       });
+      recalcularCombos();
       return act;
+    }
+
+    // v15.1: "valor por separado" y ahorro de cada combo = suma de los precios ACTUALES
+    // de sus productos (campo "componentes"). Antes eran cifras fijas que quedaban viejas.
+    function precioPorCodigo(codigo) {
+      for (const p of CATALOGO_AGRUPADO) {
+        if (esCombo(p)) continue;
+        const q = p.presentaciones.find(x => x.codigo === codigo);
+        if (q) return Number(q.precio_venta) || 0;
+      }
+      return 0;
+    }
+    function recalcularCombos() {
+      let maxPct = 0;
+      CATALOGO_AGRUPADO.forEach(prod => {
+        if (!esCombo(prod) || !Array.isArray(prod.componentes) || !prod.componentes.length) return;
+        const precios = prod.componentes.map(precioPorCodigo);
+        const precio = Number(prod.presentaciones[0] && prod.presentaciones[0].precio_venta) || 0;
+        if (!precios.some(v => !(v > 0))) prod.valor_individual = precios.reduce((a, b) => a + b, 0);
+        const suma = Number(prod.valor_individual) || 0;
+        if (precio > 0 && precio < suma) {
+          const ahorro = suma - precio;
+          const pct = Math.round(ahorro / suma * 100);
+          prod.ahorro = ahorro;
+          prod.ahorro_texto = "Ahorras $" + ahorro.toLocaleString("es-CO") + " (" + pct + "%)";
+          maxPct = Math.max(maxPct, pct);
+        } else {
+          prod.ahorro = 0;
+          prod.ahorro_texto = "";
+        }
+      });
+      const el = document.getElementById("comboAhorroMax");
+      if (el) el.textContent = maxPct > 0 ? "Ahorra hasta un " + maxPct + "% en combos armados" : "Combos armados listos para tu celebración";
     }
 
     async function cargarPreciosVivos() {
@@ -2423,6 +2542,7 @@
         }
         const r = aplicarPVP(data.pvp);
         const rc = aplicarCombos(data.combos);
+        if (!rc) recalcularCombos();
         reconstruirPlano();
         limpiarCarrito();
         initCategories();
@@ -2486,7 +2606,23 @@
     } catch(e) {}
     limpiarCarrito();
 
+    // ═══════════════ AVISO +18 (v15.1) ═══════════════
+    document.getElementById("ageYes").addEventListener("click", () => {
+      try { localStorage.setItem("pb_mayor_edad", JSON.stringify({ ok: true, t: Date.now() })); } catch (e) {}
+      document.documentElement.classList.add("edad-ok");
+    });
+    document.getElementById("ageNo").addEventListener("click", () => {
+      document.getElementById("ageCard").innerHTML =
+        '<div class="age-badge" aria-hidden="true">+18</div>' +
+        '<h2 id="ageTitle">Lo sentimos</h2>' +
+        '<p>Este catálogo es solo para mayores de 18 años. La pólvora no es un juguete: pídele a un adulto responsable.</p>';
+    });
+    if (!document.documentElement.classList.contains("edad-ok")) {
+      setTimeout(() => { const b = document.getElementById("ageYes"); if (b) b.focus(); }, 50);
+    }
+
     // ═══════════════ INIT ═══════════════
+    recalcularCombos();
     initCategories();
     syncChipActive();
     toggleCustomSellerField();

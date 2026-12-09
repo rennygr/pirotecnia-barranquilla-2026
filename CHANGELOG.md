@@ -1,11 +1,21 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
 ## v15.1 — 2026-12-09
-- **Franja «Promociones de temporada»** entre el encabezado y el buscador: 4 tarjetas (Combo Familiar, Torta 100 tiros, Domicilio Barranquilla y Soledad, Celebra seguro). En computador van en una fila; en celular se deslizan de lado, una tarjeta a la vez.
-- Los precios de las promos **no están escritos a mano**: se leen del catálogo (respaldo o PVP en vivo) y se actualizan cuando llegan los precios en vivo. Si el producto no existe o está agotado, la tarjeta oculta el precio.
-- Combo y Torta filtran el catálogo y bajan hasta los filtros (sin quedar tapados por el encabezado fijo); Domicilio abre WhatsApp; Celebra seguro despliega 5 consejos.
-- **Aviso «Venta solo a mayores de 18 años»** en la franja y en el pie de página (Ley 2224 de 2022).
-- No cambia precios, carrito, cálculo de domicilio, Apps Script ni pedidos. Todo lo nuevo está marcado «v15.1» (bloque CSS, `<section class="promo-strip">` y un `<script>` aparte al final) para quitarlo fácil.
+- **Aviso de solo mayores de edad.** Ventana al entrar ("¿Eres mayor de 18 años?"); se recuerda 30 días en el navegador. Con "No" no deja ver el catálogo. Franja fija "Solo mayores de 18 años" bajo el banner, texto en el pie de página y casilla obligatoria "Confirmo que soy mayor de 18 años" antes de enviar el pedido (va también en el mensaje de WhatsApp y en el registro `mayor_edad`). Referencia: Ley 2224 de 2022, art. 8 (prohibición de manipulación por menores y personas en estado de embriaguez).
+- **Imágenes de combos rehechas** (COMBO-N01..N04) con fotos reales de cada producto y el contenido exacto de la pestaña PVP. Antes listaban productos que el combo no trae (p. ej. Fosforito, Barrilito, Helicóptero) y precios viejos. Ya no llevan precio dentro de la imagen. Torta 25, Torta 36 y Mini bazuka salen con ilustración porque aún no tienen foto.
+- **Combos: valor por separado y ahorro calculados** con los precios actuales de sus productos (antes eran cifras fijas y estaban desactualizadas: Chispa decía $61.000, real $64.000). El contenido del combo se toma también de PVP (columna B) cuando llega el precio en vivo. La franja "Ahorra hasta un X%" se calcula sola.
+- **Precios embebidos al día con PVP:** Chispita Mariposa x12 $19.000→$22.000 y unidad $2.000→$2.500 (los otros 33 precios ya coincidían).
+- **Vendedores del pedido:** Renny Gambin (por defecto), Natasha Gambin, Katiuska, IronHeart, Otro. Se retiró Natalia Luran (un enlace con `?vendedor=Natalia` sigue funcionando como "Otro").
+- **WhatsApp:** se abre en el mismo clic de "Registrar y Pedir"; antes se esperaba ~1 s y Safari/iPhone podía bloquear la ventana. El registro en el sheet sigue enviándose en segundo plano.
+- Fotos POL-001 (3,4 MB) y POL-019 (536 KB) reducidas a 116 KB y 100 KB, sin cambiar su aspecto.
+- Seguridad: el texto de combos que llega del sheet se escapa antes de mostrarse.
+- **Producto nuevo: Cohete Silbador** (Varas & Lanzadores, etiqueta "Nuevo 2026"): caja x12 paquetes $70.000 (POL-067C) y paquete x12 $7.000 (POL-067). Sin foto todavía (sale la ilustración genérica). En PVP debe ir como A="Cohete silbador", B="Caja x 12 paquetes" / "Paquete x 12".
+- **Producto nuevo: Mini Soplona** (Varas & Lanzadores, "Nuevo 2026"): paquete x12 $70.000 (POL-068C) y unidad $7.000 (POL-068). Sin foto todavía. En PVP: A="Mini soplona", B="X 12" / "Unidad".
+- **Franja de promociones (PR #5):**
+  - **Franja «Promociones de temporada»** entre el encabezado y el buscador: 4 tarjetas (Combo Familiar, Torta 100 tiros, Domicilio Barranquilla y Soledad, Celebra seguro). En computador van en una fila; en celular se deslizan de lado, una tarjeta a la vez.
+  - Los precios de las promos **no están escritos a mano**: se leen del catálogo (respaldo o PVP en vivo) y se actualizan cuando llegan los precios en vivo. Si el producto no existe o está agotado, la tarjeta oculta el precio.
+  - Combo y Torta filtran el catálogo y bajan hasta los filtros (sin quedar tapados por el encabezado fijo); Domicilio abre WhatsApp; Celebra seguro despliega 5 consejos.
+  - No cambia precios, carrito, cálculo de domicilio, Apps Script ni pedidos. Todo lo nuevo está marcado «v15.1» (bloque CSS, `<section class="promo-strip">` y un `<script>` aparte al final) para quitarlo fácil.
 
 ## v15.0 — 2026-12-05
 - **Mejora visual (solo CSS).** Sin cambios en precios, catálogo, carrito, combos, Apps Script ni WhatsApp: todo lo que va después de `</style>` en `index.html` quedó idéntico a v14.2.
