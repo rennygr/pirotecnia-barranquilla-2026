@@ -11,6 +11,11 @@
 - Seguridad: el texto de combos que llega del sheet se escapa antes de mostrarse.
 - **Producto nuevo: Cohete Silbador** (Varas & Lanzadores, etiqueta "Nuevo 2026"): caja x12 paquetes $70.000 (POL-067C) y paquete x12 $7.000 (POL-067). Sin foto todavía (sale la ilustración genérica). En PVP debe ir como A="Cohete silbador", B="Caja x 12 paquetes" / "Paquete x 12".
 - **Producto nuevo: Mini Soplona** (Varas & Lanzadores, "Nuevo 2026"): paquete x12 $70.000 (POL-068C) y unidad $7.000 (POL-068). Sin foto todavía. En PVP: A="Mini soplona", B="X 12" / "Unidad".
+- **Franja de promociones (PR #5):**
+  - **Franja «Promociones de temporada»** entre el encabezado y el buscador: 4 tarjetas (Combo Familiar, Torta 100 tiros, Domicilio Barranquilla y Soledad, Celebra seguro). En computador van en una fila; en celular se deslizan de lado, una tarjeta a la vez.
+  - Los precios de las promos **no están escritos a mano**: se leen del catálogo (respaldo o PVP en vivo) y se actualizan cuando llegan los precios en vivo. Si el producto no existe o está agotado, la tarjeta oculta el precio.
+  - Combo y Torta filtran el catálogo y bajan hasta los filtros (sin quedar tapados por el encabezado fijo); Domicilio abre WhatsApp; Celebra seguro despliega 5 consejos.
+  - No cambia precios, carrito, cálculo de domicilio, Apps Script ni pedidos. Todo lo nuevo está marcado «v15.1» (bloque CSS, `<section class="promo-strip">` y un `<script>` aparte al final) para quitarlo fácil.
 
 ## v15.0 — 2026-12-05
 - **Mejora visual (solo CSS).** Sin cambios en precios, catálogo, carrito, combos, Apps Script ni WhatsApp: todo lo que va después de `</style>` en `index.html` quedó idéntico a v14.2.
