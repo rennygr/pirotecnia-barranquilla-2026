@@ -9,6 +9,7 @@
 - **WhatsApp:** se abre en el mismo clic de "Registrar y Pedir"; antes se esperaba ~1 s y Safari/iPhone podía bloquear la ventana. El registro en el sheet sigue enviándose en segundo plano.
 - Fotos POL-001 (3,4 MB) y POL-019 (536 KB) reducidas a 116 KB y 100 KB, sin cambiar su aspecto.
 - Seguridad: el texto de combos que llega del sheet se escapa antes de mostrarse.
+- **Producto nuevo: Cohete Silbador** (Varas & Lanzadores, etiqueta "Nuevo 2026"): caja x12 paquetes $70.000 (POL-067C) y paquete x12 $7.000 (POL-067). Sin foto todavía (sale la ilustración genérica). En PVP debe ir como A="Cohete silbador", B="Caja x 12 paquetes" / "Paquete x 12".
 
 ## v15.0 — 2026-12-05
 - **Mejora visual (solo CSS).** Sin cambios en precios, catálogo, carrito, combos, Apps Script ni WhatsApp: todo lo que va después de `</style>` en `index.html` quedó idéntico a v14.2.
