@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v14.2 | 2026-12-05 | URL Apps Script v4.1 (nueva implementación). | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.1 | 2026-12-09 | Franja de promociones de temporada + aviso mayores de 18. | Antes: v14.2 2026-12-05 | URL Apps Script v4.1 (nueva implementación). | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -1069,6 +1069,50 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       PROMOCIONES DE TEMPORADA v15.1 — 2026-12-09
+       Franja de 4 promociones bajo el encabezado + aviso de mayores de edad.
+       Los precios se leen del catálogo (no están escritos aquí).
+       Para quitarla: borrar este bloque, la <section class="promo-strip">
+       y el <script> "PROMOCIONES v15.1" al final del body.
+       ═══════════════════════════════════════════════════════════════ */
+    .promo-strip { max-width: 1240px; margin: 18px auto 0; padding: 0 20px; }
+    .promo-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; }
+    .promo-head h2 { font-size: 1.05rem; font-weight: 800; margin: 0; color: var(--ink, #141414); }
+    .promo-age { font-size: .8rem; font-weight: 600; color: #7a5d00; background: #fff6d6; border: 1px solid #ecd58a; border-radius: 999px; padding: 4px 10px; }
+    .promo-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .promo-card {
+      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      min-height: 124px; padding: 14px 16px; border-radius: 14px; border: 1px solid #2a2a2a;
+      background: #161616; color: #f5f5f5; text-align: left; text-decoration: none; cursor: pointer;
+      font: inherit; overflow: hidden; box-shadow: var(--shadow-sm, none);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .promo-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--promo-c, #d4af37); }
+    .promo-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md, none); }
+    .promo-card:focus-visible { outline: 3px solid #d4af37; outline-offset: 2px; }
+    .promo-kicker { font-size: .74rem; font-weight: 700; color: var(--promo-c, #d4af37); }
+    .promo-title { font-family: var(--font-head, inherit); font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .promo-price { font-family: var(--font-head, inherit); font-size: 1.25rem; font-weight: 800; color: #f3d77a; white-space: nowrap; }
+    .promo-cta { margin-top: auto; padding-top: 6px; font-size: .8rem; font-weight: 600; color: #cfcfcf; }
+    .promo-combo { --promo-c: #d4af37; }
+    .promo-torta { --promo-c: #ff6b6b; }
+    .promo-domi  { --promo-c: #22c55e; }
+    .promo-safe  { --promo-c: #60a5fa; }
+    .promo-safe-panel { margin-top: 10px; background: #fff; border: 1px solid #e6dfcc; border-radius: 14px; padding: 12px 16px; font-size: .9rem; box-shadow: var(--shadow-sm, none); }
+    .promo-safe-panel ol { margin: 0; padding-left: 1.2em; }
+    .promo-safe-panel li { margin: 3px 0; }
+    .footer-age { display: inline-block; margin-top: 6px; font-weight: 600; }
+    #quickChips { scroll-margin-top: 96px; }
+    @media (max-width: 900px) { .promo-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .promo-strip { padding: 0 14px; margin-top: 14px; }
+      .promo-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+      .promo-track::-webkit-scrollbar { display: none; }
+      .promo-card { flex: 0 0 74%; scroll-snap-align: start; min-height: 112px; }
+      #quickChips { scroll-margin-top: 60px; }
+    }
   </style>
 </head>
 <body>
@@ -1094,6 +1138,48 @@
       <div class="sub" id="statsText">Pregunte por lo que no vea</div>
     </div>
   </header>
+
+  <!-- PROMOCIONES DE TEMPORADA v15.1 -->
+  <section class="promo-strip" aria-label="Promociones de temporada">
+    <div class="promo-head">
+      <h2>Promociones de temporada</h2>
+      <span class="promo-age">Venta solo a mayores de 18 años</span>
+    </div>
+    <div class="promo-track" id="promoTrack">
+      <button type="button" class="promo-card promo-combo" data-go-chip="Combos 2026">
+        <span class="promo-kicker">Noche del 24</span>
+        <strong class="promo-title">Combo Familiar</strong>
+        <span class="promo-price" data-promo="combo-familiar"></span>
+        <span class="promo-cta">Ver combos →</span>
+      </button>
+      <button type="button" class="promo-card promo-torta" data-go-chip="Tortas & Espectáculos Aéreos">
+        <span class="promo-kicker">Recibe el 2027</span>
+        <strong class="promo-title">Torta 100 tiros</strong>
+        <span class="promo-price" data-promo="torta-100"></span>
+        <span class="promo-cta">Ver tortas →</span>
+      </button>
+      <a class="promo-card promo-domi" href="https://wa.me/573046720294?text=Hola%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener">
+        <span class="promo-kicker">Domicilio</span>
+        <strong class="promo-title">Barranquilla y Soledad</strong>
+        <span class="promo-price">$1.500/km</span>
+        <span class="promo-cta">Negociable · pide con tiempo →</span>
+      </a>
+      <button type="button" class="promo-card promo-safe" id="promoSafeBtn" aria-expanded="false" aria-controls="promoSafe">
+        <span class="promo-kicker">Celebra seguro</span>
+        <strong class="promo-title">5 reglas para una noche sin quemados</strong>
+        <span class="promo-cta">Ver consejos ↓</span>
+      </button>
+    </div>
+    <div class="promo-safe-panel" id="promoSafe" hidden>
+      <ol>
+        <li>La pólvora la maneja solo un adulto sobrio.</li>
+        <li>Niños y mascotas, lejos y adentro.</li>
+        <li>Siempre un balde de agua cerca.</li>
+        <li>Si algo no prendió, no te acerques ni lo vuelvas a encender.</li>
+        <li>Enciende en espacio abierto, sobre una superficie firme.</li>
+      </ol>
+    </div>
+  </section>
 
   <div class="controls">
     <input id="searchInput" class="search-input" type="search" placeholder="Buscar por código (POL-001), nombre, torta, presentación o combo..." />
@@ -1288,6 +1374,7 @@
     <strong>Pirotecnia Barranquilla 2026</strong><br/>
     📞 <a href="tel:+573046720294">304 672 0294</a> · 💬 <a href="https://wa.me/573046720294" target="_blank" rel="noopener">WhatsApp</a><br/>
     Entregas exclusivamente a domicilio en Barranquilla y Soledad<br/>
+    <span class="footer-age">Venta solo a mayores de 18 años (Ley 2224 de 2022)</span><br/>
     <small style="color:#888;">© 2026 Pirotecnia Barranquilla. Todos los derechos reservados.</small>
   </footer>
 
@@ -2406,6 +2493,54 @@
     renderGrid();
     updateCartBar();
     cargarPreciosVivos();
+  </script>
+  <script>
+    // ═══════════════ PROMOCIONES v15.1 ═══════════════
+    // Lee los precios del catálogo ya cargado (respaldo o PVP en vivo).
+    // Si un producto no aparece o está agotado, la tarjeta oculta el precio.
+    (function () {
+      const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+      const buscar = {
+        "combo-familiar": p => p.id === "COMBO-N02" || norm(p.nombre).includes("combo familiar"),
+        "torta-100": p => p.id === "PROD-029" || (norm(p.nombre).includes("torta") && /\b100\b/.test(norm(p.nombre)))
+      };
+      function pintarPrecios() {
+        document.querySelectorAll("[data-promo]").forEach(el => {
+          const fn = buscar[el.dataset.promo];
+          const prod = fn && (typeof CATALOGO_AGRUPADO !== "undefined") ? CATALOGO_AGRUPADO.find(fn) : null;
+          const precio = prod && prod.presentaciones && prod.presentaciones[0] ? prod.presentaciones[0].precio_venta : 0;
+          const ok = prod && precio > 0 && !isProductUnavailable(prod.stock);
+          el.textContent = ok ? fmtCOP(precio) : "";
+          el.hidden = !ok;
+        });
+      }
+      document.querySelectorAll(".promo-card[data-go-chip]").forEach(card => {
+        card.addEventListener("click", () => {
+          const chip = Array.from(document.querySelectorAll("#quickChips .chip-btn"))
+            .find(b => b.dataset.chip === card.dataset.goChip);
+          if (chip) chip.click();
+          const destino = document.getElementById("quickChips");
+          if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      const safeBtn = document.getElementById("promoSafeBtn");
+      const safePanel = document.getElementById("promoSafe");
+      if (safeBtn && safePanel) {
+        safeBtn.addEventListener("click", () => {
+          const abrir = safePanel.hidden;
+          safePanel.hidden = !abrir;
+          safeBtn.setAttribute("aria-expanded", String(abrir));
+          safeBtn.querySelector(".promo-cta").textContent = abrir ? "Ocultar consejos ↑" : "Ver consejos ↓";
+        });
+      }
+      pintarPrecios();
+      // Cuando llegan los precios en vivo, renderGrid() redibuja el catálogo: se repintan las promos.
+      const grid = document.getElementById("catalogGrid");
+      if (grid && "MutationObserver" in window) {
+        const promoObs = new MutationObserver(pintarPrecios);
+        promoObs.observe(grid, { childList: true });
+      }
+    })();
   </script>
 </body>
 </html>
