@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.1 | 2026-12-09 | Franja de promociones de temporada + aviso mayores de 18. | Antes: v14.2 2026-12-05 | URL Apps Script v4.1 (nueva implementación). | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.2 | 2026-12-09 | SEO (vista previa al compartir, datos de negocio), búsqueda sin tildes, enlaces por categoría, accesibilidad, video liviano. | Antes: v15.1 2026-12-09 Franja de promociones + aviso +18. v14.2 2026-12-05 | URL Apps Script v4.1 (nueva implementación). | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
 <html lang="es">
 <head>
   <script>
@@ -16,7 +16,33 @@
   <meta property="og:title" content="Pirotecnia Barranquilla 2026 — Catálogo Oficial" />
   <meta property="og:description" content="Tortas, volcanes, bengalas, combos y más. Domicilios en Barranquilla y Soledad." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://pirotecniabarranquilla.com" />
+  <meta property="og:url" content="https://pirotecniabarranquilla.com/" />
+  <meta property="og:site_name" content="Pirotecnia Barranquilla" />
+  <meta property="og:locale" content="es_CO" />
+  <!-- v15.2: imagen de vista previa al compartir el enlace (WhatsApp, Facebook) -->
+  <meta property="og:image" content="https://pirotecniabarranquilla.com/img/COMBO-N02.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Combo de pólvora Pirotecnia Barranquilla 2026" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://pirotecniabarranquilla.com/" />
+  <!-- v15.2: datos del negocio para Google. Sin dirección ni coordenadas (entregas solo a domicilio). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Pirotecnia Barranquilla",
+    "url": "https://pirotecniabarranquilla.com/",
+    "image": "https://pirotecniabarranquilla.com/img/COMBO-N02.jpg",
+    "telephone": "+57 304 672 0294",
+    "description": "Pólvora y pirotecnia para la temporada de fin de año. Tortas, volcanes, bengalas y combos con domicilio en Barranquilla y Soledad.",
+    "areaServed": [
+      { "@type": "City", "name": "Barranquilla" },
+      { "@type": "City", "name": "Soledad" }
+    ],
+    "currenciesAccepted": "COP"
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>" />
   <title>Pirotecnia Barranquilla 2026 | Catálogo Oficial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1160,8 +1186,9 @@
   </div>
   <!-- Hero Banner con video de pólvora -->
   <div class="hero-banner">
-    <video class="hero-video" autoplay muted loop playsinline poster="img/hero-poster.jpg">
-      <source src="https://assets.mixkit.co/videos/4064/4064-360.mp4" type="video/mp4" />
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="img/hero-poster.jpg" aria-hidden="true">
+      <!-- v15.2: el video se activa por script (data-src) para no gastar datos si el cliente tiene "ahorro de datos" -->
+      <source data-src="https://assets.mixkit.co/videos/4064/4064-360.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -1224,7 +1251,7 @@
   </section>
 
   <div class="controls">
-    <input id="searchInput" class="search-input" type="search" placeholder="Buscar por código (POL-001), nombre, torta, presentación o combo..." />
+    <input id="searchInput" class="search-input" type="search" aria-label="Buscar productos" autocomplete="off" placeholder="Buscar por código (POL-001), nombre, torta, presentación o combo..." />
     <select id="categorySelect" class="cat-select" aria-label="Filtrar por categoría"></select>
   </div>
 
@@ -1267,7 +1294,7 @@
         <h3>Resumen y Datos de Domicilio</h3>
         <div style="display:flex; gap:8px; align-items:center;">
           <button class="mini-btn" id="clearCartBtn" type="button">Limpiar carrito</button>
-          <button class="qty-btn" id="closeModalBtn" type="button">✕</button>
+          <button class="qty-btn" id="closeModalBtn" type="button" aria-label="Cerrar pedido">✕</button>
         </div>
       </div>
 
@@ -1411,8 +1438,8 @@
   <button class="scroll-top" id="scrollTopBtn" aria-label="Volver arriba">↑</button>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-close" id="lightboxClose">✕</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto del producto">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar foto">✕</button>
     <img id="lightboxImg" src="" alt="" />
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
@@ -1714,7 +1741,10 @@
         if (!v) return;
         const select = document.getElementById("sellerSelect");
         const options = Array.from(select.options).map(o => o.value);
-        const matched = options.find(opt => opt.toLowerCase() === v.toLowerCase());
+        // v15.2: también acepta solo el primer nombre (?v=natasha → "Natasha Gambin").
+        const vl = v.toLowerCase();
+        const matched = options.find(opt => opt.toLowerCase() === vl) ||
+          options.find(opt => opt !== "Otro" && opt.toLowerCase().split(" ")[0] === vl);
         if (matched && matched !== "Otro") {
           select.value = matched;
         } else {
@@ -1727,6 +1757,7 @@
 
     const fmtCOP = (n) => "$" + Number(n || 0).toLocaleString("es-CO");
     const escHtml = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const normBusqueda = (t) => String(t == null ? "" : t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     const roundToThousand = (n) => Math.round(n / 1000) * 1000;
 
     function haversineKm(lat1, lon1, lat2, lon2) {
@@ -1866,15 +1897,17 @@
     }
 
     function renderGrid() {
-      const q = state.search.trim().toLowerCase();
+      // v15.2: búsqueda sin tildes ("volcan" encuentra "Volcán") y dentro del contenido de los combos.
+      const q = normBusqueda(state.search);
       let filtered = CATALOGO_AGRUPADO.filter(prod => {
         const matchCat = state.category === "Todos" || prod.categoria === state.category;
         const matchPres = prod.presentaciones.some(p =>
-          p.codigo.toLowerCase().includes(q) || p.presentacion.toLowerCase().includes(q)
+          normBusqueda(p.codigo).includes(q) || normBusqueda(p.presentacion).includes(q)
         );
         const matchQ = !q ||
-          prod.nombre.toLowerCase().includes(q) ||
-          prod.categoria.toLowerCase().includes(q) ||
+          normBusqueda(prod.nombre).includes(q) ||
+          normBusqueda(prod.categoria).includes(q) ||
+          (prod.contenido || []).some(c => normBusqueda(c).includes(q)) ||
           matchPres;
         return matchCat && matchQ;
       });
@@ -1913,7 +1946,7 @@
       grid.innerHTML = filtered.map(prod => {
         const active = getActivePresentation(prod);
         const qty = state.quantities[prod.id] || 1;
-        const safeName = prod.nombre.replace(/'/g, "");
+        const safeName = escHtml(String(prod.nombre).replace(/['\\]/g, ""));
         const imgCode = prod.imagen_codigo || active.codigo;
         const stockLabel = prod.stock || "Disponible";
         const isOut = isProductUnavailable(stockLabel);
@@ -1925,7 +1958,7 @@
             <label class="variant-box ${isSel ? "selected" : ""}" onclick="selectVariant('${prod.id}', '${pres.codigo}')">
               <span class="variant-left">
                 <input type="radio" name="var-${prod.id}" ${isSel ? "checked" : ""} />
-                <span class="variant-name">${pres.presentacion}</span>
+                <span class="variant-name">${escHtml(pres.presentacion)}</span>
               </span>
               <span class="variant-price">${fmtCOP(pres.precio_venta)}</span>
             </label>
@@ -1952,15 +1985,15 @@
 
         return `
           <article class="card ${isCombo ? "card-combo" : ""}" id="card-${prod.id}">
-            <div class="img-wrap" onclick="openLightbox('img/${imgCode}.jpg','${safeName}')">
+            <div class="img-wrap" role="button" tabindex="0" aria-label="Ver foto de ${escHtml(prod.nombre)}" onclick="openLightbox('img/${imgCode}.jpg','${safeName}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
               <span class="code-badge" id="badge-${prod.id}">${active.codigo}</span>
               <span class="stock-badge ${isCombo ? "stock-promo" : getStockBadgeClass(stockLabel)}">${stockLabel}</span>
-              <img src="img/${imgCode}.jpg" alt="${prod.nombre}" loading="lazy"
+              <img src="img/${imgCode}.jpg" alt="${escHtml(prod.nombre)}" loading="lazy" decoding="async"
                    onerror="this.onerror=null; this.src=fallbackSvg('${imgCode}','${safeName}');" />
             </div>
             <div class="card-body">
-              <div class="cat-label">${prod.categoria}</div>
-              <div class="title">${prod.nombre}</div>
+              <div class="cat-label">${escHtml(prod.categoria)}</div>
+              <h3 class="title">${escHtml(prod.nombre)}</h3>
               ${comboHtml}
               ${!isCombo ? `<div class="variants" id="vars-${prod.id}">${variantsHtml}</div>` : ""}
               <div class="selected-summary">
@@ -1970,11 +2003,11 @@
             </div>
             <div class="card-actions">
               <div class="qty-box">
-                <button class="qty-btn" onclick="changeQty('${prod.id}', -1)" ${isOut ? "disabled" : ""}>-</button>
-                <span class="qty-val" id="q-${prod.id}">${qty}</span>
-                <button class="qty-btn" onclick="changeQty('${prod.id}', 1)" ${isOut ? "disabled" : ""}>+</button>
+                <button class="qty-btn" type="button" aria-label="Menos" onclick="changeQty('${prod.id}', -1)" ${isOut ? "disabled" : ""}>-</button>
+                <span class="qty-val" id="q-${prod.id}" aria-live="polite">${qty}</span>
+                <button class="qty-btn" type="button" aria-label="Más" onclick="changeQty('${prod.id}', 1)" ${isOut ? "disabled" : ""}>+</button>
               </div>
-              <button class="add-btn" onclick="addSelectedToCart('${prod.id}')" ${isOut ? "disabled" : ""}>${isOut ? stockLabel : "Agregar"}</button>
+              <button class="add-btn" type="button" onclick="addSelectedToCart('${prod.id}')" ${isOut ? "disabled" : ""}>${isOut ? stockLabel : "Agregar"}</button>
             </div>
           </article>
         `;
@@ -2555,23 +2588,32 @@
     }
 
     // ═══════════════ LIGHTBOX ═══════════════
+    let lbPrevFocus = null;
     function openLightbox(src, caption) {
       const lb = document.getElementById("lightbox");
       document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxImg").alt = caption || "";
       document.getElementById("lightboxCaption").textContent = caption;
       lb.style.display = "flex";
+      lbPrevFocus = document.activeElement;
+      document.getElementById("lightboxClose").focus();
     }
     function closeLightbox() {
       const lb = document.getElementById("lightbox");
+      if (lb.style.display !== "flex") return;
       lb.style.display = "none";
       document.getElementById("lightboxImg").src = "";
+      if (lbPrevFocus && lbPrevFocus.focus) lbPrevFocus.focus();
     }
     document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
     document.getElementById("lightbox").addEventListener("click", (e) => {
       if (e.target === document.getElementById("lightbox")) closeLightbox();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
+      if (e.key !== "Escape") return;
+      // v15.2: Escape cierra la foto; si no hay foto abierta, cierra el pedido.
+      if (document.getElementById("lightbox").style.display === "flex") closeLightbox();
+      else document.getElementById("cartModal").classList.remove("open");
     });
 
     // ═══════════════ SORT SELECT ═══════════════
@@ -2582,7 +2624,7 @@
     const scrollBtn = document.getElementById("scrollTopBtn");
     window.addEventListener("scroll", () => {
       if (scrollBtn) scrollBtn.style.display = window.scrollY > 400 ? "flex" : "none";
-    });
+    }, { passive: true });
     if (scrollBtn) scrollBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -2624,6 +2666,50 @@
     // ═══════════════ INIT ═══════════════
     recalcularCombos();
     initCategories();
+    // v15.2: enlaces directos para publicaciones y estados de WhatsApp:
+    //   ?categoria=combos   ?categoria=tortas   ?buscar=volcan   (se combinan con ?vendedor=Natasha)
+    (function filtrosDesdeUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cat = normBusqueda(params.get("categoria") || params.get("cat") || "");
+        const q = (params.get("buscar") || params.get("q") || "").trim().slice(0, 60);
+        let aplicado = false;
+        if (cat) {
+          const cats = Array.from(new Set(CATALOGO_AGRUPADO.map(p => p.categoria)));
+          const hit = cats.find(c => normBusqueda(c) === cat) || cats.find(c => normBusqueda(c).includes(cat));
+          if (hit) {
+            state.category = hit;
+            const sel = document.getElementById("categorySelect");
+            if (sel) sel.value = hit;
+            aplicado = true;
+          }
+        }
+        if (q) {
+          state.search = q;
+          document.getElementById("searchInput").value = q;
+          aplicado = true;
+        }
+        if (aplicado) {
+          window.addEventListener("load", () => {
+            const destino = document.getElementById("quickChips");
+            if (destino) destino.scrollIntoView({ block: "start" });
+          });
+        }
+      } catch (e) {}
+    })();
+    // v15.2: el video de portada no se descarga si el cliente activó ahorro de datos o pidió menos animación.
+    (function videoLiviano() {
+      const v = document.getElementById("heroVideo");
+      if (!v) return;
+      const ahorro = navigator.connection && navigator.connection.saveData;
+      const menosMov = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (ahorro || menosMov) return; // queda la imagen de portada (poster)
+      v.querySelectorAll("source[data-src]").forEach(s => { s.src = s.dataset.src; });
+      v.preload = "auto";
+      v.load();
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    })();
     syncChipActive();
     toggleCustomSellerField();
     renderGrid();
