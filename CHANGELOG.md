@@ -1,5 +1,16 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.3 — 2026-12-10
+- **Contador de temporada** bajo el encabezado: "Faltan X días para Navidad" con días, horas, minutos y segundos, y debajo cuántos días faltan para Año Nuevo. Hora de Colombia para todos los visitantes. Navidad = medianoche del 24; Año Nuevo = medianoche del 31. El día de la fiesta dice "¡Hoy es la noche!"; el 1 de enero muestra "¡Feliz Año Nuevo!"; se muestra del 1 de noviembre al 1 de enero y fuera de eso se oculta solo (sirve también para 2027 sin tocar nada).
+- **"¡Últimas unidades!" y "Agotado" según el inventario real** (pestaña Inventario del sheet, columna Estado). Requiere el Apps Script de la web **v4.2** (`Codigo_web_v4.2.gs`, no va en el repo). Con la v4.1 la web sigue funcionando igual que antes, sin avisos de inventario.
+  - "Quedan pocos" en Inventario → etiqueta **¡Últimas unidades!** (late suave; sin animación si el cliente pidió menos movimiento). El límite es la columna "Avisar si quedan ≤ (paq.)" del Inventario (5 paquetes por defecto, editable por producto).
+  - "AGOTADO" → etiqueta **Agotado**, botón desactivado, no se puede agregar y se quita del carrito guardado. La promo de la franja oculta su precio.
+  - Combos: 0 armables = Agotado; 1 o 2 = ¡Últimas unidades! (cálculo del bloque "COMBOS: CUÁNTOS SE PUEDEN ARMAR").
+  - "Sin compras registradas" no se publica (no se oculta un producto por falta de un dato).
+  - Si la columna D (Estado) de PVP tiene algo escrito a mano, eso manda sobre el inventario.
+  - La web nunca recibe cantidades, solo el estado.
+- Sin cambios en precios, carrito, domicilio, aviso de mayores de 18 ni registro de pedidos.
+
 ## v15.2 — 2026-12-09
 - **Vista previa al compartir el enlace** (WhatsApp, Facebook): ahora sale la foto del Combo Familiar, título y descripción. Antes no había imagen (`og:image`).
 - **Datos del negocio para Google** (schema.org `Store`): nombre, teléfono y zona de cobertura (Barranquilla y Soledad). No incluye dirección ni coordenadas.

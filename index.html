@@ -1168,6 +1168,44 @@
       .promo-card { flex: 0 0 74%; scroll-snap-align: start; min-height: 112px; }
       #quickChips { scroll-margin-top: 60px; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       CONTADOR DE TEMPORADA + ÚLTIMAS UNIDADES v15.3 — 2026-12-10
+       Cuenta regresiva a Navidad (medianoche del 24) y Año Nuevo (medianoche del 31),
+       hora de Colombia. Se muestra del 1 de noviembre al 1 de enero; fuera de eso se oculta solo.
+       Para quitarla: borrar este bloque, la <section class="countdown"> y el
+       <script> "CONTADOR v15.3" al final del body.
+       ═══════════════════════════════════════════════════════════════ */
+    .countdown { max-width: 1240px; margin: 18px auto 0; padding: 0 20px; }
+    .countdown-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+      padding: 14px 20px; border-radius: 16px; color: #f5f5f5;
+      background: radial-gradient(120% 140% at 0% 0%, #2b1d00 0%, #141414 55%, #0b0b0b 100%);
+      border: 1px solid #3a2f10; box-shadow: var(--shadow-md, 0 6px 18px rgba(0,0,0,.18));
+    }
+    .countdown-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .countdown-kicker { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #f3d77a; }
+    .countdown-title { font-family: var(--font-head, inherit); font-size: 1.15rem; font-weight: 800; line-height: 1.2; margin: 0; }
+    .countdown-sub { font-size: .82rem; color: #cfcfcf; }
+    .countdown-clock { display: flex; gap: 8px; }
+    .cd-box { min-width: 62px; text-align: center; padding: 8px 6px 6px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(212,175,55,.35); }
+    .cd-num { display: block; font-family: var(--font-head, inherit); font-size: 1.7rem; font-weight: 800; line-height: 1; color: #f3d77a; font-variant-numeric: tabular-nums; }
+    .cd-lbl { display: block; margin-top: 4px; font-size: .68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #bdbdbd; }
+    .countdown.is-hoy .countdown-card { border-color: #d4af37; }
+    .countdown.is-hoy .cd-num { color: #fff; }
+    /* Últimas unidades: el aviso del producto late suave para llamar la atención */
+    .stock-last { color: #fbbf24 !important; border-color: rgba(251,191,36,.7) !important; font-weight: 800; animation: stockPulse 1.8s ease-in-out infinite; }
+    @keyframes stockPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,.55); } 50% { box-shadow: 0 0 0 5px rgba(251,191,36,0); } }
+    @media (prefers-reduced-motion: reduce) { .stock-last { animation: none; } }
+    @media (max-width: 600px) {
+      .countdown { padding: 0 14px; margin-top: 14px; }
+      .countdown-card { padding: 12px 14px; gap: 10px; }
+      .countdown-title { font-size: 1rem; }
+      .countdown-clock { width: 100%; justify-content: space-between; gap: 6px; }
+      .cd-box { flex: 1 1 0; min-width: 0; padding: 7px 2px 5px; }
+      .cd-num { font-size: 1.4rem; }
+      .cd-lbl { font-size: .62rem; }
+    }
   </style>
 </head>
 <body>
@@ -1208,6 +1246,23 @@
       <div class="sub" id="statsText">Pregunte por lo que no vea</div>
     </div>
   </header>
+
+  <!-- CONTADOR DE TEMPORADA v15.3 (se llena por script; oculto fuera de temporada) -->
+  <section class="countdown" id="countdown" aria-label="Cuenta regresiva de la temporada" hidden>
+    <div class="countdown-card">
+      <div class="countdown-txt">
+        <span class="countdown-kicker" id="cdKicker">Temporada 2026</span>
+        <h2 class="countdown-title" id="cdTitle">Faltan pocos días para la fiesta</h2>
+        <span class="countdown-sub" id="cdSub">Los pedidos se entregan en orden de llegada: pide con tiempo.</span>
+      </div>
+      <div class="countdown-clock" role="timer" aria-live="off">
+        <div class="cd-box"><span class="cd-num" id="cdD">0</span><span class="cd-lbl" id="cdDl">días</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdH">00</span><span class="cd-lbl">horas</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">min</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">seg</span></div>
+      </div>
+    </div>
+  </section>
 
   <!-- PROMOCIONES DE TEMPORADA v15.1 -->
   <section class="promo-strip" aria-label="Promociones de temporada">
@@ -1882,6 +1937,7 @@
     function getStockBadgeClass(stockText) {
       const s = (stockText || "").toLowerCase();
       if (s.includes("agot") || s.includes("no disp")) return "stock-out";
+      if (s.includes("ultimas") || s.includes("últimas")) return "stock-low stock-last";   // v15.3 inventario en vivo
       if (s.includes("pocas")) return "stock-low";
       if (s.includes("próxim") || s.includes("proxim")) return "stock-soon";
       return "stock-ok";
@@ -1987,7 +2043,7 @@
           <article class="card ${isCombo ? "card-combo" : ""}" id="card-${prod.id}">
             <div class="img-wrap" role="button" tabindex="0" aria-label="Ver foto de ${escHtml(prod.nombre)}" onclick="openLightbox('img/${imgCode}.jpg','${safeName}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
               <span class="code-badge" id="badge-${prod.id}">${active.codigo}</span>
-              <span class="stock-badge ${isCombo ? "stock-promo" : getStockBadgeClass(stockLabel)}">${stockLabel}</span>
+              <span class="stock-badge ${isCombo && getStockBadgeClass(stockLabel) === "stock-ok" ? "stock-promo" : getStockBadgeClass(stockLabel)}">${escHtml(stockLabel)}</span>
               <img src="img/${imgCode}.jpg" alt="${escHtml(prod.nombre)}" loading="lazy" decoding="async"
                    onerror="this.onerror=null; this.src=fallbackSvg('${imgCode}','${safeName}');" />
             </div>
@@ -2007,7 +2063,7 @@
                 <span class="qty-val" id="q-${prod.id}" aria-live="polite">${qty}</span>
                 <button class="qty-btn" type="button" aria-label="Más" onclick="changeQty('${prod.id}', 1)" ${isOut ? "disabled" : ""}>+</button>
               </div>
-              <button class="add-btn" type="button" onclick="addSelectedToCart('${prod.id}')" ${isOut ? "disabled" : ""}>${isOut ? stockLabel : "Agregar"}</button>
+              <button class="add-btn" type="button" onclick="addSelectedToCart('${prod.id}')" ${isOut ? "disabled" : ""}>${isOut ? escHtml(stockLabel) : "Agregar"}</button>
             </div>
           </article>
         `;
@@ -2051,7 +2107,7 @@
 
     function addSelectedToCart(prodId) {
       const prod = CATALOGO_AGRUPADO.find(p => p.id === prodId);
-      if (!prod) return;
+      if (!prod || isProductUnavailable(prod.stock)) return;   // v15.3: no se agrega lo agotado
       const active = getActivePresentation(prod);
       const addQty = state.quantities[prodId] || 1;
       state.cart[active.codigo] = (state.cart[active.codigo] || 0) + addQty;
@@ -2435,7 +2491,8 @@
 
     function limpiarCarrito() {
       Object.keys(state.cart).forEach(code => {
-        if (!CATALOGO_PLANO.some(x => x.codigo === code)) delete state.cart[code];
+        // v15.3: también sale del carrito lo que quedó agotado según el inventario
+        if (!CATALOGO_PLANO.some(x => x.codigo === code && !isProductUnavailable(x.stock))) delete state.cart[code];
       });
       try { localStorage.setItem("pb_cart", JSON.stringify(state.cart)); } catch (e) {}
     }
@@ -2469,7 +2526,7 @@
           }
           return precio > 0;
         });
-        if (estadoProd) prod.stock = estadoProd;
+        if (estadoProd) { prod.stock = estadoProd; prod.stockManual = true; }   // v15.3: PVP col. D manda sobre el inventario
         if (prod.presentaciones.length === 0) CATALOGO_AGRUPADO.splice(k, 1);
       }
 
@@ -2532,6 +2589,29 @@
       return act;
     }
 
+    // v15.3: estado del inventario real (pestaña Inventario del sheet, vía Apps Script v4.2).
+    // stock = { productos: [{ producto, estado }], combos: [{ nombre, estado }] }, estado: ok | pocos | agotado.
+    // Solo llega el estado (nunca cantidades). Si la columna D de PVP tiene un estado escrito a mano, ese manda.
+    const STOCK_TEXTO = { pocos: "¡Últimas unidades!", agotado: "Agotado" };
+    function aplicarStock(stock) {
+      if (!stock || typeof stock !== "object") return { pocos: 0, agotados: 0 };
+      const mapa = new Map();
+      (Array.isArray(stock.productos) ? stock.productos : []).forEach(x => { if (x && x.producto) mapa.set(normPvp(x.producto), String(x.estado || "")); });
+      (Array.isArray(stock.combos) ? stock.combos : []).forEach(x => { if (x && x.nombre) mapa.set("combo:" + normPvp(x.nombre), String(x.estado || "")); });
+      let pocos = 0, agotados = 0;
+      CATALOGO_AGRUPADO.forEach(prod => {
+        if (prod.stockManual) return;
+        if (prod.stockBase === undefined) prod.stockBase = prod.stock || "Disponible";
+        const claves = esCombo(prod) ? ["combo:" + normPvp(prod.nombre)] : (prod.pvp && prod.pvp.length ? prod.pvp.map(normPvp) : [normPvp(prod.nombre)]);
+        let est = null;
+        claves.forEach(k => { if (mapa.has(k)) est = mapa.get(k); });
+        if (est === "agotado") { prod.stock = STOCK_TEXTO.agotado; agotados++; }
+        else if (est === "pocos") { prod.stock = STOCK_TEXTO.pocos; pocos++; }
+        else prod.stock = prod.stockBase;
+      });
+      return { pocos, agotados };
+    }
+
     // v15.1: "valor por separado" y ahorro de cada combo = suma de los precios ACTUALES
     // de sus productos (campo "componentes"). Antes eran cifras fijas que quedaban viejas.
     function precioPorCodigo(codigo) {
@@ -2576,12 +2656,13 @@
         const r = aplicarPVP(data.pvp);
         const rc = aplicarCombos(data.combos);
         if (!rc) recalcularCombos();
+        const rs = aplicarStock(data.stock);
         reconstruirPlano();
         limpiarCarrito();
         initCategories();
         renderGrid();
         updateCartBar();
-        console.log(`Precios en vivo (PVP): ${r.actualizados} actualizados, ${r.ocultos} ocultos, ${r.nuevos} nuevos, ${rc} combos.`);
+        console.log(`Precios en vivo (PVP): ${r.actualizados} actualizados, ${r.ocultos} ocultos, ${r.nuevos} nuevos, ${rc} combos. Inventario: ${rs.pocos} con últimas unidades, ${rs.agotados} agotados.`);
       } catch (err) {
         console.warn("No se pudieron cargar precios en vivo, usando precios PVP embebidos:", err.message);
       }
@@ -2717,6 +2798,60 @@
     cargarPreciosVivos();
   </script>
   <script>
+    // ═══════════════ CONTADOR v15.3 ═══════════════
+    // Cuenta regresiva en hora de Colombia (UTC−5, sin horario de verano), igual para todos los visitantes.
+    // Navidad = medianoche del 24 al 25 de diciembre; Año Nuevo = medianoche del 31 al 1 de enero.
+    (function () {
+      const sec = document.getElementById("countdown");
+      if (!sec) return;
+      const $ = id => document.getElementById(id);
+      const H = 3600000, D = 24 * H, COL = -5 * H;            // desfase de Colombia
+      const dos = n => String(n).padStart(2, "0");
+      function eventos(anio) {
+        return [
+          { nombre: "Navidad", noche: "Nochebuena · noche del 24", t: Date.UTC(anio, 11, 25) - COL },
+          { nombre: "Año Nuevo", noche: "Fin de año · noche del 31", t: Date.UTC(anio + 1, 0, 1) - COL }
+        ];
+      }
+      let timer = null;
+      function pintar() {
+        const ahora = Date.now();
+        const col = new Date(ahora + COL);                    // fecha "de pared" en Colombia
+        const anio = col.getUTCMonth() === 0 ? col.getUTCFullYear() - 1 : col.getUTCFullYear();
+        const inicio = Date.UTC(anio, 10, 1) - COL;           // 1 de noviembre
+        const ev = eventos(anio);
+        const fin = ev[1].t + D;                              // todo el 1 de enero: "Feliz Año Nuevo"
+        if (ahora < inicio || ahora >= fin) { sec.hidden = true; if (timer) { clearInterval(timer); timer = null; } return; }
+        sec.hidden = false;
+        if (ahora >= ev[1].t) {                               // 1 de enero
+          sec.classList.add("is-hoy");
+          $("cdKicker").textContent = "¡Feliz Año Nuevo " + (anio + 1) + "!";
+          $("cdTitle").textContent = "Gracias por celebrar con nosotros";
+          $("cdSub").textContent = "Nos vemos en la próxima temporada. Celebra seguro.";
+          ["cdD", "cdH", "cdM", "cdS"].forEach(id => { $(id).textContent = id === "cdD" ? "0" : "00"; });
+          return;
+        }
+        const prox = ahora < ev[0].t ? ev[0] : ev[1];
+        const otro = prox === ev[0] ? ev[1] : null;
+        const falta = prox.t - ahora;
+        const d = Math.floor(falta / D), h = Math.floor(falta % D / H), m = Math.floor(falta % H / 60000), s = Math.floor(falta % 60000 / 1000);
+        $("cdD").textContent = d; $("cdDl").textContent = d === 1 ? "día" : "días";
+        $("cdH").textContent = dos(h); $("cdM").textContent = dos(m); $("cdS").textContent = dos(s);
+        sec.classList.toggle("is-hoy", d === 0);
+        $("cdKicker").textContent = prox.noche;
+        if (d === 0) $("cdTitle").textContent = "¡Hoy es la noche! Faltan horas para " + prox.nombre;
+        else $("cdTitle").textContent = "Faltan " + d + (d === 1 ? " día" : " días") + " para " + prox.nombre;
+        if (otro) {
+          const d2 = Math.floor((otro.t - ahora) / D);
+          $("cdSub").textContent = "Y " + d2 + " días para " + otro.nombre + ". Los pedidos se entregan en orden de llegada: pide con tiempo.";
+        } else {
+          $("cdSub").textContent = d <= 2 ? "Últimos días de pedidos: se entregan en orden de llegada." : "Los pedidos se entregan en orden de llegada: pide con tiempo.";
+        }
+      }
+      pintar();
+      if (!sec.hidden) timer = setInterval(pintar, 1000);
+    })();
+
     // ═══════════════ PROMOCIONES v15.1 ═══════════════
     // Lee los precios del catálogo ya cargado (respaldo o PVP en vivo).
     // Si un producto no aparece o está agotado, la tarjeta oculta el precio.
