@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.2 | 2026-12-09 | SEO (vista previa al compartir, datos de negocio), búsqueda sin tildes, enlaces por categoría, accesibilidad, video liviano. | Antes: v15.1 2026-12-09 Franja de promociones + aviso +18. v14.2 2026-12-05 | URL Apps Script v4.1 (nueva implementación). | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente). Se ignora el catálogo viejo de 54 refs. Requiere Codigo.gs v4.0 para precios en vivo. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.4 | 2026-12-20 | Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
 <html lang="es">
 <head>
   <script>
@@ -1206,6 +1206,17 @@
       .cd-num { font-size: 1.4rem; }
       .cd-lbl { font-size: .62rem; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       BENGALAS & HUMO v15.4 — 2026-12-20
+       5.ª tarjeta de promoción (bengalas), nota corta bajo el nombre del producto.
+       ═══════════════════════════════════════════════════════════════ */
+    .promo-track { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .promo-humo { --promo-c: #c084fc; }
+    .prod-detalle { margin: 2px 0 8px; font-size: .82rem; line-height: 1.35; color: #6b6255; }
+    @media (max-width: 1100px) { .promo-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .promo-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .promo-track { display: flex; } }
   </style>
 </head>
 <body>
@@ -1282,6 +1293,12 @@
         <span class="promo-price" data-promo="torta-100"></span>
         <span class="promo-cta">Ver tortas →</span>
       </button>
+      <button type="button" class="promo-card promo-humo" data-go-chip="Bengalas & Humo">
+        <span class="promo-kicker">Nuevo · fotos y celebraciones</span>
+        <strong class="promo-title">Bengalas de humo de colores</strong>
+        <span class="promo-price" data-promo="bengalas"></span>
+        <span class="promo-cta">Ver bengalas →</span>
+      </button>
       <a class="promo-card promo-domi" href="https://wa.me/573046720294?text=Hola%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener">
         <span class="promo-kicker">Domicilio</span>
         <strong class="promo-title">Barranquilla y Soledad</strong>
@@ -1290,7 +1307,7 @@
       </a>
       <button type="button" class="promo-card promo-safe" id="promoSafeBtn" aria-expanded="false" aria-controls="promoSafe">
         <span class="promo-kicker">Celebra seguro</span>
-        <strong class="promo-title">5 reglas para una noche sin quemados</strong>
+        <strong class="promo-title">6 reglas para una noche sin quemados</strong>
         <span class="promo-cta">Ver consejos ↓</span>
       </button>
     </div>
@@ -1301,6 +1318,7 @@
         <li>Siempre un balde de agua cerca.</li>
         <li>Si algo no prendió, no te acerques ni lo vuelvas a encender.</li>
         <li>Enciende en espacio abierto, sobre una superficie firme.</li>
+        <li>Bengalas de humo y portuarias: solo al aire libre, con el brazo estirado, lejos de la cara y nunca dentro de la casa o el carro.</li>
       </ol>
     </div>
   </section>
@@ -1316,6 +1334,7 @@
     <button class="chip-btn" data-chip="Tortas & Espectáculos Aéreos">Tortas & Aéreo</button>
     <button class="chip-btn" data-chip="Volcanes & Fuentes">Volcanes & Fuentes</button>
     <button class="chip-btn" data-chip="Golpes & Estallidos">Golpes & Estallidos</button>
+    <button class="chip-btn" data-chip="Bengalas & Humo">💨 Bengalas & Humo</button>
   </div>
 
   <div class="sort-bar">
@@ -1590,7 +1609,7 @@
         "pvp": ["barrilito"], "imagen_codigo": "POL-017", "stock": "Disponible",
         "presentaciones": [
           { "codigo": "POL-018C", "presentacion": "Caja x6", "pvp_cant": "cajax6", "precio_venta": 40000 },
-          { "codigo": "POL-017A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 8000 }
+          { "codigo": "POL-017A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 10000 }
         ]
       },
       {
@@ -1648,7 +1667,7 @@
         "pvp": ["fosforito caja x 100", "fosforito"], "imagen_codigo": "POL-033", "stock": "Disponible",
         "presentaciones": [
           { "codigo": "POL-034", "presentacion": "Caja x100", "pvp_cant": "cajax100", "precio_venta": 45000 },
-          { "codigo": "POL-033C", "presentacion": "Paquete x50", "pvp_cant": "paquetex50", "precio_venta": 25000 }
+          { "codigo": "POL-033C", "presentacion": "Paquete x50", "pvp_cant": "paquetex50", "precio_venta": 30000 }
         ]
       },
       {
@@ -1664,7 +1683,7 @@
         "pvp": ["metralleta"], "imagen_codigo": "POL-040", "stock": "Disponible",
         "presentaciones": [
           { "codigo": "POL-042", "presentacion": "Paquete x40", "pvp_cant": "x40", "precio_venta": 50000 },
-          { "codigo": "POL-042A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 1600 }
+          { "codigo": "POL-042A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 2000 }
         ]
       },
       {
@@ -1712,6 +1731,33 @@
           { "codigo": "POL-066", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 330000 }
         ]
       },
+      // ═══════════════ BENGALAS & HUMO (v15.4, compra #7 del 19-dic) ═══════════════
+      // Sin foto real todavía: img/POL-069..071 son ilustraciones (dicen "Imagen ilustrativa").
+      // En PVP: A="Bengala de humo grande" / "Bengala de humo pequeña" / "Bengala portuaria", B="Unidad".
+      {
+        "id": "PROD-048", "categoria": "Bengalas & Humo", "nombre": "Bengala de Humo Grande",
+        "pvp": ["bengala de humo grande", "bengalas de humo grandes"], "imagen_codigo": "POL-069", "stock": "Nuevo 2026",
+        "detalle": "Colores surtidos (el color no se escoge).",
+        "presentaciones": [
+          { "codigo": "POL-069", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 22000 }
+        ]
+      },
+      {
+        "id": "PROD-049", "categoria": "Bengalas & Humo", "nombre": "Bengala de Humo Pequeña",
+        "pvp": ["bengala de humo pequena", "bengala de humo pequeno", "bengalas de humo pequenas"], "imagen_codigo": "POL-070", "stock": "Nuevo 2026",
+        "detalle": "Colores surtidos (el color no se escoge).",
+        "presentaciones": [
+          { "codigo": "POL-070", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 15000 }
+        ]
+      },
+      {
+        "id": "PROD-050", "categoria": "Bengalas & Humo", "nombre": "Bengala Portuaria",
+        "pvp": ["bengala portuaria", "bengalas portuarias"], "imagen_codigo": "POL-071", "stock": "Nuevo 2026",
+        "detalle": "Luz roja intensa de mano. Solo al aire libre, lejos de la cara.",
+        "presentaciones": [
+          { "codigo": "POL-071", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 38000 }
+        ]
+      },
       // ═══════════════ COMBOS 2026 ═══════════════
       {
         "id": "COMBO-N01", "categoria": "Combos 2026", "nombre": "Combo Chispa Barranquillera",
@@ -1721,7 +1767,7 @@
         "contenido": ["1 Volcán pequeño x10", "1 Chispita Mariposa x12", "1 Traqui Traqui (cartilla x4 hojas)"],
         "componentes": ["POL-003", "POL-011", "POL-028"],
         "presentaciones": [
-          { "codigo": "COMBO-N01", "presentacion": "Combo completo", "precio_venta": 56000 }
+          { "codigo": "COMBO-N01", "presentacion": "Combo completo", "precio_venta": 61000 }
         ]
       },
       {
@@ -1732,7 +1778,7 @@
         "contenido": ["1 Volcán pequeño x10", "1 Chispita Mariposa x12", "1 Rosita x72", "1 Traqui Traqui (cartilla x4 hojas)"],
         "componentes": ["POL-003", "POL-011", "POL-016", "POL-028"],
         "presentaciones": [
-          { "codigo": "COMBO-N02", "presentacion": "Combo completo", "precio_venta": 110000 }
+          { "codigo": "COMBO-N02", "presentacion": "Combo completo", "precio_venta": 118000 }
         ]
       },
       {
@@ -1743,7 +1789,7 @@
         "contenido": ["1 Chispita Mariposa x12", "1 Rosita x72", "1 Metralleta x40", "1 Torta 25 luces", "1 Traqui Traqui (cartilla x4 hojas)"],
         "componentes": ["POL-011", "POL-016", "POL-042", "POL-046", "POL-028"],
         "presentaciones": [
-          { "codigo": "COMBO-N03", "presentacion": "Combo completo", "precio_venta": 200000 }
+          { "codigo": "COMBO-N03", "presentacion": "Combo completo", "precio_venta": 215000 }
         ]
       },
       {
@@ -1754,7 +1800,7 @@
         "contenido": ["1 Cuco grande x6", "1 Cuco pequeño caja x12", "1 Rosita x72", "1 Metralleta x40", "1 Torta 36 luces", "1 Mini bazuka", "1 Soplona 30 tiros x12"],
         "componentes": ["POL-008C", "POL-007C", "POL-016", "POL-042", "POL-062", "POL-061", "POL-022"],
         "presentaciones": [
-          { "codigo": "COMBO-N04", "presentacion": "Combo completo", "precio_venta": 470000 }
+          { "codigo": "COMBO-N04", "presentacion": "Combo completo", "precio_venta": 478000 }
         ]
       }
     ];
@@ -2050,6 +2096,7 @@
             <div class="card-body">
               <div class="cat-label">${escHtml(prod.categoria)}</div>
               <h3 class="title">${escHtml(prod.nombre)}</h3>
+              ${prod.detalle ? `<p class="prod-detalle">${escHtml(prod.detalle)}</p>` : ""}
               ${comboHtml}
               ${!isCombo ? `<div class="variants" id="vars-${prod.id}">${variantsHtml}</div>` : ""}
               <div class="selected-summary">
@@ -2859,12 +2906,26 @@
       const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
       const buscar = {
         "combo-familiar": p => p.id === "COMBO-N02" || norm(p.nombre).includes("combo familiar"),
-        "torta-100": p => p.id === "PROD-029" || (norm(p.nombre).includes("torta") && /\b100\b/.test(norm(p.nombre)))
+        "torta-100": p => p.id === "PROD-029" || (norm(p.nombre).includes("torta") && /\b100\b/.test(norm(p.nombre))),
+        // v15.4: "desde" = la bengala disponible más barata
+        "bengalas": p => p.categoria === "Bengalas & Humo"
       };
+      const DESDE = { "bengalas": true };
       function pintarPrecios() {
         document.querySelectorAll("[data-promo]").forEach(el => {
           const fn = buscar[el.dataset.promo];
-          const prod = fn && (typeof CATALOGO_AGRUPADO !== "undefined") ? CATALOGO_AGRUPADO.find(fn) : null;
+          const hay = typeof CATALOGO_AGRUPADO !== "undefined";
+          if (fn && hay && DESDE[el.dataset.promo]) {
+            const precios = [];
+            CATALOGO_AGRUPADO.filter(fn).forEach(p => {
+              if (isProductUnavailable(p.stock)) return;
+              p.presentaciones.forEach(x => { if (x.precio_venta > 0) precios.push(x.precio_venta); });
+            });
+            el.textContent = precios.length ? "Desde " + fmtCOP(Math.min(...precios)) : "";
+            el.hidden = !precios.length;
+            return;
+          }
+          const prod = fn && hay ? CATALOGO_AGRUPADO.find(fn) : null;
           const precio = prod && prod.presentaciones && prod.presentaciones[0] ? prod.presentaciones[0].precio_venta : 0;
           const ok = prod && precio > 0 && !isProductUnavailable(prod.stock);
           el.textContent = ok ? fmtCOP(precio) : "";
