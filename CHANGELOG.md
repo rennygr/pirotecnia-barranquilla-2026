@@ -1,5 +1,11 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.6 — 2026-12-27
+- **Producto nuevo: Bazuka Grande 888 Tiros**, unidad **$190.000** (POL-072), en Varas & Lanzadores, etiqueta "Nuevo 2026" (compra #10 del 27-dic). Precio = PVP (A = "Bazuka grande 888 tiros", B = "Unidad").
+- Sin foto todavía: sale la imagen genérica. Se agrega subiendo `img/POL-072.jpg`.
+- La Torta 49 Luces (misma compra) ya estaba en la web a $110.000; no cambia.
+- Incluye v15.4 (Bengalas & Humo) y v15.5 (Fuente Triangular), que no se habían publicado.
+
 ## v15.5 — 2026-12-27
 - **Producto nuevo: Fuente Triangular**, unidad **$75.000** (POL-009), en Volcanes & Fuentes, etiqueta "Nuevo 2026" (compra #8 del 23-dic). Precio = PVP (A = "Fuente Triangular", B = "Unidad"); si se cambia ese texto, la web la oculta de su categoría y la muestra en "Nuevos" sin foto.
 - Foto: `img/POL-009.jpg`, recuperada de `_archivo/img` (en el catálogo anterior POL-009 era "Fuente Festival / Triangular").
