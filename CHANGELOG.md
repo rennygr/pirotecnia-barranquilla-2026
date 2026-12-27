@@ -1,5 +1,35 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.6 — 2026-12-27
+- **Producto nuevo: Bazuka Grande 888 Tiros**, unidad **$190.000** (POL-072), en Varas & Lanzadores, etiqueta "Nuevo 2026" (compra #10 del 27-dic). Precio = PVP (A = "Bazuka grande 888 tiros", B = "Unidad").
+- Foto `img/POL-072.jpg` ("Gatling Barrage"), enviada por el usuario; se dejó un solo tubo porque el precio es por unidad (la original mostraba 3).
+- La Torta 49 Luces (misma compra) ya estaba en la web a $110.000; no cambia.
+- Incluye v15.4 (Bengalas & Humo) y v15.5 (Fuente Triangular), que no se habían publicado.
+
+## v15.5 — 2026-12-27
+- **Producto nuevo: Fuente Triangular**, unidad **$75.000** (POL-009), en Volcanes & Fuentes, etiqueta "Nuevo 2026" (compra #8 del 23-dic). Precio = PVP (A = "Fuente Triangular", B = "Unidad"); si se cambia ese texto, la web la oculta de su categoría y la muestra en "Nuevos" sin foto.
+- Foto: `img/POL-009.jpg`, recuperada de `_archivo/img` (en el catálogo anterior POL-009 era "Fuente Festival / Triangular").
+- **Precios de respaldo de las bengalas igualados a PVP de hoy**: humo grande $22.000→$45.000, humo pequeña $15.000→$30.000, portuaria $38.000→$50.000.
+- Incluye la v15.4 (Bengalas & Humo), que no se había publicado.
+
+## v15.4 — 2026-12-20
+- **Productos nuevos: Bengalas & Humo** (categoría nueva, etiqueta "Nuevo 2026"; compra #7 a Ricardo Osorio del 19-dic):
+  - Bengala de Humo Grande, unidad **$22.000** (POL-069). Colores surtidos.
+  - Bengala de Humo Pequeña, unidad **$15.000** (POL-070). Colores surtidos.
+  - Bengala Portuaria, unidad **$38.000** (POL-071).
+  - Precios = PVP filas 44-46 (A = "Bengala de humo grande" / "Bengala de humo pequeña" / "Bengala portuaria", B = "Unidad"). Si se cambia el texto de A o B en PVP, la web deja de encontrarlas y las oculta.
+  - Sin foto real: `img/POL-069.jpg`, `POL-070.jpg` y `POL-071.jpg` son **ilustraciones** (llevan el texto "Imagen ilustrativa"). Se reemplazan subiendo la foto con el mismo nombre.
+  - Nota corta bajo el nombre ("Colores surtidos (el color no se escoge)" / uso al aire libre), campo nuevo `detalle` del catálogo.
+- **Chip "💨 Bengalas & Humo"** en los filtros y enlace directo `?categoria=bengalas`.
+- **5.ª tarjeta de promoción "Bengalas de humo de colores"** con precio "Desde" calculado (la bengala disponible más barata). En computador van 5 en fila; tablet 3 o 2; celular deslizable como antes.
+- **Consejos de seguridad: 6 reglas** (se agregó: bengalas de humo y portuarias solo al aire libre, brazo estirado, lejos de la cara, nunca dentro de la casa o el carro).
+- **Precios embebidos (respaldo) igualados a PVP del 20-dic.** Solo afectaba a quien abría la web cuando el Apps Script no respondía:
+  - Combos: Chispa $56.000→$61.000, Familiar $110.000→$118.000, Fiesta $200.000→$215.000, Premium $470.000→$478.000.
+  - Barrilito unidad $8.000→$10.000, Fosforito paquete x50 $25.000→$30.000, Metralleta unidad $1.600→$2.000.
+  - Con esto la franja dorada dice "Ahorra hasta un 8%" (antes 13%, calculado con precios viejos).
+- Probado con respuesta simulada del Apps Script con las filas reales de PVP: 42 precios empatados, 0 ocultos, 0 "Nuevos"; y sin Apps Script (respaldo): mismos precios.
+- Sin cambios en carrito, domicilio, aviso +18, registro de pedidos ni Apps Script.
+
 ## v15.3 — 2026-12-10
 - **Contador de temporada** bajo el encabezado: "Faltan X días para Navidad" con días, horas, minutos y segundos, y debajo cuántos días faltan para Año Nuevo. Hora de Colombia para todos los visitantes. Navidad = medianoche del 24; Año Nuevo = medianoche del 31. El día de la fiesta dice "¡Hoy es la noche!"; el 1 de enero muestra "¡Feliz Año Nuevo!"; se muestra del 1 de noviembre al 1 de enero y fuera de eso se oculta solo (sirve también para 2027 sin tocar nada).
 - **"¡Últimas unidades!" y "Agotado" según el inventario real** (pestaña Inventario del sheet, columna Estado). Requiere el Apps Script de la web **v4.2** (`Codigo_web_v4.2.gs`, no va en el repo). Con la v4.1 la web sigue funcionando igual que antes, sin avisos de inventario.
