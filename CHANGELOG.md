@@ -1,5 +1,11 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.5 — 2026-12-27
+- **Producto nuevo: Fuente Triangular**, unidad **$75.000** (POL-009), en Volcanes & Fuentes, etiqueta "Nuevo 2026" (compra #8 del 23-dic). Precio = PVP (A = "Fuente Triangular", B = "Unidad"); si se cambia ese texto, la web la oculta de su categoría y la muestra en "Nuevos" sin foto.
+- Foto: `img/POL-009.jpg`, recuperada de `_archivo/img` (en el catálogo anterior POL-009 era "Fuente Festival / Triangular").
+- **Precios de respaldo de las bengalas igualados a PVP de hoy**: humo grande $22.000→$45.000, humo pequeña $15.000→$30.000, portuaria $38.000→$50.000.
+- Incluye la v15.4 (Bengalas & Humo), que no se había publicado.
+
 ## v15.4 — 2026-12-20
 - **Productos nuevos: Bengalas & Humo** (categoría nueva, etiqueta "Nuevo 2026"; compra #7 a Ricardo Osorio del 19-dic):
   - Bengala de Humo Grande, unidad **$22.000** (POL-069). Colores surtidos.
