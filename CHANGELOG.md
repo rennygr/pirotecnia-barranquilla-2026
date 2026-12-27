@@ -2,7 +2,7 @@
 
 ## v15.6 — 2026-12-27
 - **Producto nuevo: Bazuka Grande 888 Tiros**, unidad **$190.000** (POL-072), en Varas & Lanzadores, etiqueta "Nuevo 2026" (compra #10 del 27-dic). Precio = PVP (A = "Bazuka grande 888 tiros", B = "Unidad").
-- Sin foto todavía: sale la imagen genérica. Se agrega subiendo `img/POL-072.jpg`.
+- Foto `img/POL-072.jpg` ("Gatling Barrage"), enviada por el usuario; se dejó un solo tubo porque el precio es por unidad (la original mostraba 3).
 - La Torta 49 Luces (misma compra) ya estaba en la web a $110.000; no cambia.
 - Incluye v15.4 (Bengalas & Humo) y v15.5 (Fuente Triangular), que no se habían publicado.
 
