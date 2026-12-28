@@ -1,5 +1,11 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.7 — 2026-12-27
+- **Producto nuevo: Torta 30 Luces**, unidad **$72.000** (POL-073), en Tortas & Espectáculos Aéreos, etiqueta "Nuevo 2026" (compra #11). Precio = PVP (A = "Torta 30 luces", B vacío). Foto `img/POL-073.jpg` = "Urano 30 tiros", recortada de la foto propia del catálogo anterior (`_archivo/img/POL-048.jpg`).
+- **Retirados de la web: Mariposa y Helicóptero** (ya no hay). La Chispita Mariposa es otro producto y sigue. Las filas de PVP no se tocan porque el control de ventas las usa.
+- Campo nuevo `"retirado": true` en el catálogo: oculta el producto aunque siga en PVP. Para volver a venderlo, borrar ese campo.
+- Incluye v15.4 (Bengalas & Humo), v15.5 (Fuente Triangular) y v15.6 (Bazuka Grande), que no se habían publicado.
+
 ## v15.6 — 2026-12-27
 - **Producto nuevo: Bazuka Grande 888 Tiros**, unidad **$190.000** (POL-072), en Varas & Lanzadores, etiqueta "Nuevo 2026" (compra #10 del 27-dic). Precio = PVP (A = "Bazuka grande 888 tiros", B = "Unidad").
 - Foto `img/POL-072.jpg` ("Gatling Barrage"), enviada por el usuario; se dejó un solo tubo porque el precio es por unidad (la original mostraba 3).

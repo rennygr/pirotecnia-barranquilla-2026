@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.6 | 2026-12-27 | Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.7 | 2026-12-27 | Torta 30 Luces nueva; Mariposa y Helicóptero retirados. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
 <html lang="es">
 <head>
   <script>
@@ -1597,7 +1597,7 @@
       },
       {
         "id": "PROD-043", "categoria": "Luces & Chispas", "nombre": "Mariposa",
-        "pvp": ["mariposa"], "imagen_codigo": "POL-060", "stock": "Disponible",
+        "pvp": ["mariposa"], "imagen_codigo": "POL-060", "stock": "Disponible", "retirado": true,
         "presentaciones": [
           { "codigo": "POL-060C", "presentacion": "Pack x12", "pvp_cant": "x12", "precio_venta": 40000 },
           { "codigo": "POL-060A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 5000 }
@@ -1622,7 +1622,7 @@
       },
       {
         "id": "PROD-010", "categoria": "Efectos Giratorios & Piso", "nombre": "Helicóptero",
-        "pvp": ["helicoptero"], "imagen_codigo": "POL-019", "stock": "Disponible",
+        "pvp": ["helicoptero", "helicopteros"], "imagen_codigo": "POL-019", "stock": "Disponible", "retirado": true,
         "presentaciones": [
           { "codigo": "POL-019C", "presentacion": "Pack x6", "pvp_cant": "x6", "precio_venta": 25000 },
           { "codigo": "POL-019A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 5000 }
@@ -1726,6 +1726,14 @@
           { "codigo": "POL-046", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 65000 }
         ]
       },
+      // v15.7 (compra #11 del 27-dic). En PVP: A="Torta 30 luces", B vacío.
+      {
+        "id": "PROD-053", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 30 Luces",
+        "pvp": ["torta 30 luces"], "imagen_codigo": "POL-073", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-073", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 72000 }
+        ]
+      },
       {
         "id": "PROD-027", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 36 Luces",
         "pvp": ["torta 36 luces"], "imagen_codigo": "POL-062", "stock": "Disponible",
@@ -1820,6 +1828,15 @@
         ]
       }
     ];
+
+    // v15.7: productos con "retirado": true no se muestran, aunque sigan en PVP (el control de
+    // ventas necesita esas filas). Para volver a venderlos basta borrar "retirado": true.
+    const PVP_RETIRADOS = new Set();
+    for (let k = CATALOGO_AGRUPADO.length - 1; k >= 0; k--) {
+      if (!CATALOGO_AGRUPADO[k].retirado) continue;
+      (CATALOGO_AGRUPADO[k].pvp || []).forEach(n => PVP_RETIRADOS.add(n));
+      CATALOGO_AGRUPADO.splice(k, 1);
+    }
 
     const CATALOGO_PLANO = [];
     CATALOGO_AGRUPADO.forEach(prod => {
@@ -2562,6 +2579,7 @@
 
     function aplicarPVP(filas) {
       // filas: [{ producto, cantidad, precio, estado? }]
+      filas = filas.filter(f => !PVP_RETIRADOS.has(normPvp(f.producto)));   // v15.7: sin esto saldrían en "Nuevos"
       const usados = new Set();
       const buscar = (nombres, cant) => {
         for (let i = 0; i < filas.length; i++) {
