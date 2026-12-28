@@ -1,5 +1,9 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.8 — 2026-12-27
+- **Mariposa y Helicóptero vuelven a mostrarse, como "Agotado"** (antes se ocultaban), para que el cliente sepa que se vendieron. **Fuente Triangular** también queda fija como "Agotado" porque no viene más.
+- Campo nuevo `"agotado_fijo": true` (reemplaza a `"retirado"`): el producto sale Agotado aunque PVP o el Inventario digan otra cosa, y no se puede agregar al pedido. Para volver a venderlo, borrar ese campo y poner `"stock": "Disponible"`.
+
 ## v15.7 — 2026-12-27
 - **Producto nuevo: Torta 30 Luces**, unidad **$72.000** (POL-073), en Tortas & Espectáculos Aéreos, etiqueta "Nuevo 2026" (compra #11). Precio = PVP (A = "Torta 30 luces", B vacío). Foto `img/POL-073.jpg` = "Urano 30 tiros", recortada de la foto propia del catálogo anterior (`_archivo/img/POL-048.jpg`).
 - **Retirados de la web: Mariposa y Helicóptero** (ya no hay). La Chispita Mariposa es otro producto y sigue. Las filas de PVP no se tocan porque el control de ventas las usa.
