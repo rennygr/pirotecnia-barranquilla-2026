@@ -1,5 +1,8 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.10 — 2026-12-27
+- **Bengalas de humo con su color:** Grande "Colores disponibles: azul y rosado." y Pequeña "Color disponible: rojo." (confirmado por el usuario). El texto está en el campo `detalle` del catálogo: hay que cambiarlo a mano cuando se venda un color o llegue otro.
+
 ## v15.9 — 2026-12-27
 - **Bengalas de Humo (Grande y Pequeña):** la nota bajo el nombre dice "Ideal para revelación de sexo y eventos deportivos. Colores surtidos: pregunta cuáles hay disponibles." (antes: "el color no se escoge").
 - El buscador también busca en esa nota: "revelación" o "deportivos" muestra las bengalas de humo.
