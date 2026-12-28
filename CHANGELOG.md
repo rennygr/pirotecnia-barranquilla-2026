@@ -1,5 +1,9 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.9 — 2026-12-27
+- **Bengalas de Humo (Grande y Pequeña):** la nota bajo el nombre dice "Ideal para revelación de sexo y eventos deportivos. Colores surtidos: pregunta cuáles hay disponibles." (antes: "el color no se escoge").
+- El buscador también busca en esa nota: "revelación" o "deportivos" muestra las bengalas de humo.
+
 ## v15.8 — 2026-12-27
 - **Mariposa y Helicóptero vuelven a mostrarse, como "Agotado"** (antes se ocultaban), para que el cliente sepa que se vendieron. **Fuente Triangular** también queda fija como "Agotado" porque no viene más.
 - Campo nuevo `"agotado_fijo": true` (reemplaza a `"retirado"`): el producto sale Agotado aunque PVP o el Inventario digan otra cosa, y no se puede agregar al pedido. Para volver a venderlo, borrar ese campo y poner `"stock": "Disponible"`.
