@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.11 | 2026-12-29 | 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.12 | 2026-12-29 | Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
 <html lang="es">
 <head>
   <script>
@@ -1631,7 +1631,7 @@
       // ═══════════════ VARAS & LANZADORES ═══════════════
       {
         "id": "PROD-011", "categoria": "Varas & Lanzadores", "nombre": "Soplona 30 Tiros",
-        "pvp": ["soplona 30 tiros"], "imagen_codigo": "POL-020", "stock": "Disponible",
+        "pvp": ["soplona 30 tiros"], "imagen_codigo": "POL-020", "stock": "Disponible", "stock_web": 100,
         "presentaciones": [
           { "codigo": "POL-022", "presentacion": "Docena x12", "pvp_cant": "x12", "precio_venta": 130000 },
           { "codigo": "POL-020", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 13000 }
@@ -1832,6 +1832,9 @@
     // v15.8: "agotado_fijo": true = se vendió y no vuelve por ahora. Siempre sale "Agotado" (no se puede
     // agregar), diga lo que diga PVP o el Inventario. Para volver a venderlo: borrar ese campo y
     // poner "stock": "Disponible".
+    // v15.12: "stock_web": 100 = unidades que la web da por disponibles, sin mirar el Inventario del sheet.
+    // Mientras sea mayor que 0 no sale "Agotado" ni "¡Últimas unidades!" por inventario. No se descuenta solo:
+    // para volver al inventario real, borrar el campo. Un estado escrito en la columna D de PVP sigue mandando.
     const CATALOGO_PLANO = [];
     CATALOGO_AGRUPADO.forEach(prod => {
       prod.presentaciones.forEach(pres => {
@@ -2678,6 +2681,7 @@
         if (prod.stockManual) return;
         if (prod.agotado_fijo) { agotados++; return; }   // v15.8
         if (prod.stockBase === undefined) prod.stockBase = prod.stock || "Disponible";
+        if (Number(prod.stock_web) > 0) { prod.stock = prod.stockBase; return; }   // v15.12
         const claves = esCombo(prod) ? ["combo:" + normPvp(prod.nombre)] : (prod.pvp && prod.pvp.length ? prod.pvp.map(normPvp) : [normPvp(prod.nombre)]);
         let est = null;
         claves.forEach(k => { if (mapa.has(k)) est = mapa.get(k); });
