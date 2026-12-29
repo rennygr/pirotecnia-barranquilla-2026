@@ -1,5 +1,9 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.12 — 2026-12-29
+- **Soplona 30 Tiros disponible en la web** aunque el Inventario del sheet la marque agotada (pedido del usuario: 100 unidades solo para la web). El inventario, las compras y las ventas no se tocan.
+- Campo nuevo `"stock_web": 100` en el catálogo: mientras sea mayor que 0, la web ignora el estado del Inventario para ese producto. No se descuenta con los pedidos ni muestra la cantidad al cliente. Para volver al inventario real, borrar el campo. La columna D de PVP sigue mandando.
+
 ## v15.11 — 2026-12-29
 - **14 fotos nuevas con fondo blanco**, sacadas del PDF enviado por el usuario, todas a 1200×900 (4:3, la proporción de la tarjeta) para que no se recorte el producto:
   - Reemplazan la foto anterior: Volcán Pequeño (POL-001), Cuco Pequeño (POL-007), Cuco Grande (POL-008), Fuente Triangular (POL-009), Chispita Mariposa (POL-010), Rosita (POL-014), Barrilito (POL-017), Fosforito (POL-033), Martillo (POL-037), Metralleta (POL-040), Torta 100 (POL-049) y Bazuka Grande (POL-072).
