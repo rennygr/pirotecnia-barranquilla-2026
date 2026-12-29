@@ -1,5 +1,13 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.11 — 2026-12-29
+- **14 fotos nuevas con fondo blanco**, sacadas del PDF enviado por el usuario, todas a 1200×900 (4:3, la proporción de la tarjeta) para que no se recorte el producto:
+  - Reemplazan la foto anterior: Volcán Pequeño (POL-001), Cuco Pequeño (POL-007), Cuco Grande (POL-008), Fuente Triangular (POL-009), Chispita Mariposa (POL-010), Rosita (POL-014), Barrilito (POL-017), Fosforito (POL-033), Martillo (POL-037), Metralleta (POL-040), Torta 100 (POL-049) y Bazuka Grande (POL-072).
+  - **Cohete Silbador (POL-067)**: no tenía foto.
+  - **Bengala de Humo Grande (POL-069)**: foto real en lugar de la ilustración. La foto es de la azul.
+- Siguen con ilustración: Bengala de Humo Pequeña (POL-070) y Portuaria (POL-071).
+- No cambian precios, productos ni estados. Las fotos anteriores quedan en el historial de git (v15.10).
+
 ## v15.10 — 2026-12-27
 - **Bengalas de humo con su color:** Grande "Colores disponibles: azul y rosado." y Pequeña "Color disponible: rojo." (confirmado por el usuario). El texto está en el campo `detalle` del catálogo: hay que cambiarlo a mano cuando se venda un color o llegue otro.
 
