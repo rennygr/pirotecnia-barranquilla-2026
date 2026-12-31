@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.12 | 2026-12-29 | Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.13 | 2026-12-30 | Fotos reales de Torta 25, 36 (El Peñol) y 49 y bengalas de humo; también en combos y promociones. | Antes: v15.12 2026-12-29 Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
 <html lang="es">
 <head>
   <script>
@@ -1217,6 +1217,10 @@
     @media (max-width: 1100px) { .promo-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 900px) { .promo-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .promo-track { display: flex; } }
+
+    /* v15.13: fotos pequeñas de los productos dentro de las tarjetas de promoción */
+    .promo-fotos { display: flex; gap: 6px; margin-top: 6px; }
+    .promo-fotos img { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; background: #fff; }
   </style>
 </head>
 <body>
@@ -1291,12 +1295,14 @@
         <span class="promo-kicker">Recibe el 2027</span>
         <strong class="promo-title">Torta 100 tiros</strong>
         <span class="promo-price" data-promo="torta-100"></span>
-        <span class="promo-cta">Ver tortas →</span>
+        <span class="promo-fotos" aria-hidden="true"><img src="img/POL-046.jpg" alt="" loading="lazy" decoding="async"><img src="img/POL-062.jpg" alt="" loading="lazy" decoding="async"><img src="img/POL-065.jpg" alt="" loading="lazy" decoding="async"></span>
+        <span class="promo-cta">También de 25, 36 y 49 tiros →</span>
       </button>
       <button type="button" class="promo-card promo-humo" data-go-chip="Bengalas & Humo">
         <span class="promo-kicker">Nuevo · fotos y celebraciones</span>
         <strong class="promo-title">Bengalas de humo de colores</strong>
         <span class="promo-price" data-promo="bengalas"></span>
+        <span class="promo-fotos" aria-hidden="true"><img src="img/POL-069.jpg" alt="" loading="lazy" decoding="async"><img src="img/POL-070.jpg" alt="" loading="lazy" decoding="async"></span>
         <span class="promo-cta">Ver bengalas →</span>
       </button>
       <a class="promo-card promo-domi" href="https://wa.me/573046720294?text=Hola%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener">
@@ -1734,8 +1740,9 @@
           { "codigo": "POL-073", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 72000 }
         ]
       },
+      // v15.13: el nombre debe EMPEZAR por "Torta 36 Luces" (igual que en PVP): así el pedido web se empareja solo en Ventas.
       {
-        "id": "PROD-027", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 36 Luces",
+        "id": "PROD-027", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 36 Luces El Peñol",
         "pvp": ["torta 36 luces"], "imagen_codigo": "POL-062", "stock": "Disponible",
         "presentaciones": [
           { "codigo": "POL-062", "presentacion": "Unidad", "pvp_cant": "", "precio_venta": 80000 }
@@ -1756,7 +1763,7 @@
         ]
       },
       // ═══════════════ BENGALAS & HUMO (v15.4, compra #7 del 19-dic) ═══════════════
-      // Sin foto real todavía: img/POL-070 y POL-071 son ilustraciones (dicen "Imagen ilustrativa"). POL-069 ya es foto real (v15.11).
+      // Sin foto real todavía: img/POL-071 es ilustración (dice "Imagen ilustrativa"). POL-069 y POL-070 ya son fotos reales (v15.13).
       // En PVP: A="Bengala de humo grande" / "Bengala de humo pequeña" / "Bengala portuaria", B="Unidad".
       {
         "id": "PROD-048", "categoria": "Bengalas & Humo", "nombre": "Bengala de Humo Grande",

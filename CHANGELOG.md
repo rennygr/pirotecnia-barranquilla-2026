@@ -1,5 +1,17 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.13 — 2026-12-30
+- **5 fotos reales** con fondo blanco, sacadas del Word enviado por el usuario, a 1200×900:
+  - **Torta 25 Luces (POL-046)**: caja "La Amazonía". No tenía foto.
+  - **Torta 36 Luces (POL-062)**: caja "El Peñol". No tenía foto.
+  - **Torta 49 Luces (POL-065)**: caja "Filandia". No tenía foto.
+  - **Bengala de Humo Grande (POL-069)**: rosada y azul (antes solo azul).
+  - **Bengala de Humo Pequeña (POL-070)**: roja, en lugar de la ilustración.
+- **La Torta 36 ahora se llama "Torta 36 Luces El Peñol"** en la web. En PVP sigue como "Torta 36 luces" (no cambiar esa fila). El nombre debe empezar por "Torta 36 Luces" para que el pedido web se empareje en Ventas.
+- **Combos:** imágenes de Combo Fiesta (Torta 25) y Combo Premium (Torta 36 El Peñol) rehechas con las fotos reales de las tortas; sus otros productos usan las fotos de v15.11. Mini bazuka sigue con ilustración.
+- **Promociones:** la tarjeta "Torta 100 tiros" muestra las tortas de 25, 36 y 49, y la de bengalas de humo muestra las dos bengalas.
+- No cambian precios, estados, carrito ni Apps Script. Siguen sin foto: Mini bazuka, Mata burro y Mini soplona; con ilustración: Bengala Portuaria.
+
 ## v15.12 — 2026-12-29
 - **Soplona 30 Tiros disponible en la web** aunque el Inventario del sheet la marque agotada (pedido del usuario: 100 unidades solo para la web). El inventario, las compras y las ventas no se tocan.
 - Campo nuevo `"stock_web": 100` en el catálogo: mientras sea mayor que 0, la web ignora el estado del Inventario para ese producto. No se descuenta con los pedidos ni muestra la cantidad al cliente. Para volver al inventario real, borrar el campo. La columna D de PVP sigue mandando.
