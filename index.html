@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.13 | 2026-12-30 | Fotos reales de Torta 25, 36 (El Peñol) y 49 y bengalas de humo; también en combos y promociones. | Antes: v15.12 2026-12-29 Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
+<!-- Pirotecnia Barranquilla 2026 | v15.14 | 2026-12-31 | Super Rayo, Fuente Pavo Real y Bengala Portuaria con foto; combos con fotos nuevas; capa visual v15.14. | Antes: v15.13 2026-12-30 Fotos reales de Torta 25, 36 (El Peñol) y 49 y bengalas de humo; también en combos y promociones. | Antes: v15.12 2026-12-29 Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
 <html lang="es">
 <head>
   <script>
@@ -1221,6 +1221,109 @@
     /* v15.13: fotos pequeñas de los productos dentro de las tarjetas de promoción */
     .promo-fotos { display: flex; gap: 6px; margin-top: 6px; }
     .promo-fotos img { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; background: #fff; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       CAPA VISUAL v15.14 — 2026-12-31
+       Solo presentación. No cambia precios, catálogo, carrito ni Apps Script.
+       Para revertir el estilo: borrar este bloque.
+       ═══════════════════════════════════════════════════════════════ */
+    :root { --linea: #e7e3da; --tinta-2: #55514a; }
+    body { background: #f7f6f3; padding-bottom: 0; }     /* el pie ya deja el espacio de la barra del pedido */
+    button, select, input { font-family: inherit; }
+    .aviso-edad { font-size: .78rem; background: #0f0f0f; color: #d6d6d6; }
+    header { background: rgba(20,20,20,.97); border-bottom: 1px solid rgba(212,175,55,.55); box-shadow: 0 2px 14px rgba(0,0,0,.16); }
+    .header-inner, .cart-inner { max-width: 1200px; }
+    #quickChips, #catalogGrid { scroll-margin-top: 96px; }
+
+    /* Portada */
+    .hero-banner { height: 400px; }
+    .hero-overlay { background: linear-gradient(to bottom, rgba(10,10,14,.35) 0%, rgba(10,10,14,.55) 55%, rgba(10,10,14,.88) 100%); }
+    .hero-title { font-size: clamp(1.75rem, 4.6vw, 3.3rem); text-shadow: 0 2px 18px rgba(0,0,0,.55); margin-bottom: 12px; text-wrap: balance; }
+    .hero-sub { margin-bottom: 26px; text-wrap: balance; }
+    .hero-acciones { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .hero-cta { border-radius: 12px; padding: 14px 28px; font-size: .98rem; box-shadow: none; }
+    .hero-cta:hover { box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+    .hero-cta-2 { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.45); }
+    .season-banner { background: #d4af37; animation: none; font-size: .88rem; letter-spacing: .01em; }
+
+    /* Cómo comprar */
+    .confianza { list-style: none; max-width: 1240px; margin: 22px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .confianza li { background: #fff; border: 1px solid var(--linea); border-left-width: 0; padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; }
+    .confianza li:first-child { border-left-width: 1px; border-radius: 14px 0 0 14px; }
+    .confianza li:last-child { border-radius: 0 14px 14px 0; }
+    .confianza strong { font-family: var(--font-head); font-size: .92rem; }
+    .confianza span { font-size: .8rem; color: var(--tinta-2); }
+
+    /* Contador y promociones */
+    .countdown-card { background: #161616; border-color: #2c2a24; box-shadow: none; }
+    .promo-head h2 { font-size: 1.3rem; }
+    .promo-strip { margin-top: 26px; }
+    .promo-card { background: #fff; color: var(--ink); border-color: var(--linea); }
+    .promo-card::before { inset: 0 0 auto 0; width: auto; height: 4px; }
+    .promo-card { padding-top: 18px; }
+    .promo-kicker { color: var(--tinta-2); font-weight: 600; }
+    .promo-price { color: var(--price); }
+    .promo-cta { color: #7a5d00; }
+    .promo-fotos img { border: 1px solid var(--linea); object-fit: contain; }
+
+    /* Filtros */
+    .controls { margin-top: 30px; }
+    .chip-btn { box-shadow: none; border-color: var(--linea); min-height: 40px; }
+
+    /* Tarjetas: la foto blanca se integra con la tarjeta */
+    .card { border-color: var(--linea); box-shadow: none; }
+    .card:hover { transform: none; border-color: #cdb866; box-shadow: 0 10px 28px rgba(20,20,20,.1); }
+    .img-wrap { background: #fff; border-bottom: 1px solid #f0ede6; }
+    .img-wrap::after { content: none; }
+    .card:hover .img-wrap img { transform: scale(1.03); }
+    .code-badge { background: rgba(255,255,255,.92); border-color: var(--linea); color: #6d675c; font-weight: 600; }
+    .stock-badge { border-color: transparent; }
+    .stock-badge.stock-ok { background: #e8f6ec; color: #14692f; }
+    .stock-badge.stock-low { background: #fff3d1; color: #7a5200 !important; border-color: #ecca74 !important; }
+    .stock-badge.stock-out { background: #fdeaea; color: #a32020; }
+    .stock-badge.stock-soon { background: #e8f1fe; color: #1d4f9c; }
+    .stock-badge.stock-promo { background: #141414 !important; color: #f3d77a !important; }
+    .cat-label { color: #857040; }
+    .variant-box { background: #fff; border-color: var(--linea); }
+    .variant-box.selected { background: #fffaf0; }
+    .variant-box:only-child { display: none; }          /* una sola presentación: el precio ya sale abajo */
+    .variant-price { color: var(--ink); }
+    .add-btn { background: #d4af37; box-shadow: none; min-height: 42px; }
+    .add-btn:hover:not(:disabled) { background: #c9a227; transform: none; box-shadow: none; filter: none; }
+    .card-actions .qty-btn { width: 40px; height: 42px; }
+    .qty-box { background: #fff; border-color: var(--linea); }
+
+    /* Combos */
+    .card-combo { border: 1px solid #d4af37 !important; background: #fff; box-shadow: none; }
+    .combo-ahorro-badge { background: #e8f6ec; color: #14692f; box-shadow: none; border-radius: 8px; }
+    .combo-contenido { background: #faf8f3; border-color: var(--linea); }
+    .card-combo .combo-valor-real { display: none; }    /* el precio del combo ya sale abajo */
+    .combo-valor-tachado::before { content: "Por separado:"; display: inline-block; margin-right: 6px; text-decoration: none; }
+
+    /* Pedido y botones */
+    .wa-btn { background: #15803d; box-shadow: none; }
+    .wa-btn:hover:not(:disabled) { background: #126c33; transform: none; box-shadow: none; }
+    .sec-btn { font-weight: 700; }
+    .wa-float { box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+    .wa-float::before { content: none; }
+    .modal { border-top-width: 0; }
+
+    @media (max-width: 900px) {
+      .confianza { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .confianza li, .confianza li:first-child, .confianza li:last-child { border-width: 1px; border-radius: 12px; }
+    }
+    @media (max-width: 600px) {
+      .hero-banner { height: 290px; }
+      .hero-acciones { gap: 10px; }
+      .hero-cta { padding: 12px 18px; font-size: .9rem; }
+      .confianza { padding: 0 14px; margin-top: 14px; }
+      .confianza li { padding: 10px 12px; }
+      .confianza strong { font-size: .84rem; }
+      .confianza span { font-size: .74rem; }
+      .img-wrap { aspect-ratio: 4 / 3; }
+      .promo-head h2 { font-size: 1.1rem; }
+      #quickChips, #catalogGrid { scroll-margin-top: 64px; }
+    }
   </style>
 </head>
 <body>
@@ -1237,21 +1340,7 @@
       </div>
     </div>
   </div>
-  <!-- Hero Banner con video de pólvora -->
-  <div class="hero-banner">
-    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="img/hero-poster.jpg" aria-hidden="true">
-      <!-- v15.2: el video se activa por script (data-src) para no gastar datos si el cliente tiene "ahorro de datos" -->
-      <source data-src="https://assets.mixkit.co/videos/4064/4064-360.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h2 class="hero-title">🎆 Temporada Fin de Año 2026</h2>
-      <p class="hero-sub">Pólvora certificada · Domicilios en Barranquilla y Soledad</p>
-      <a href="#catalogGrid" class="hero-cta">Ver Catálogo</a>
-    </div>
-  </div>
-  <div class="aviso-edad">🔞 <strong>Solo mayores de 18 años.</strong> Prohibida la venta y manipulación de pólvora por menores de edad.</div>
-  <div class="season-banner">🔥 <span>¡Nuevos Combos 2026!</span> — <span id="comboAhorroMax">Ahorra hasta un 13% en combos armados</span> 🎇</div>
+  <div class="aviso-edad"><strong>Solo mayores de 18 años.</strong> Prohibida la venta y manipulación de pólvora por menores de edad.</div>
   <header>
     <div class="header-inner">
       <div>
@@ -1261,6 +1350,30 @@
       <div class="sub" id="statsText">Pregunte por lo que no vea</div>
     </div>
   </header>
+  <!-- Hero Banner con video de pólvora -->
+  <div class="hero-banner">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" poster="img/hero-poster.jpg" aria-hidden="true">
+      <!-- v15.2: el video se activa por script (data-src) para no gastar datos si el cliente tiene "ahorro de datos" -->
+      <source data-src="https://assets.mixkit.co/videos/4064/4064-360.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2 class="hero-title">Temporada Fin de Año 2026</h2>
+      <p class="hero-sub">Pólvora certificada · Domicilios en Barranquilla y Soledad</p>
+      <div class="hero-acciones">
+        <a href="#quickChips" class="hero-cta">Ver catálogo</a>
+        <a href="https://wa.me/573046720294?text=Hola%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener" class="hero-cta hero-cta-2">Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+  <div class="season-banner"><span>Nuevos combos 2026</span> · <span id="comboAhorroMax">Ahorra en combos armados</span></div>
+  <!-- v15.14: cómo se compra -->
+  <ul class="confianza" aria-label="Cómo comprar">
+    <li><strong>Solo a domicilio</strong><span>Barranquilla y Soledad</span></li>
+    <li><strong>Paga al recibir</strong><span>Con anticipo del valor del domicilio</span></li>
+    <li><strong>Transferencia</strong><span>Bancolombia o Nequi</span></li>
+    <li><strong>Pide por WhatsApp</strong><span>304 672 0294</span></li>
+  </ul>
 
   <!-- CONTADOR DE TEMPORADA v15.3 (se llena por script; oculto fuera de temporada) -->
   <section class="countdown" id="countdown" aria-label="Cuenta regresiva de la temporada" hidden>
@@ -1286,9 +1399,10 @@
     </div>
     <div class="promo-track" id="promoTrack">
       <button type="button" class="promo-card promo-combo" data-go-chip="Combos 2026">
-        <span class="promo-kicker">Noche del 24</span>
+        <span class="promo-kicker">Para compartir en casa</span>
         <strong class="promo-title">Combo Familiar</strong>
         <span class="promo-price" data-promo="combo-familiar"></span>
+        <span class="promo-fotos" aria-hidden="true"><img src="img/POL-001.jpg" alt="" loading="lazy" decoding="async"><img src="img/POL-010.jpg" alt="" loading="lazy" decoding="async"><img src="img/POL-014.jpg" alt="" loading="lazy" decoding="async"></span>
         <span class="promo-cta">Ver combos →</span>
       </button>
       <button type="button" class="promo-card promo-torta" data-go-chip="Tortas & Espectáculos Aéreos">
@@ -1336,11 +1450,11 @@
 
   <div class="quick-chips" id="quickChips">
     <button class="chip-btn active" data-chip="Todos">Todos</button>
-    <button class="chip-btn" data-chip="Combos 2026">🔥 Combos 2026</button>
+    <button class="chip-btn" data-chip="Combos 2026">Combos 2026</button>
     <button class="chip-btn" data-chip="Tortas & Espectáculos Aéreos">Tortas & Aéreo</button>
     <button class="chip-btn" data-chip="Volcanes & Fuentes">Volcanes & Fuentes</button>
     <button class="chip-btn" data-chip="Golpes & Estallidos">Golpes & Estallidos</button>
-    <button class="chip-btn" data-chip="Bengalas & Humo">💨 Bengalas & Humo</button>
+    <button class="chip-btn" data-chip="Bengalas & Humo">Bengalas & Humo</button>
   </div>
 
   <div class="sort-bar">
@@ -1381,7 +1495,7 @@
       <div id="cartItemsList"></div>
 
       <div class="delivery-notice">
-        🚚 <strong>Entregas exclusivamente a domicilio:</strong><br/>
+        <strong>Entregas exclusivamente a domicilio:</strong><br/>
         • El envío se calcula de forma aproximada a <strong>$1.500 por kilómetro</strong> según la distancia de entrega.<br/>
         • <strong>¡Es negociable según el valor de tu compra!</strong> Entre mayor sea tu pedido, podemos ajustar o negociar el valor del domicilio.<br/>
         • <strong>Requisito para despachar:</strong> para enviar tu orden debes tener <strong>pago como mínimo el valor del domicilio</strong>. El saldo del pedido puedes pagarlo al recibir o por transferencia.<br/>
@@ -1512,7 +1626,7 @@
   </div>
 
   <!-- WhatsApp flotante -->
-  <a class="wa-float" id="waFloat" href="https://wa.me/573046720294?text=Hola%2C%20quiero%20información%20sobre%20el%20catálogo%20de%20pólvora%202026" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬</a>
+  <a class="wa-float" id="waFloat" href="https://wa.me/573046720294?text=Hola%2C%20quiero%20información%20sobre%20el%20catálogo%20de%20pólvora%202026" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 
   <!-- Scroll to top -->
   <button class="scroll-top" id="scrollTopBtn" aria-label="Volver arriba">↑</button>
@@ -1527,15 +1641,16 @@
   <!-- Footer -->
   <footer class="site-footer">
     <strong>Pirotecnia Barranquilla 2026</strong><br/>
-    📞 <a href="tel:+573046720294">304 672 0294</a> · 💬 <a href="https://wa.me/573046720294" target="_blank" rel="noopener">WhatsApp</a><br/>
+    Tel. <a href="tel:+573046720294">304 672 0294</a> · <a href="https://wa.me/573046720294" target="_blank" rel="noopener">WhatsApp</a><br/>
     Entregas exclusivamente a domicilio en Barranquilla y Soledad<br/>
-    🔞 Venta exclusiva a mayores de 18 años. Prohibida la manipulación de pólvora por menores de edad y personas en estado de embriaguez (Ley 2224 de 2022).<br/>
+    Venta exclusiva a mayores de 18 años. Prohibida la manipulación de pólvora por menores de edad y personas en estado de embriaguez (Ley 2224 de 2022).<br/>
     <small style="color:#888;">© 2026 Pirotecnia Barranquilla. Todos los derechos reservados.</small>
   </footer>
 
   <script>
     const WHATSAPP_NUMBER = "573046720294";
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_uXFu419i_NbP8-a6axqp9cveqcJsaeariXRRwsY-LFbLE3RuLPvh8HAAR8XOEseB/exec";
+    const IMG_V = "15.14";   // v15.14: subirlo al reemplazar una foto (evita que se vea la copia vieja guardada)
     const BOGOTA_TZ = "America/Bogota";
 
     // Internal dispatch origin coordinates (not exposed in UI or order messages)
@@ -1590,6 +1705,14 @@
         "pvp": ["fuente triangular", "fuentes triangulares"], "imagen_codigo": "POL-009", "stock": "Agotado", "agotado_fijo": true,
         "presentaciones": [
           { "codigo": "POL-009", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 75000 }
+        ]
+      },
+      // v15.14 (compra #13 del 28-dic). En PVP: A="Fuente pavo real", B="Unidad".
+      {
+        "id": "PROD-054", "categoria": "Volcanes & Fuentes", "nombre": "Fuente Pavo Real",
+        "pvp": ["fuente pavo real"], "imagen_codigo": "POL-074", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-074", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 80000 }
         ]
       },
       // ═══════════════ LUCES & CHISPAS ═══════════════
@@ -1724,6 +1847,15 @@
           { "codigo": "POL-064A", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 1500 }
         ]
       },
+      // v15.14 (compras #13 y #14). En PVP: A="Super rayo", B="X 6" y "Unidad".
+      {
+        "id": "PROD-055", "categoria": "Golpes & Estallidos", "nombre": "Super Rayo",
+        "pvp": ["super rayo"], "imagen_codigo": "POL-075", "stock": "Nuevo 2026",
+        "presentaciones": [
+          { "codigo": "POL-075C", "presentacion": "Caja x6", "pvp_cant": "x6", "precio_venta": 35000 },
+          { "codigo": "POL-075", "presentacion": "Unidad", "pvp_cant": "unidad", "precio_venta": 7000 }
+        ]
+      },
       // ═══════════════ TORTAS & ESPECTÁCULOS AÉREOS ═══════════════
       {
         "id": "PROD-026", "categoria": "Tortas & Espectáculos Aéreos", "nombre": "Torta 25 Luces",
@@ -1763,7 +1895,7 @@
         ]
       },
       // ═══════════════ BENGALAS & HUMO (v15.4, compra #7 del 19-dic) ═══════════════
-      // Sin foto real todavía: img/POL-071 es ilustración (dice "Imagen ilustrativa"). POL-069 y POL-070 ya son fotos reales (v15.13).
+      // Las tres tienen foto real (POL-069 y POL-070 desde v15.13, POL-071 desde v15.14).
       // En PVP: A="Bengala de humo grande" / "Bengala de humo pequeña" / "Bengala portuaria", B="Unidad".
       {
         "id": "PROD-048", "categoria": "Bengalas & Humo", "nombre": "Bengala de Humo Grande",
@@ -1999,7 +2131,7 @@
     function fallbackSvg(code, name) {
       const safeCode = String(code || "").replace(/[<>&"]/g, "");
       const safeName = String(name || "").replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#e8e0d0"/><rect x="24" y="24" width="752" height="552" rx="18" fill="none" stroke="#d4af37" stroke-width="3"/><text x="400" y="255" text-anchor="middle" fill="#c8a415" font-family="Arial,sans-serif" font-size="42" font-weight="bold">${safeCode}</text><text x="400" y="315" text-anchor="middle" fill="#1a1a1a" font-family="Arial,sans-serif" font-size="24">${safeName}</text><text x="400" y="360" text-anchor="middle" fill="#555555" font-family="Arial,sans-serif" font-size="18">Pirotecnia Barranquilla 2026</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f4f2ed"/><g stroke="#d4af37" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a => `<path d="M400 226V178" transform="rotate(${a} 400 254)"/>`).join("")}</g><text x="400" y="408" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-size="40" font-weight="800" fill="#141414">${safeName}</text><text x="400" y="456" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="27" fill="#6d675c">Foto próximamente</text></svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
@@ -2111,7 +2243,7 @@
           const contenidoList = (prod.contenido || []).map(c => `<li>${escHtml(c)}</li>`).join("");
           const conAhorro = prod.ahorro > 0 && prod.valor_individual > active.precio_venta;
           comboHtml = `
-            ${conAhorro ? `<div class="combo-ahorro-badge">🏷️ ${escHtml(prod.ahorro_texto)}</div>` : ""}
+            ${conAhorro ? `<div class="combo-ahorro-badge">${escHtml(prod.ahorro_texto)}</div>` : ""}
             <div class="combo-contenido">
               <div class="combo-contenido-title">Incluye:</div>
               <ul>${contenidoList}</ul>
@@ -2125,10 +2257,10 @@
 
         return `
           <article class="card ${isCombo ? "card-combo" : ""}" id="card-${prod.id}">
-            <div class="img-wrap" role="button" tabindex="0" aria-label="Ver foto de ${escHtml(prod.nombre)}" onclick="openLightbox('img/${imgCode}.jpg','${safeName}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+            <div class="img-wrap" role="button" tabindex="0" aria-label="Ver foto de ${escHtml(prod.nombre)}" onclick="openLightbox('img/${imgCode}.jpg?v=${IMG_V}','${safeName}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
               <span class="code-badge" id="badge-${prod.id}">${active.codigo}</span>
               <span class="stock-badge ${isCombo && getStockBadgeClass(stockLabel) === "stock-ok" ? "stock-promo" : getStockBadgeClass(stockLabel)}">${escHtml(stockLabel)}</span>
-              <img src="img/${imgCode}.jpg" alt="${escHtml(prod.nombre)}" loading="lazy" decoding="async"
+              <img src="img/${imgCode}.jpg?v=${IMG_V}" alt="${escHtml(prod.nombre)}" loading="lazy" decoding="async"
                    onerror="this.onerror=null; this.src=fallbackSvg('${imgCode}','${safeName}');" />
             </div>
             <div class="card-body">
