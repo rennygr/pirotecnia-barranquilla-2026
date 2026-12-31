@@ -4,8 +4,8 @@ IMG="file://"+os.path.abspath(os.path.join(os.path.dirname(__file__),"../../../i
 C={
  "COMBO-N01":("Combo Chispa Barranquillera",[("POL-001","Volcán pequeño","x10"),("POL-010","Chispita Mariposa","x12"),("POL-027","Traqui Traqui","cartilla 4 hojas")]),
  "COMBO-N02":("Combo Familiar",[("POL-001","Volcán pequeño","x10"),("POL-010","Chispita Mariposa","x12"),("POL-014","Rosita","caja x72"),("POL-027","Traqui Traqui","cartilla 4 hojas")]),
- "COMBO-N03":("Combo Fiesta",[("POL-010","Chispita Mariposa","x12"),("POL-014","Rosita","caja x72"),("POL-040","Metralleta","x40"),(None,"Torta 25 luces","1 unidad"),("POL-027","Traqui Traqui","cartilla 4 hojas")]),
- "COMBO-N04":("Combo Premium Barranquilla",[("POL-008","Cuco grande","x6"),("POL-007","Cuco pequeño","caja x12"),("POL-014","Rosita","caja x72"),("POL-040","Metralleta","x40"),(None,"Torta 36 luces","1 unidad"),(None,"Mini bazuka","1 unidad"),("POL-020","Soplona 30 tiros","docena x12")]),
+ "COMBO-N03":("Combo Fiesta",[("POL-010","Chispita Mariposa","x12"),("POL-014","Rosita","caja x72"),("POL-040","Metralleta","x40"),("POL-046","Torta 25 luces","1 unidad"),("POL-027","Traqui Traqui","cartilla 4 hojas")]),
+ "COMBO-N04":("Combo Premium Barranquilla",[("POL-008","Cuco grande","x6"),("POL-007","Cuco pequeño","caja x12"),("POL-014","Rosita","caja x72"),("POL-040","Metralleta","x40"),("POL-062","Torta 36 El Peñol","1 unidad"),(None,"Mini bazuka","1 unidad"),("POL-020","Soplona 30 tiros","docena x12")]),
 }
 BURST='''<svg viewBox="0 0 100 100" class="burst"><g stroke-linecap="round">'''+"".join(
  f'<line x1="50" y1="50" x2="{50+40*__import__("math").cos(a*0.5236):.1f}" y2="{50+40*__import__("math").sin(a*0.5236):.1f}" stroke="{["#ffd54a","#ff7a1a","#ff3d7f"][a%3]}" stroke-width="5"/>' for a in range(12))+'<circle cx="50" cy="50" r="9" fill="#fff3c4"/></g></svg>'
