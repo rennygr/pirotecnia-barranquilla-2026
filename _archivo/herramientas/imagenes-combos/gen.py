@@ -1,6 +1,17 @@
 import json, html
-import os
+import os, base64, io
+from PIL import Image, ImageChops
 IMG="file://"+os.path.abspath(os.path.join(os.path.dirname(__file__),"../../../img"))+"/"
+def foto(cod):
+    """Foto con fondo blanco: se le quita el margen blanco y va entera (contain). Las demás llenan el cuadro (cover)."""
+    im=Image.open(IMG[7:]+cod+".jpg").convert("RGB")
+    esq=[im.getpixel(p) for p in((2,2),(im.width-3,2),(2,im.height-3),(im.width-3,im.height-3))]
+    if min(min(e) for e in esq)<245: return IMG+cod+".jpg","cover"
+    d=ImageChops.difference(im,Image.new("RGB",im.size,"white")).convert("L").point(lambda v:255 if v>14 else 0)
+    b=d.getbbox(); m=30
+    im=im.crop((max(0,b[0]-m),max(0,b[1]-m),min(im.width,b[2]+m),min(im.height,b[3]+m)))
+    o=io.BytesIO(); im.save(o,"PNG")
+    return "data:image/png;base64,"+base64.b64encode(o.getvalue()).decode(),"contain"
 C={
  "COMBO-N01":("Combo Chispa Barranquillera",[("POL-001","Volcán pequeño","x10"),("POL-010","Chispita Mariposa","x12"),("POL-027","Traqui Traqui","cartilla 4 hojas")]),
  "COMBO-N02":("Combo Familiar",[("POL-001","Volcán pequeño","x10"),("POL-010","Chispita Mariposa","x12"),("POL-014","Rosita","caja x72"),("POL-027","Traqui Traqui","cartilla 4 hojas")]),
@@ -36,10 +47,11 @@ h1 span{color:#ffd54a}
 .foot strong{color:#ffd54a}
 '''
 for code,(name,items) in C.items():
-    n=len(items); cols={3:3,4:4,5:3,7:4}[n]; rows=(n+cols-1)//cols
+    n=len(items); cols={3:3,4:2,5:3,7:4}[n]; rows=(n+cols-1)//cols
     tiles=""
     for img,t,p in items:
-        ph=f'<div class="ph" style="background-image:url({IMG}{img}.jpg)"></div>' if img else f'<div class="ph none">{BURST}</div>'
+        if img: url,modo=foto(img)
+        ph=f'<div class="ph" style="background-image:url({url});background-size:{modo}"></div>' if img else f'<div class="ph none">{BURST}</div>'
         tiles+=f'<div class="tile">{ph}<div class="lb"><b>1 {html.escape(t)}</b><i>{html.escape(p)}</i></div></div>'
     words=name.split(" ",1)
     title=f'{words[0]} <span>{html.escape(words[1])}</span>'

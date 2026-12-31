@@ -1,5 +1,17 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v15.14 — 2026-12-31
+- **3 fotos nuevas** enviadas por el usuario, sin fondo, a 1200×900 sobre blanco:
+  - **Super Rayo (POL-075)**: caja x6 y un rayo suelto. Los otros dos rayos de la foto original venían cortados y se quitaron.
+  - **Fuente Pavo Real (POL-074)**: la original medía 514×508, se amplió 4 veces con el modelo EDSR.
+  - **Bengala Portuaria (POL-071)**: reemplaza la ilustración.
+- **Super Rayo y Fuente Pavo Real con ficha propia** (PROD-055 en Golpes & Estallidos, PROD-054 en Volcanes & Fuentes). Antes salían en "Nuevos" sin foto. Precios = PVP: Super Rayo caja x6 $35.000 y unidad $7.000; Pavo Real $80.000.
+- **Combos:** Chispa y Familiar todavía usaban las fotos anteriores a v15.11; las 4 imágenes se rehicieron con las fotos actuales y el producto entero, sin recortar. Mini bazuka sigue con ilustración.
+- **Estilo (bloque "CAPA VISUAL v15.14" del CSS):** encabezado arriba de la portada, portada con dos botones, franja "cómo comprar", promociones en blanco, tarjetas limpias con la foto integrada, etiquetas de estado más legibles, precio sin repetir, ícono real de WhatsApp y sin emojis en títulos y botones.
+- Los productos sin foto muestran su nombre y "Foto próximamente" en vez del código.
+- Las fotos del catálogo llevan `?v=15.14` (constante `IMG_V`): al reemplazar una foto con el mismo nombre, subir ese número para que nadie vea la copia vieja.
+- No cambian precios, inventario, carrito, domicilio, aviso +18 ni Apps Script. Siguen sin foto: Mini bazuka, Mata burro, Mini soplona, Mascleta y Mariposa.
+
 ## v15.13 — 2026-12-30
 - **5 fotos reales** con fondo blanco, sacadas del Word enviado por el usuario, a 1200×900:
   - **Torta 25 Luces (POL-046)**: caja "La Amazonía". No tenía foto.
