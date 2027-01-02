@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Pirotecnia Barranquilla 2026 | v15.14 | 2026-12-31 | Super Rayo, Fuente Pavo Real y Bengala Portuaria con foto; combos con fotos nuevas; capa visual v15.14. | Antes: v15.13 2026-12-30 Fotos reales de Torta 25, 36 (El Peñol) y 49 y bengalas de humo; también en combos y promociones. | Antes: v15.12 2026-12-29 Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
+<!-- Pirotecnia Barranquilla 2026 | v16.0 | 2027-01-02 | Rediseño visual "Noche de fuegos": tema oscuro, portada con combo destacado, categorías con foto, cómo pedir y preguntas frecuentes. | Antes: v15.14 2026-12-31 Super Rayo, Fuente Pavo Real y Bengala Portuaria con foto; combos con fotos nuevas; capa visual v15.14. | Antes: v15.13 2026-12-30 Fotos reales de Torta 25, 36 (El Peñol) y 49 y bengalas de humo; también en combos y promociones. | Antes: v15.12 2026-12-29 Soplona 30 Tiros disponible en la web (stock_web). | Antes: v15.11 2026-12-29 14 fotos nuevas con fondo blanco. | Antes: v15.10 2026-12-27 Colores disponibles en las bengalas de humo. | Antes: v15.9 2026-12-27 Bengalas de humo: revelación de sexo y eventos deportivos. | Antes: v15.8 2026-12-27 Mariposa, Helicóptero y Fuente Triangular fijos como Agotado. | Antes: v15.7 2026-12-27 Torta 30 Luces nueva. | Antes: v15.6 2026-12-27 Bazuka Grande 888 Tiros (compra #10). | Antes: v15.5 2026-12-27 Fuente Triangular (compra #8) y precios de respaldo de bengalas = PVP. | Antes: v15.4 2026-12-20 Bengalas & Humo (3 productos nuevos, compra #7), precios embebidos = PVP, 5.ª promo. | Antes: v15.3 2026-12-10 contador + últimas unidades. v15.2 2026-12-09 SEO, búsqueda sin tildes. | Precios = pestaña PVP de "Compras Pólvora 2026" (única fuente), vía Apps Script v4.2. -->
 <html lang="es">
 <head>
   <script>
@@ -12,7 +12,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Catálogo oficial de pólvora y pirotecnia en Barranquilla y Soledad. Tortas, volcanes, bengalas, combos y más. Domicilios a tu puerta. Temporada 2026." />
-  <meta name="theme-color" content="#1a1a1a" />
+  <meta name="theme-color" content="#0b0a12" />
   <meta property="og:title" content="Pirotecnia Barranquilla 2026 — Catálogo Oficial" />
   <meta property="og:description" content="Tortas, volcanes, bengalas, combos y más. Domicilios en Barranquilla y Soledad." />
   <meta property="og:type" content="website" />
@@ -1324,6 +1324,379 @@
       .promo-head h2 { font-size: 1.1rem; }
       #quickChips, #catalogGrid { scroll-margin-top: 64px; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       CAPA VISUAL v16.0 — 2027-01-02 — "Noche de fuegos"
+       Tema oscuro, portada con combo destacado, categorías con foto,
+       cómo pedir y preguntas frecuentes.
+       Solo presentación: no cambia precios, catálogo, carrito, pedido,
+       domicilio, aviso +18 ni Apps Script.
+       Para revertir el estilo: borrar este bloque, el <script> "VISUAL v16.0"
+       y las secciones marcadas "v16.0" del HTML (o volver a la v15.14 en git).
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --noche: #0b0a12;
+      --noche-2: #12111c;
+      --sup: #171624;             /* superficie de tarjetas */
+      --sup-2: #1f1d2e;
+      --linea-o: rgba(255,255,255,.09);
+      --texto-o: #f4f1ea;
+      --texto-o2: #b7b3c6;
+      --oro: #f5c542;
+      --brasa: #ff7a1a;
+      --fucsia: #ff3d7f;
+      --precio-o: #ffd35c;        /* precios sobre fondo oscuro */
+      --fuego: linear-gradient(100deg, #ffd35c 0%, #ff9a3c 45%, #ff4f7b 100%);
+    }
+    html { background: var(--noche); }
+    body {
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(255,122,26,.10), transparent 60%),
+        radial-gradient(900px 500px at -10% 30%, rgba(255,61,127,.07), transparent 60%),
+        var(--noche);
+      color: var(--texto-o);
+    }
+    ::selection { background: rgba(255,154,60,.4); color: #fff; }
+    :focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+    /* Encabezado */
+    .aviso-edad { background: #07060c; color: #a9a5b8; border-bottom: 1px solid var(--linea-o); }
+    .aviso-edad strong { color: #ff8a8a; }
+    header {
+      background: rgba(11,10,18,.78);
+      -webkit-backdrop-filter: saturate(160%) blur(14px);
+      backdrop-filter: saturate(160%) blur(14px);
+      border-bottom: 1px solid var(--linea-o);
+      box-shadow: none;
+      padding: 12px 20px;
+      transition: padding .2s ease, background .2s ease;
+    }
+    header.v16-scroll { padding: 8px 20px; background: rgba(11,10,18,.94); }
+    .header-inner { flex-wrap: nowrap; }
+    .marca { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .marca-icono {
+      flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      color: #1a1204; background: var(--fuego); box-shadow: 0 6px 20px rgba(255,122,26,.35);
+    }
+    header h1 { font-size: 1.15rem; letter-spacing: .02em; }
+    header h1 span { background: var(--fuego); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    header .sub { color: var(--texto-o2); }
+    .nav-v16 { display: flex; gap: 4px; margin-left: auto; }
+    .nav-v16 a {
+      color: var(--texto-o); text-decoration: none; font-weight: 600; font-size: .88rem;
+      padding: 8px 12px; border-radius: 999px; transition: background .15s ease, color .15s ease;
+    }
+    .nav-v16 a:hover { background: rgba(255,255,255,.08); color: var(--oro); }
+    #statsText { border-color: rgba(245,197,66,.4); color: var(--oro); background: rgba(245,197,66,.06); white-space: nowrap; }
+
+    /* Portada */
+    .hero-banner { height: auto; min-height: 560px; display: flex; align-items: center; background: #07060c; }
+    .hero-video { opacity: .55; }
+    .hero-overlay {
+      background:
+        radial-gradient(700px 380px at 75% 45%, rgba(255,122,26,.20), transparent 70%),
+        linear-gradient(90deg, rgba(7,6,12,.94) 0%, rgba(7,6,12,.70) 48%, rgba(7,6,12,.55) 100%),
+        linear-gradient(to bottom, transparent 70%, var(--noche) 100%);
+    }
+    .hero-content { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 64px 20px 72px; text-align: left; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(245,197,66,.45); background: rgba(245,197,66,.08);
+      color: var(--oro); font-size: .8rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 18px;
+    }
+    .hero-kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brasa); box-shadow: 0 0 10px var(--brasa); }
+    .hero-title {
+      font-size: clamp(2.3rem, 5.6vw, 4.4rem); font-weight: 900; line-height: 1.02; letter-spacing: -.02em;
+      color: #fff; text-shadow: none; margin-bottom: 16px; text-wrap: balance;
+    }
+    .hero-brillo { background: var(--fuego); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-sub { color: #d9d5e6; font-size: 1.08rem; margin-bottom: 28px; max-width: 34ch; }
+    .hero-acciones { justify-content: flex-start; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--fuego); color: #1a1204; border: 0; border-radius: 14px;
+      padding: 15px 26px; font-weight: 800; box-shadow: 0 10px 30px rgba(255,122,26,.30);
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255,122,26,.42); }
+    .hero-cta-2 { background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.28); box-shadow: none; }
+    .hero-cta-2 svg { color: #25d366; }
+    .hero-cta-2:hover { background: rgba(255,255,255,.12); box-shadow: none; }
+
+    .hero-destacado {
+      display: flex; flex-direction: column; text-align: left; cursor: pointer; padding: 0; overflow: hidden;
+      border-radius: 24px; border: 1px solid rgba(255,255,255,.14); background: rgba(23,22,36,.85);
+      box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,154,60,.08);
+      color: var(--texto-o); font: inherit; transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .hero-destacado:hover { transform: translateY(-4px) rotate(-.3deg); box-shadow: 0 36px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,154,60,.35); }
+    .hd-foto { display: block; background: #fff; aspect-ratio: 4 / 3; }
+    .hd-foto img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .hd-info { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2px 14px; padding: 16px 20px 18px; }
+    .hd-kicker { grid-column: 1 / -1; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brasa); }
+    .hd-titulo { font-family: var(--font-head); font-size: 1.25rem; font-weight: 800; }
+    .hd-precio { font-family: var(--font-head); font-size: 1.5rem; font-weight: 900; color: var(--precio-o); grid-row: 2 / 4; grid-column: 2; align-self: center; }
+    .hd-cta { font-size: .85rem; color: var(--texto-o2); }
+
+    /* Chispas decorativas */
+    .chispas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .chispas i {
+      position: absolute; width: 220px; height: 220px; border-radius: 50%; opacity: 0;
+      background:
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 50% 0 / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 50% 100% / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 0 50% / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 100% 50% / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 15% 15% / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 85% 15% / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 15% 85% / 8px 8px no-repeat,
+        radial-gradient(circle, currentColor 0 2px, transparent 3px) 85% 85% / 8px 8px no-repeat,
+        radial-gradient(circle, rgba(255,255,255,.35) 0 2px, transparent 8px) 50% 50% / 100% 100% no-repeat;
+      animation: estallido 4.8s ease-out infinite;
+    }
+    .chispas i:nth-child(1) { top: 8%;  left: 52%; color: #ffd35c; animation-delay: .2s; }
+    .chispas i:nth-child(2) { top: 18%; left: 84%; color: #ff4f7b; animation-delay: 1.4s; width: 160px; height: 160px; }
+    .chispas i:nth-child(3) { top: 55%; left: 70%; color: #7dd3fc; animation-delay: 2.6s; width: 130px; height: 130px; }
+    .chispas i:nth-child(4) { top: 4%;  left: 6%;  color: #ff9a3c; animation-delay: 3.4s; width: 150px; height: 150px; }
+    .chispas i:nth-child(5) { top: 72%; left: 92%; color: #c4b5fd; animation-delay: 2s;   width: 110px; height: 110px; }
+    @keyframes estallido {
+      0%   { transform: scale(.15); opacity: 0; }
+      8%   { opacity: 1; }
+      45%  { transform: scale(1); opacity: .85; }
+      70%  { transform: scale(1.12) translateY(8px); opacity: 0; }
+      100% { transform: scale(1.12) translateY(8px); opacity: 0; }
+    }
+
+    .season-banner {
+      background: var(--fuego); color: #1a1204; font-weight: 800;
+      position: relative; z-index: 1; margin: -1px 0 0;
+    }
+
+    /* Cómo comprar (franja de confianza) */
+    .confianza { max-width: 1200px; gap: 12px; margin-top: 28px; }
+    .confianza li, .confianza li:first-child, .confianza li:last-child {
+      background: var(--sup); border: 1px solid var(--linea-o); border-radius: 16px;
+      display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 14px 16px;
+    }
+    .conf-ico {
+      grid-row: 1 / 3; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      color: var(--oro); background: rgba(245,197,66,.10); border: 1px solid rgba(245,197,66,.22); font-style: normal;
+    }
+    .confianza strong { color: var(--texto-o); }
+    .confianza span { color: var(--texto-o2); }
+
+    /* Títulos de sección */
+    .sec-head { max-width: 1200px; margin: 0 auto 16px; padding: 0 20px; }
+    .sec-kicker { display: block; font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brasa); margin-bottom: 4px; }
+    .sec-head h2 { font-family: var(--font-head); font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 900; letter-spacing: -.01em; color: #fff; }
+
+    /* Categorías con foto */
+    .categorias-v16 { margin-top: 44px; }
+    .cat-tiles { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .cat-tile {
+      display: flex; flex-direction: column; padding: 0; overflow: hidden; cursor: pointer; text-align: left;
+      border-radius: 18px; border: 1px solid var(--linea-o); background: var(--sup); color: var(--texto-o); font: inherit;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .cat-tile:hover { transform: translateY(-3px); border-color: rgba(255,154,60,.55); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+    .ct-foto { display: block; background: #fff; aspect-ratio: 4 / 3; overflow: hidden; }
+    .ct-foto img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .3s ease; }
+    .cat-tile:hover .ct-foto img { transform: scale(1.05); }
+    .ct-txt { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+    .ct-txt strong { font-family: var(--font-head); font-size: .98rem; font-weight: 800; }
+    .ct-txt small { color: var(--texto-o2); font-size: .8rem; }
+
+    /* Contador y promociones */
+    .countdown-card { background: linear-gradient(120deg, #1b1424 0%, #171624 60%); border: 1px solid var(--linea-o); }
+    .promo-strip { margin-top: 44px; max-width: 1200px; }
+    .promo-head h2 { color: #fff; font-size: clamp(1.35rem, 2.6vw, 1.9rem); font-weight: 900; }
+    .promo-card { background: var(--sup); color: var(--texto-o); border: 1px solid var(--linea-o); border-radius: 18px; }
+    .promo-card:hover { border-color: rgba(255,154,60,.5); }
+    .promo-kicker { color: var(--texto-o2); }
+    .promo-price { color: var(--precio-o); }
+    .promo-cta { color: var(--oro); }
+    .promo-fotos img { border: 1px solid rgba(255,255,255,.15); }
+    .promo-safe-panel { background: var(--sup); color: var(--texto-o); border: 1px solid var(--linea-o); }
+
+    /* Buscador, filtros y orden */
+    .controls { max-width: 1200px; margin-top: 44px; }
+    .search-input, .cat-select, .sort-select {
+      background-color: var(--sup); color: var(--texto-o); border: 1px solid var(--linea-o); border-radius: 12px; min-height: 46px;
+    }
+    .search-input::placeholder { color: #8d89a0; }
+    .search-input:focus, .cat-select:focus, .sort-select:focus { border-color: rgba(245,197,66,.6); outline: none; box-shadow: 0 0 0 3px rgba(245,197,66,.18); }
+    .cat-select option, .sort-select option { background: #171624; color: #f4f1ea; }
+    .quick-chips, .sort-bar { max-width: 1200px; }
+    .chip-btn { background: var(--sup); color: var(--texto-o); border: 1px solid var(--linea-o); }
+    .chip-btn:hover { background: var(--sup-2); color: #fff; border-color: rgba(245,197,66,.5); }
+    .chip-btn.active { background: var(--fuego); color: #1a1204; border-color: transparent; }
+    .sort-bar, #resultCount { color: var(--texto-o2); }
+
+    /* Tarjetas de producto: foto sobre blanco, cuerpo oscuro */
+    .grid { max-width: 1200px; }
+    .card { background: var(--sup); border: 1px solid var(--linea-o); border-radius: 20px; color: var(--texto-o); }
+    .card:hover { border-color: rgba(255,154,60,.45); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+    .img-wrap { background: #fff; border-bottom: 0; }
+    .code-badge { background: rgba(255,255,255,.94); color: #5d5868; border-color: transparent; }
+    .cat-label { color: var(--brasa); }
+    .card .title, .card h3 { color: #fff; }
+    .prod-detalle { color: var(--texto-o2); }
+    .variant-box { background: rgba(255,255,255,.03); border: 1px solid var(--linea-o); color: var(--texto-o); }
+    .variant-box:hover { border-color: rgba(245,197,66,.45); }
+    .variant-box.selected { background: rgba(245,197,66,.10); border-color: var(--oro); }
+    .variant-name { color: var(--texto-o); }
+    .variant-price { color: var(--texto-o); }
+    .selected-summary { border-top-color: rgba(255,255,255,.12) !important; color: var(--texto-o2); }
+    .selected-price { color: var(--precio-o); }
+    .qty-box { background: rgba(255,255,255,.04); border: 1px solid var(--linea-o); color: var(--texto-o); }
+    .card-actions .qty-btn { color: var(--texto-o); background: transparent; }
+    .card-actions .qty-btn:hover:not(:disabled) { background: rgba(245,197,66,.14); }
+    .add-btn { background: var(--fuego); color: #1a1204; }
+    .add-btn:hover:not(:disabled) { background: var(--fuego); filter: brightness(1.08); }
+    .add-btn:disabled { background: #2a2838; color: #8d89a0; }
+    .stock-badge.stock-ok { background: rgba(34,197,94,.16); color: #86efac; }
+    .stock-badge.stock-low { background: rgba(255,154,60,.18); color: #ffc078 !important; border-color: rgba(255,154,60,.5) !important; }
+    .stock-badge.stock-out { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .stock-badge.stock-soon { background: rgba(96,165,250,.18); color: #93c5fd; }
+    .stock-badge.stock-promo { background: var(--fuego) !important; color: #1a1204 !important; }
+    /* La foto lleva fondo blanco: las etiquetas sobre ella conservan colores claros */
+    .img-wrap .stock-badge.stock-ok { background: #e8f6ec; color: #14692f; }
+    .img-wrap .stock-badge.stock-low { background: #fff3d1; color: #7a5200 !important; }
+    .img-wrap .stock-badge.stock-out { background: #fdeaea; color: #a32020; }
+    .img-wrap .stock-badge.stock-soon { background: #e8f1fe; color: #1d4f9c; }
+    .empty-state { background: var(--sup); border-color: rgba(255,255,255,.15); color: var(--texto-o2); }
+
+    /* Combos */
+    .card-combo { background: linear-gradient(180deg, #1d1826 0%, #171624 60%) !important; border: 1px solid rgba(245,197,66,.55) !important; box-shadow: 0 0 0 1px rgba(245,197,66,.08), 0 12px 34px rgba(255,122,26,.10); }
+    .combo-ahorro-badge { background: rgba(34,197,94,.16); color: #86efac; }
+    .combo-contenido { background: rgba(255,255,255,.03); border: 1px solid var(--linea-o); color: var(--texto-o); }
+    .combo-contenido-title { color: var(--oro); }
+    .combo-contenido li { color: var(--texto-o); }
+    .combo-contenido li::before { color: #86efac; }
+    .combo-valor-tachado { color: var(--texto-o2); }
+
+    /* Barra del pedido (abajo) */
+    .cart-bar { background: rgba(11,10,18,.92); border-top: 1px solid var(--linea-o); box-shadow: 0 -10px 30px rgba(0,0,0,.45); color: var(--texto-o); }
+    .cart-bar #cartTotal { color: var(--precio-o) !important; }
+    .cart-bar .sec-btn { background: rgba(255,255,255,.06); color: var(--texto-o); border-color: rgba(255,255,255,.2); }
+    .cart-bar .sec-btn:hover { background: rgba(255,255,255,.12); border-color: var(--oro); }
+    .cart-badge { background: var(--fuego); color: #1a1204; }
+    .scroll-top { background: var(--sup-2); color: var(--texto-o); border-color: var(--linea-o); }
+    /* El formulario del pedido se queda claro: más fácil de leer y llenar */
+    .modal { color: #1a1a1a; border-top: 4px solid var(--brasa); }
+    .modal #modalTotal, .modal #modalGrandTotal { color: #15803d !important; }
+
+    /* Cómo pedir */
+    .pasos-v16 { margin-top: 64px; }
+    .pasos { list-style: none; max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; counter-reset: none; }
+    .pasos li { background: var(--sup); border: 1px solid var(--linea-o); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .paso-num {
+      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px;
+      font-family: var(--font-head); font-weight: 900; color: #1a1204; background: var(--fuego);
+    }
+    .pasos strong { font-family: var(--font-head); font-size: 1.02rem; color: #fff; }
+    .pasos li > span:last-child { color: var(--texto-o2); font-size: .9rem; }
+    .cta-wa {
+      max-width: 1160px; margin: 16px auto 0; padding: 18px 22px; border-radius: 18px;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      background: linear-gradient(110deg, rgba(255,122,26,.16), rgba(255,61,127,.12)); border: 1px solid rgba(255,154,60,.35);
+    }
+    @media (min-width: 1201px) { .cta-wa { margin-left: auto; margin-right: auto; } }
+    .cta-wa div { display: flex; flex-direction: column; gap: 2px; }
+    .cta-wa strong { font-family: var(--font-head); font-size: 1.05rem; color: #fff; }
+    .cta-wa span { color: #e3dfee; font-size: .9rem; }
+    .cta-wa .hero-cta { text-decoration: none; }
+
+    /* Preguntas frecuentes */
+    .faq-v16 { margin-top: 56px; }
+    .faq { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .faq details { background: var(--sup); border: 1px solid var(--linea-o); border-radius: 16px; padding: 0 18px; }
+    .faq details[open] { border-color: rgba(245,197,66,.45); }
+    .faq summary {
+      list-style: none; cursor: pointer; padding: 16px 28px 16px 0; position: relative;
+      font-family: var(--font-head); font-weight: 800; font-size: .96rem; color: #fff;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 1.4rem; font-weight: 400; color: var(--oro); transition: transform .2s ease; }
+    .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    .faq p { color: var(--texto-o2); font-size: .92rem; line-height: 1.55; padding: 0 0 16px; }
+
+    /* Pie */
+    .site-footer { background: #07060c; border-top: 1px solid var(--linea-o); margin-top: 64px; padding: 40px 20px 110px; text-align: left; color: var(--texto-o2); }
+    .pie-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+    .pie-col { display: flex; flex-direction: column; gap: 6px; font-size: .88rem; }
+    .pie-col strong { background: var(--fuego); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.1rem; }
+    .pie-col b { color: #fff; font-family: var(--font-head); font-size: .9rem; margin-bottom: 2px; }
+    .site-footer a { color: var(--oro); }
+    .pie-ley { max-width: 1160px; margin: 28px auto 0; padding-top: 18px; border-top: 1px solid var(--linea-o); font-size: .8rem; }
+    .pie-copy { display: block; max-width: 1160px; margin: 8px auto 0; color: #6f6b80; }
+
+    /* Aparición suave al bajar */
+    .v16-revela { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .v16-revela.v16-visible { opacity: 1; transform: none; }
+
+    /* Tablet */
+    @media (max-width: 1000px) {
+      .nav-v16 { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-destacado { max-width: 520px; }
+      .cat-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .pie-grid { grid-template-columns: 1fr 1fr; }
+      .pie-col:first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 900px) {
+      .cat-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .faq { grid-template-columns: 1fr; }
+    }
+    /* Celular */
+    @media (max-width: 600px) {
+      header, header.v16-scroll { padding: 10px 14px; }
+      .marca-icono { width: 36px; height: 36px; border-radius: 10px; }
+      .marca-icono svg { width: 24px; height: 24px; }
+      header h1 { font-size: 1rem; }
+      .hero-banner { min-height: 0; }
+      .hero-content { padding: 36px 16px 44px; text-align: left; }
+      .hero-kicker { font-size: .72rem; padding: 6px 12px; margin-bottom: 14px; }
+      .hero-title { font-size: 2.35rem; }
+      .hero-sub { font-size: .98rem; margin-bottom: 22px; }
+      .hero-acciones { flex-direction: column; align-items: stretch; }
+      .hero-cta { justify-content: center; padding: 15px 20px; font-size: 1rem; }
+      .hd-info { padding: 12px 16px 14px; }
+      .hd-titulo { font-size: 1.1rem; }
+      .hd-precio { font-size: 1.3rem; }
+      .chispas i { transform-origin: center; }
+      .chispas i:nth-child(n+2) { display: none; }
+      .chispas i:nth-child(1) { top: 2%; left: 62%; width: 150px; height: 150px; }
+      .confianza { gap: 8px; }
+      .confianza li, .confianza li:first-child, .confianza li:last-child { grid-template-columns: 1fr; padding: 12px; row-gap: 6px; }
+      .conf-ico { grid-row: auto; width: 36px; height: 36px; }
+      .sec-head { padding: 0 14px; }
+      .categorias-v16 { margin-top: 34px; }
+      .cat-tiles {
+        display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%;
+        overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 14px 6px; gap: 10px; scrollbar-width: none;
+      }
+      .cat-tiles::-webkit-scrollbar { display: none; }
+      .cat-tile { scroll-snap-align: start; border-radius: 16px; }
+      .ct-txt { padding: 10px 12px 12px; }
+      .ct-txt strong { font-size: .9rem; }
+      .ct-txt small { font-size: .74rem; }
+      .promo-strip, .controls { margin-top: 34px; }
+      .pasos { grid-template-columns: 1fr; padding: 0 14px; gap: 10px; }
+      .pasos li { padding: 16px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; }
+      .paso-num { grid-row: 1 / 3; margin: 0; }
+      .cta-wa { margin: 14px 14px 0; flex-direction: column; align-items: stretch; text-align: left; }
+      .cta-wa .hero-cta { justify-content: center; }
+      .faq { padding: 0 14px; }
+      .pie-grid { grid-template-columns: 1fr; gap: 18px; }
+      .site-footer { padding: 32px 18px 110px; }
+    }
+    /* Menos animación: sin chispas ni movimientos */
+    @media (prefers-reduced-motion: reduce) {
+      .chispas { display: none; }
+      .v16-revela { opacity: 1; transform: none; transition: none; }
+      .hero-destacado, .cat-tile, .hero-cta { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -1343,10 +1716,19 @@
   <div class="aviso-edad"><strong>Solo mayores de 18 años.</strong> Prohibida la venta y manipulación de pólvora por menores de edad.</div>
   <header>
     <div class="header-inner">
-      <div>
-        <h1>PIROTECNIA <span>BARRANQUILLA</span> 2026</h1>
-        <div class="sub">Catálogo oficial · Entregas exclusivamente a domicilio en Barranquilla y Soledad</div>
+      <div class="marca">
+        <span class="marca-icono" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M16 3v6M16 23v6M3 16h6M23 16h6M6.8 6.8l4.2 4.2M21 21l4.2 4.2M25.2 6.8 21 11M11 21l-4.2 4.2"/></g><circle cx="16" cy="16" r="3.2" fill="currentColor"/></svg></span>
+        <div>
+          <h1>PIROTECNIA <span>BARRANQUILLA</span> 2026</h1>
+          <div class="sub">Catálogo oficial · Entregas exclusivamente a domicilio en Barranquilla y Soledad</div>
+        </div>
       </div>
+      <nav class="nav-v16" aria-label="Secciones de la página">
+        <a href="#categorias">Categorías</a>
+        <a href="#quickChips">Catálogo</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
       <div class="sub" id="statsText">Pregunte por lo que no vea</div>
     </div>
   </header>
@@ -1357,22 +1739,38 @@
       <source data-src="https://assets.mixkit.co/videos/4064/4064-360.mp4" type="video/mp4" />
     </video>
     <div class="hero-overlay"></div>
+    <!-- v16.0: chispas decorativas (solo CSS; se apagan si el cliente pidió menos animación) -->
+    <div class="chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero-content">
-      <h2 class="hero-title">Temporada Fin de Año 2026</h2>
-      <p class="hero-sub">Pólvora certificada · Domicilios en Barranquilla y Soledad</p>
-      <div class="hero-acciones">
-        <a href="#quickChips" class="hero-cta">Ver catálogo</a>
-        <a href="https://wa.me/573046720294?text=Hola%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener" class="hero-cta hero-cta-2">Pedir por WhatsApp</a>
+      <div class="hero-grid">
+        <div class="hero-texto">
+          <span class="hero-kicker">Barranquilla y Soledad · solo a domicilio</span>
+          <h2 class="hero-title">Temporada Fin de Año <span class="hero-brillo">2026</span></h2>
+          <p class="hero-sub">Pólvora certificada · Domicilios en Barranquilla y Soledad</p>
+          <div class="hero-acciones">
+            <a href="#quickChips" class="hero-cta">Ver catálogo</a>
+            <a href="https://wa.me/573046720294?text=Hola%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio" target="_blank" rel="noopener" class="hero-cta hero-cta-2"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0Zm0 21.78c-1.78 0-3.52-.48-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 5.44 0 9.88 4.43 9.88 9.88 0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.11.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35Z"/></svg>Pedir por WhatsApp</a>
+          </div>
+        </div>
+        <button type="button" class="hero-destacado" data-cat="Combos 2026" aria-label="Ver los combos 2026">
+          <span class="hd-foto"><img src="img/COMBO-N02.jpg" alt="Combo Familiar" width="600" height="450" decoding="async" fetchpriority="high" /></span>
+          <span class="hd-info">
+            <span class="hd-kicker">Combo destacado</span>
+            <strong class="hd-titulo">Combo Familiar</strong>
+            <span class="hd-precio" data-promo="combo-familiar"></span>
+            <span class="hd-cta">Ver todos los combos →</span>
+          </span>
+        </button>
       </div>
     </div>
   </div>
   <div class="season-banner"><span>Nuevos combos 2026</span> · <span id="comboAhorroMax">Ahorra en combos armados</span></div>
   <!-- v15.14: cómo se compra -->
   <ul class="confianza" aria-label="Cómo comprar">
-    <li><strong>Solo a domicilio</strong><span>Barranquilla y Soledad</span></li>
-    <li><strong>Paga al recibir</strong><span>Con anticipo del valor del domicilio</span></li>
-    <li><strong>Transferencia</strong><span>Bancolombia o Nequi</span></li>
-    <li><strong>Pide por WhatsApp</strong><span>304 672 0294</span></li>
+    <li><i class="conf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><strong>Solo a domicilio</strong><span>Barranquilla y Soledad</span></li>
+    <li><i class="conf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></i><strong>Paga al recibir</strong><span>Con anticipo del valor del domicilio</span></li>
+    <li><i class="conf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5"/><path d="M5 10v7M9.5 10v7M14.5 10v7M19 10v7"/><path d="M3 20h18"/></svg></i><strong>Transferencia</strong><span>Bancolombia o Nequi</span></li>
+    <li><i class="conf-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></i><strong>Pide por WhatsApp</strong><span>304 672 0294</span></li>
   </ul>
 
   <!-- CONTADOR DE TEMPORADA v15.3 (se llena por script; oculto fuera de temporada) -->
@@ -1389,6 +1787,24 @@
         <div class="cd-box"><span class="cd-num" id="cdM">00</span><span class="cd-lbl">min</span></div>
         <div class="cd-box"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">seg</span></div>
       </div>
+    </div>
+  </section>
+
+  <!-- v16.0: categorías con foto (cada botón filtra el catálogo) -->
+  <section class="categorias-v16" id="categorias" aria-labelledby="catTitulo">
+    <div class="sec-head">
+      <span class="sec-kicker">Explora</span>
+      <h2 id="catTitulo">Compra por categoría</h2>
+    </div>
+    <div class="cat-tiles">
+      <button type="button" class="cat-tile" data-cat="Combos 2026"><span class="ct-foto"><img src="img/COMBO-N02.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Combos 2026</strong><small>Armados con ahorro</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Tortas & Espectáculos Aéreos"><span class="ct-foto"><img src="img/POL-065.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Tortas</strong><small>Shows en el cielo</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Volcanes & Fuentes"><span class="ct-foto"><img src="img/POL-074.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Volcanes y fuentes</strong><small>Luz desde el piso</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Golpes & Estallidos"><span class="ct-foto"><img src="img/POL-075.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Golpes</strong><small>Para los que suenan</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Bengalas & Humo"><span class="ct-foto"><img src="img/POL-069.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Bengalas y humo</strong><small>Fotos y celebraciones</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Varas & Lanzadores"><span class="ct-foto"><img src="img/POL-072.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Varas y lanzadores</strong><small>Tiros al aire</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Luces & Chispas"><span class="ct-foto"><img src="img/POL-010.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Luces y chispas</strong><small>Para toda la familia</small></span></button>
+      <button type="button" class="cat-tile" data-cat="Efectos Giratorios & Piso"><span class="ct-foto"><img src="img/POL-017.jpg" alt="" loading="lazy" decoding="async" width="400" height="300" /></span><span class="ct-txt"><strong>Giratorios y piso</strong><small>Efectos en el suelo</small></span></button>
     </div>
   </section>
 
@@ -1638,13 +2054,58 @@
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <!-- Footer -->
+  <!-- v16.0: cómo pedir -->
+  <section class="pasos-v16" id="como-pedir" aria-labelledby="pasosTitulo">
+    <div class="sec-head">
+      <span class="sec-kicker">Fácil y rápido</span>
+      <h2 id="pasosTitulo">Cómo pedir</h2>
+    </div>
+    <ol class="pasos">
+      <li><span class="paso-num">1</span><strong>Elige tus productos</strong><span>Escoge la presentación (caja, paquete o unidad) y toca Agregar.</span></li>
+      <li><span class="paso-num">2</span><strong>Registra tu pedido</strong><span>Toca Continuar pedido, llena tus datos de entrega y envíalo por WhatsApp.</span></li>
+      <li><span class="paso-num">3</span><strong>Recíbelo en casa</strong><span>Entregamos a domicilio en Barranquilla y Soledad, en el orden en que llegan los pedidos.</span></li>
+    </ol>
+    <div class="cta-wa">
+      <div><strong>¿No ves lo que buscas?</strong><span>Pregunta por WhatsApp y te ayudamos a armar tu pedido.</span></div>
+      <a class="hero-cta" href="https://wa.me/573046720294?text=Hola%2C%20no%20encontr%C3%A9%20un%20producto%20en%20el%20cat%C3%A1logo" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- v16.0: preguntas frecuentes (se abren sin JavaScript) -->
+  <section class="faq-v16" id="preguntas" aria-labelledby="faqTitulo">
+    <div class="sec-head">
+      <span class="sec-kicker">Resolvemos tus dudas</span>
+      <h2 id="faqTitulo">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿A dónde entregan?</summary><p>Solo a domicilio, en Barranquilla y Soledad. Las entregas se hacen en el orden en que llegan los pedidos: pide con tiempo.</p></details>
+      <details><summary>¿Cuánto cuesta el domicilio?</summary><p>Se calcula de forma aproximada a $1.500 por kilómetro según la distancia. Es negociable según el valor de tu compra: el formulario del pedido te muestra el cálculo.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Para despachar tu pedido debes tener pago como mínimo el valor del domicilio. El saldo lo pagas al recibir o por transferencia (Bancolombia o Nequi).</p></details>
+      <details><summary>¿Los combos salen más baratos?</summary><p>Sí. Cada combo muestra cuánto ahorras frente a comprar los mismos productos por separado.</p></details>
+      <details><summary>¿Qué significa "Últimas unidades" o "Agotado"?</summary><p>"Últimas unidades" quiere decir que quedan pocas. Un producto "Agotado" no se puede agregar al pedido; pregunta por WhatsApp si llega de nuevo.</p></details>
+      <details><summary>¿Quién puede comprar?</summary><p>Solo mayores de 18 años. La manipulación de pólvora está prohibida para menores de edad y para personas en estado de embriaguez (Ley 2224 de 2022).</p></details>
+    </div>
+  </section>
+
+  <!-- Footer (v16.0: en columnas; mismos datos) -->
   <footer class="site-footer">
-    <strong>Pirotecnia Barranquilla 2026</strong><br/>
-    Tel. <a href="tel:+573046720294">304 672 0294</a> · <a href="https://wa.me/573046720294" target="_blank" rel="noopener">WhatsApp</a><br/>
-    Entregas exclusivamente a domicilio en Barranquilla y Soledad<br/>
-    Venta exclusiva a mayores de 18 años. Prohibida la manipulación de pólvora por menores de edad y personas en estado de embriaguez (Ley 2224 de 2022).<br/>
-    <small style="color:#888;">© 2026 Pirotecnia Barranquilla. Todos los derechos reservados.</small>
+    <div class="pie-grid">
+      <div class="pie-col">
+        <strong>Pirotecnia Barranquilla 2026</strong>
+        <span>Catálogo oficial de la temporada de fin de año. Entregas exclusivamente a domicilio en Barranquilla y Soledad.</span>
+      </div>
+      <div class="pie-col">
+        <b>Contacto</b>
+        <span>Tel. <a href="tel:+573046720294">304 672 0294</a></span>
+        <span><a href="https://wa.me/573046720294" target="_blank" rel="noopener">WhatsApp</a></span>
+      </div>
+      <div class="pie-col">
+        <b>Catálogo</b>
+        <span><a href="#categorias">Categorías</a> · <a href="#como-pedir">Cómo pedir</a> · <a href="#preguntas">Preguntas</a></span>
+      </div>
+    </div>
+    <p class="pie-ley">Venta exclusiva a mayores de 18 años. Prohibida la manipulación de pólvora por menores de edad y personas en estado de embriaguez (Ley 2224 de 2022).</p>
+    <small class="pie-copy">© 2026 Pirotecnia Barranquilla. Todos los derechos reservados.</small>
   </footer>
 
   <script>
@@ -3130,6 +3591,48 @@
         const promoObs = new MutationObserver(pintarPrecios);
         promoObs.observe(grid, { childList: true });
       }
+    })();
+  </script>
+  <script>
+    // ═══════════════ VISUAL v16.0 ═══════════════
+    // Solo presentación: categorías con foto, encabezado al bajar y aparición suave.
+    // No toca precios, carrito, pedido ni Apps Script. Si algo falla, la página sigue igual.
+    (function () {
+      try {
+        // Botones de categoría y combo destacado: usan el mismo selector de categorías del catálogo.
+        function irACategoria(cat) {
+          const sel = document.getElementById("categorySelect");
+          if (!sel) return;
+          const existe = Array.from(sel.options).some(o => o.value === cat);
+          sel.value = existe ? cat : "Todos";
+          sel.dispatchEvent(new Event("change"));
+          const destino = document.getElementById("quickChips");
+          if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        document.querySelectorAll("[data-cat]").forEach(btn => {
+          btn.addEventListener("click", () => irACategoria(btn.dataset.cat));
+        });
+
+        // Encabezado más compacto al bajar.
+        const header = document.querySelector("header");
+        if (header) {
+          const marcar = () => header.classList.toggle("v16-scroll", window.scrollY > 40);
+          window.addEventListener("scroll", marcar, { passive: true });
+          marcar();
+        }
+
+        // Aparición suave de secciones (se omite si el cliente pidió menos animación).
+        const menosMov = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!menosMov && "IntersectionObserver" in window) {
+          const piezas = document.querySelectorAll(".cat-tile, .pasos li, .faq details");
+          const io = new IntersectionObserver(entradas => {
+            entradas.forEach(e => {
+              if (e.isIntersecting) { e.target.classList.add("v16-visible"); io.unobserve(e.target); }
+            });
+          }, { rootMargin: "0px 0px -40px 0px" });
+          piezas.forEach(p => { p.classList.add("v16-revela"); io.observe(p); });
+        }
+      } catch (e) {}
     })();
   </script>
 </body>

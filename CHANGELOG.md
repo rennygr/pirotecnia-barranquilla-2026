@@ -1,5 +1,18 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v16.0 — 2027-01-02
+- **Rediseño visual "Noche de fuegos"** (pedido del usuario: "mucho más bonito", mirando la competencia). Tema oscuro con degradado dorado → naranja → fucsia. Solo presentación: **no cambian** precios, catálogo, inventario, carrito, formulario del pedido, cálculo del domicilio, aviso +18, WhatsApp ni Apps Script (los 4 bloques de JavaScript anteriores quedan idénticos y todos los `id` se conservan).
+- **Encabezado:** ícono de marca, menú de secciones en computador (Categorías, Catálogo, Cómo pedir, Preguntas) y se compacta al bajar.
+- **Portada en dos columnas:** título grande con "2026" en degradado, botones más visibles (WhatsApp con su ícono) y tarjeta de **combo destacado** (Combo Familiar, `img/COMBO-N02.jpg`) con su precio leído del catálogo (`data-promo="combo-familiar"`, el mismo de las promociones). Chispas animadas solo con CSS, apagadas si el cliente pidió menos animación.
+- **"Cómo comprar"** con íconos (mismo texto).
+- **Sección nueva "Compra por categoría":** 8 botones con foto (Combos, Tortas, Volcanes y fuentes, Golpes, Bengalas y humo, Varas y lanzadores, Luces y chispas, Giratorios y piso). Usan el mismo selector de categorías (`#categorySelect`), así que el filtro, los chips y el conteo siguen igual. En celular se deslizan de lado.
+- **Tarjetas de producto:** cuerpo oscuro, foto sobre blanco, precios en dorado, botón "Agregar" en degradado, etiquetas de estado legibles.
+- **Secciones nuevas al final:** "Cómo pedir" (3 pasos), franja "¿No ves lo que buscas?" con WhatsApp y **Preguntas frecuentes** (6, con `<details>`, sin JavaScript). Solo dicen lo que ya decía la página (domicilio, $1.500/km negociable, anticipo del domicilio, Bancolombia o Nequi, ahorro de combos, +18 y Ley 2224 de 2022).
+- **Pie en columnas** con los mismos datos.
+- El **formulario del pedido sigue claro** (fondo blanco) para leer y llenar mejor.
+- Código: bloque CSS "CAPA VISUAL v16.0" al final del `<style>` y `<script>` "VISUAL v16.0" al final del `<body>`. Para revertir: volver a v15.14 en git.
+- Probado en Chrome sin interfaz (celular 390 px y computador 1366 px), con Apps Script y WhatsApp interceptados: filtros por categoría, combo destacado, agregar al pedido, abrir el formulario, registrar (1 envío) y armar el mensaje de WhatsApp; sin errores de JavaScript. **Sin probar:** en teléfonos reales y con el Apps Script en vivo.
+
 ## v15.14 — 2026-12-31
 - **3 fotos nuevas** enviadas por el usuario, sin fondo, a 1200×900 sobre blanco:
   - **Super Rayo (POL-075)**: caja x6 y un rayo suelto. Los otros dos rayos de la foto original venían cortados y se quitaron.
