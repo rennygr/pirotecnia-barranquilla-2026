@@ -1,5 +1,9 @@
 # CHANGELOG — Pirotecnia Barranquilla Web 2026
 
+## v16.1 — 2027-01-02
+- **Aviso de trayectoria** (pedido del usuario): "Desde 2016 iluminando la Navidad y las fiestas del Atlántico". Va en la portada, debajo del subtítulo, con una estrella, y en el pie de página.
+- Solo texto y estilo (bloque CSS "v16.1" al final del `<style>`). No cambian precios, catálogo, carrito, pedido, domicilio, aviso +18 ni Apps Script.
+
 ## v16.0 — 2027-01-02
 - **Rediseño visual "Noche de fuegos"** (pedido del usuario: "mucho más bonito", mirando la competencia). Tema oscuro con degradado dorado → naranja → fucsia. Solo presentación: **no cambian** precios, catálogo, inventario, carrito, formulario del pedido, cálculo del domicilio, aviso +18, WhatsApp ni Apps Script (los 4 bloques de JavaScript anteriores quedan idénticos y todos los `id` se conservan).
 - **Encabezado:** ícono de marca, menú de secciones en computador (Categorías, Catálogo, Cómo pedir, Preguntas) y se compacta al bajar.
